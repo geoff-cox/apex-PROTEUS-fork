@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-radar-1" assembly-id="ex-related-rates-radar-1">
+  <static seed="434">
+    <statement><p>Consider the traffic situation introduced in Example<nbsp/>4.2.6. How fast is the <lq/>other car<rq/> traveling if the officer and the other car are each <m>{{\frac{1}{2}}}</m> mile from the intersection, the other car is traveling <em>due west</em>, the officer is traveling north at <m>45\,\text{mph}\text{,}</m> and the radar reading is <m>-85\,\text{mph}\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>75.2082\ {\textstyle\frac{\rm\mathstrut mi}{\rm\mathstrut h}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_5.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.5)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+$f = list_random(Fraction(1,2),Fraction(3,4),Fraction(2,3),Fraction(3,5),Fraction(4,5));
+$speed = random(45,55,5);
+$rate = random(70,90,5);
+if($envir{problemSeed}==1){$f=Fraction(1,2);$speed=50;$rate=80;};
+Context("Numeric");
+Context()->flags->set(reduceConstants=>0);
+$a = Compute("$rate*sqrt(2)-$speed");
+$a = NumberWithUnits("$a mi/h");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the traffic situation introduced in Example[$NBSP]*4.2.6. How fast is the "other car" traveling if the officer and the other car are each [`[$f]`] mile from the intersection, the other car is traveling _due west_, the officer is traveling north at [`[$speed]\,\text{mph}\text{,}`] and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$a}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

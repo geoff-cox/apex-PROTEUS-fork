@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-interpret-6" assembly-id="ex-deriv-interpret-6">
+  <static seed="153">
+    <statement><p>Given <m>H(5)=92</m> and <m>H(10) = 97\text{,}</m> approximate <m>H'(5)\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_2_5_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$a=random(-5,5,1);
+$fa=random(11,99,1);
+$fpa=non_zero_random(-10,10,1);
+$b=$a+random(2,6,1);
+if($envir{problemSeed}==1){$a=0;$fa=17;$fpa=6;$b=2;};
+$fb=$fa+$fpa*($b-$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Given [`H([$a])=[$fa]`] and [`H([$b]) = [$fb]\text{,}`] approximate [`H'([$a])\text{.}`]
+
+[_]{$fpa}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

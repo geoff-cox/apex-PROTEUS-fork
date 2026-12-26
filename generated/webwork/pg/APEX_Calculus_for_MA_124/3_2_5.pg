@@ -1,0 +1,71 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.2.5)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+Context()->strings->add('does not apply'=>{});
+$c=Fraction("-1/2");
+$showwork = q![@ explanation_box(message => "Explain why Rolle's Theorem can or cannot be applied.") @]*!;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] and interval [`[a,b]`] are given. Check if Rolle's Theorem can be applied to [`f`] on [`[a,b]\text{;}`] if so, find [`c`] in [`(a,b)`] such that [`\fp(c)=0\text{.}`]
+
+[`f(x) = x^2+x-6`] on [`[-3,2]`]
+
+[$showwork]**
+
+[@KeyboardInstructions(q"If Rolle's Theorem applies, enter the values of [`c`] in [`(a,b)`] such that [`\fp(c)=0\text{.}`] You may either list individual numbers separated by commas, or use interval notation. If Rolle's Theorem does not apply, enter [|does not apply|]*.")@]**
+
+[_]{$c}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

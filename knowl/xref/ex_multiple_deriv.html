@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.4.18</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exploring alternate derivative methods.</span>
+</h2>
+<div class="para logical">
+<div class="para">Let <span class="process-math">\(f(x) = \frac{x^2-3x+1}{x}\text{.}\)</span> Find <span class="process-math">\(\fp(x)\)</span> in each of the following ways:</div>
+<ol class="decimal" id="ex_multiple_deriv-2-1-3">
+<li>
+<div class="para">By applying the <a href="sec_prod_quot_rules.html#thm_QuotientRule" class="xref" data-knowl="./knowl/xref/thm_QuotientRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.9: Quotient Rule">Quotient Rule</a>,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para">by viewing <span class="process-math">\(f\)</span> as <span class="process-math">\(f(x) = \left(x^2-3x+1\right)\cdot x^{-1}\)</span> and applying the <a href="sec_prod_quot_rules.html#thm_ProductRule" class="xref" data-knowl="./knowl/xref/thm_ProductRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.1: Product Rule">Product Rule</a> and <a href="sec_prod_quot_rules.html#thm_PowerRule" class="xref" data-knowl="./knowl/xref/thm_PowerRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.17: Power Rule with Integer Exponents">Power Rule with Integer Exponents</a>, and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para">by “simplifying” first through division.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#ex_multiple_deriv-2-1-3-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="para">Verify that all three methods give the same result.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<ol class="decimal" id="ex_multiple_deriv-3-1-1">
+<li>
+<div class="para logical">
+<div class="para">Applying the <a href="sec_prod_quot_rules.html#thm_QuotientRule" class="xref" data-knowl="./knowl/xref/thm_QuotientRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.9: Quotient Rule">Quotient Rule</a> gives:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_QuotientRule.html">
+\begin{align*}
+\fp(x) \amp =\frac{x\cdot\lzoo{x}{x^2-3x+1}-\left(x^2-3x+1\right)\lzoo{x}{x}}{x^2}\\
+\amp = \frac{x\cdot(2x-3)-\left(x^2-3x+1\right)\cdot 1}{x^2}\\
+\amp = \frac{x^2-1}{x^2}\\
+\amp = 1-\frac{1}{x^2}\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">By rewriting <span class="process-math">\(f\text{,}\)</span> we can apply the <a href="sec_prod_quot_rules.html#thm_ProductRule" class="xref" data-knowl="./knowl/xref/thm_ProductRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.1: Product Rule">Product Rule</a> and <a href="sec_prod_quot_rules.html#thm_PowerRule" class="xref" data-knowl="./knowl/xref/thm_PowerRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.17: Power Rule with Integer Exponents">Power Rule with Integer Exponents</a> as follows:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_ProductRule.html ./knowl/xref/thm_PowerRule.html">
+\begin{align*}
+\fp(x) \amp = \left(x^2-3x+1\right)\lzoo{x}{x^{-1}} + \lzoo{x}{x^2-3x+1} x^{-1}\\
+\amp = \left(x^2-3x+1\right)\cdot (-1)x^{-2} + (2x-3)\cdot x^{-1}\\
+\amp = -\frac{x^2-3x+1}{x^2}+\frac{2x-3}{x}\\
+\amp = -\frac{x^2-3x+1}{x^2}+\frac{2x^2-3x}{x^2}\\
+\amp = \frac{x^2-1}{x^2} = 1-\frac{1}{x^2}\text{,}
+\end{align*}
+</div>
+<div class="para">the same result as above.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">As <span class="process-math">\(x\neq 0\text{,}\)</span> we can divide through by <span class="process-math">\(x\)</span> first, giving <span class="process-math">\(f(x) = x-3+x^{-1}\text{.}\)</span> Now apply the <a href="sec_prod_quot_rules.html#thm_PowerRule" class="xref" data-knowl="./knowl/xref/thm_PowerRule.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 2.4.17: Power Rule with Integer Exponents">Power Rule with Integer Exponents</a>.</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_PowerRule.html">
+\begin{equation*}
+\fp(x) = 1-\frac{1}{x^2}\text{,}
+\end{equation*}
+</div>
+<div class="para">the same result as before.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#ex_multiple_deriv-3-1-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_multiple_deriv-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 2.4.18.1"><a tabindex="-1" href="#ex_multiple_deriv-3" title="Copy heading and permalink for Solution 2.4.18.1" aria-label="Copy heading and permalink for Solution 2.4.18.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 2.4.18: Exploring alternate derivative methods"><a tabindex="-1" href="#ex_multiple_deriv" title="Copy heading and permalink for Example 2.4.18: Exploring alternate derivative methods" aria-label="Copy heading and permalink for Example 2.4.18: Exploring alternate derivative methods">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_prod_quot_rules.html#ex_multiple_deriv">In Context</a></span>
+</body>
+</html>

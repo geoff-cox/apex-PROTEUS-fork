@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-taylor-poly-compute-3" assembly-id="ex-taylor-poly-compute-3">
+  <static seed="1034">
+    <statement><p><m>f(x) = \cos(x)\text{,}</m> degree <m>6\text{,}</m> at <m>c=\pi/4\text{.}</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.707107-0.707107\mathopen{}\left(x-\frac{\pi }{4}\right)-0.353553\mathopen{}\left(x-\frac{\pi }{4}\right)^{2}+0.117851\mathopen{}\left(x-\frac{\pi }{4}\right)^{3}+0.0294628\mathopen{}\left(x-\frac{\pi }{4}\right)^{4}-0.00589256\mathopen{}\left(x-\frac{\pi }{4}\right)^{5}-0.000982093\mathopen{}\left(x-\frac{\pi }{4}\right)^{6}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_15.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+Context()->flags->set(
+reduceConstants => 0,
+reduceConstantFunctions => 0,
+);
+$taypoly = Formula("(1/sqrt(2))-(1/sqrt(2))*(x-pi/4)-(1/(2*sqrt(2)))*(x-pi/4)^2+(1/(6*sqrt(2)))*(x-pi/4)^3+(1/(24*sqrt(2)))*(x-pi/4)^4-(1/(120*sqrt(2)))*(x-pi/4)^5-(1/(720*sqrt(2)))*(x-pi/4)^6")->reduce();
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the Taylor polynomial of degree [`n\text{,}`] at [`x=c\text{,}`] for the given function.
+
+[`f(x) = \cos(x)\text{,}`] degree [`6\text{,}`] at [`c=\pi/4\text{.}`]
+
+[_]{$taypoly}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

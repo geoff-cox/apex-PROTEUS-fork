@@ -1,0 +1,67 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.27)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$b) = random_subset(2,-9..-1,1..9);
+if($envir{problemSeed}==1){$a=1;$b=2;};
+Context()->variables->add(dx=>"Real");
+$f = Compute("(x+$a)/(x+$b)")->reduce;
+$df = $f->D('x')->reduce;
+$A = Formula("$df dx");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the differential [`dy\text{.}`]
+
+[`y=\displaystyle[$f]`]
+
+[_]{$A}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

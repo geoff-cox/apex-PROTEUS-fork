@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-approximate-7" assembly-id="ex-differentials-approximate-7">
+  <static seed="467">
+    <statement><p><m>{\sqrt[3]{123.8}}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>4.984</m>
+      </p>
+    </answer>
+    <solution><p>Use <m>y = {\sqrt[3]{x}}\text{;}</m> <m>dy = {0.333333\frac{1}{\left(\sqrt[3]{x}\right)^{2}}}\cdot dx</m> with <m>x=125</m> and <m>dx = -1.2\text{.}</m> Thus <m>dy = {-0.016}\text{;}</m> knowing <m>{\sqrt[3]{123.8}}={5}\text{,}</m> we have <m>{\sqrt[3]{123.8}} \approx {4.984}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_13.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserRoot.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$x0 = list_random(8,27,64,125,216);
+$dx = -random(0.3,1.5,0.1);
+if($envir{problemSeed}==1){$x0=64;$dx=-1};
+Context()->flags->set(tolType=>'absolute',tolerance=>10**-8);
+parser::Root->Enable;
+$f = Compute("root(3,x)");
+$df = $f->D('x');
+$x1 = $x0 + $dx;
+$dy = $dx * $df->eval(x=>$x0);
+$y = $f->eval(x=>$x0);
+$r = $y+$dy;
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$given = $f->substitute(x=>Formula("$x1"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use differentials to approximate the given value by hand.
+
+[`[$given]`]
+
+[_]{$r}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Use [`y = [$f]\text{;}`] [`dy = [$df]\cdot dx`] with [`x=[$x0]`] and [`dx = [$dx]\text{.}`] Thus [`dy = [$dy]\text{;}`] knowing [`[$given]=[$y]\text{,}`] we have [`[$given] \approx [$r]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

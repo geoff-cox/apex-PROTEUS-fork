@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-optimization-dog-stick-water-1" assembly-id="ex-optimization-dog-stick-water-1">
+  <static seed="458">
+    <statement><p>A woman throws a stick into a lake for her dog to fetch; the stick is <m>37</m> feet down the shore line and <m>32</m> feet into the water from there. The dog may jump directly into the water and swim, or run along the shore line to get closer to the stick before swimming. The dog runs about <m>{23\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}}</m> and swims about <m>{1.5\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}}\text{.}</m></p>
+<p>How far along the shore should the dog run to minimize the time it takes to get to the stick? (Hint: the figure from Example<nbsp/>4.3.8 can be useful.)</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>34.9086\ {\rm ft}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_3_16.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+($x,$y) = random_subset(2,10..40);
+$run = random(18,25,1);
+$swim = random(1.2,2.4,0.1);
+if($envir{problemSeed}==1){$x=15;$y=20;$run=22;$swim=1.5;};
+$runU = NumberWithUnits("$run ft/s");
+$swimU = NumberWithUnits("$swim ft/s");
+$z = max(0,$y - $swim*$x/sqrt($run**2 - $swim**2));
+$zU = NumberWithUnits("$z ft");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A woman throws a stick into a lake for her dog to fetch; the stick is [`[$y]`] feet down the shore line and [`[$x]`] feet into the water from there. The dog may jump directly into the water and swim, or run along the shore line to get closer to the stick before swimming. The dog runs about [`[$runU]`] and swims about [`[$swimU]\text{.}`]
+
+How far along the shore should the dog run to minimize the time it takes to get to the stick? (Hint: the figure from Example[$NBSP]*4.3.8 can be useful.)
+
+[_]{$zU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

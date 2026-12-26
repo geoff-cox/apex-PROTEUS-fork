@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$rate = random(3,8,1);
+$nd = list_random([2,3],[4,5],[4,7],[5,6],[5,7],[5,8]);
+$height = random(20,40,5);
+if($envir{problemSeed}==1){$rate=5;$nd=[2,3];$height=30;};
+$rateU = NumberWithUnits("$rate ft^3/s");
+Context("Fraction");
+$frac = Fraction($nd->[0],$nd->[1]);
+Context("Numeric");
+$speed = 4*$frac**2/pi/$height**2*$rate;
+$speedU = NumberWithUnits("$speed ft/s");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A company that produces landscaping materials is dumping sand into a conical pile. The sand is being poured at a rate of [`[$rateU]\text{.}`] The physical properties of the sand, in conjunction with gravity, ensure that the cone's height is roughly [`[$frac]`] the length of the diameter of the circular base.
+
+How fast is the cone rising when it has a height of [`[$height]`] feet?
+
+[_]{$speedU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-taylor-poly-3" assembly-id="TaC-taylor-poly-3">
+  <static seed="1022">
+    <statement><p>For some function <m>f(x)\text{,}</m> the Maclaurin polynomial of degree 4 is <m>p_4(x) = 6+3x-4x^2+5x^3-7x^4\text{.}</m> What is <m>p_2(x)\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>6+3x-4x^{2}</m>
+      </p>
+    </answer>
+    <solution><p>A higher-degree Maclaurin polynomial begins with the same terms as any lower-degree Maclaurin polynomial of the same function. Therefore,</p>
+<p><me>p_2(x) = 6+3x-4x^2\text{.}</me></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_3.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.3)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+  Context()->flags->set(
+  reduceConstants => 0,
+  reduceConstantFunctions => 0,
+  );
+$p = Formula("6+3*x-4*x^2");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+For some function [`f(x)\text{,}`] the Maclaurin polynomial of degree 4 is [`p_4(x) = 6+3x-4x^2+5x^3-7x^4\text{.}`] What is [`p_2(x)\text{?}`]
+
+[_]{$p}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+A higher-degree Maclaurin polynomial begins with the same terms as any lower-degree Maclaurin polynomial of the same function. Therefore,
+
+[```p_2(x) = 6+3x-4x^2\text{.}```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

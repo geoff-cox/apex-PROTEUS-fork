@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.2.47)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$b) = num_sort(random_subset(2,1..4));
+if($envir{problemSeed}==1){$a=1;$b=2};
+$f = Formula("x e^(-2x)");
+$F = Formula("(-x/2-1/4) e^(-2x)");
+Context("Fraction");
+$fracb = Fraction(-$b/2-1/4);
+$fraca = Fraction(-$a/2-1/4);
+$b2 = 2*$b;
+$a2 = 2*$a;
+$r = Formula("$fracb e^(-$b2) - $fraca e^(-$a2)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral. Note: the corresponding indefinite integral appears in Exercises[$NBSP]*5[$NDASH]*13.
+
+[`\ds \int_{[$a]}^{[$b]} [$f] \, dx`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

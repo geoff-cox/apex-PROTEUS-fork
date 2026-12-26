@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+($x,$y) = random_subset(2,10..40);
+$run = random(18,25,1);
+$swim = random(1.2,2.4,0.1);
+if($envir{problemSeed}==1){$x=30;$y=15;$run=22;$swim=1.5;};
+$runU = NumberWithUnits("$run ft/s");
+$swimU = NumberWithUnits("$swim ft/s");
+$z = max(0,$y - $swim*$x/sqrt($run**2 - $swim**2));
+$zU = NumberWithUnits("$z ft");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A woman throws a stick into a lake for her dog to fetch; the stick is [`[$y]`] feet down the shore line and [`[$x]`] feet into the water from there. The dog may jump directly into the water and swim, or run along the shore line to get closer to the stick before swimming. The dog runs about [`[$runU]`] and swims about [`[$swimU]\text{.}`]
+
+How far along the shore should the dog run to minimize the time it takes to get to the stick? (Google "calculus dog" to learn more about a dog's ability to minimize times.)
+
+[_]{$zU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-concavity-second-test-14" assembly-id="ex-graph-concavity-second-test-14">
+  <static seed="1">
+    <statement><p><m>f(x)={e^{-x^{2}}}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+<p><fillin characters="30" name="AnSwEr0003"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{NONE}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_4_3_42.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.42)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f = Formula("e^(-x^2)");
+$inflecs = List(Compute("1/sqrt(2)"),Compute("-1/sqrt(2)"));
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-inf,-1/sqrt(2)]"),Interval("[1/sqrt(2),inf)"));
+$dn = List(Interval("[-1/sqrt(2),1/sqrt(2)]"));
+$crit = List(0);
+$max = List(0);
+$min = List(Compute("none"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given. Find the critical points of [`f`] and use the Second Derivative Test, when possible, to determine the relative extrema. (Note: these are the same functions as in Exercises[$NBSP]*15[$NDASH]*28.)
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Enter the critical points, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

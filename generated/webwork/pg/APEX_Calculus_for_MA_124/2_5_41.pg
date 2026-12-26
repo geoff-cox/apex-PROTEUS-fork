@@ -1,0 +1,75 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.41)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(k=>'Real');
+$f = Formula("ln(k x)");
+$d = Formula("1/x");
+$showwork = '[@ explanation_box(message => "Show the work for both parts.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute [`\lzoo{x}{\ln(kx)}`] two ways. First by using the Chain Rule. Second, by using the logarithm rule [`\ln(ab) = \ln(a) + \ln(b)`] and then taking the derivative.
+
+[_]{$d}{20}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+In both cases the derivative is the same: [`1/x\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

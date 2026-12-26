@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.27)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$fname = list_random('f','g','h','j','k','p');
+$x = list_random('q','r','t','x','y','z');
+($a,$d) = random_subset(2,1..30);
+($b,$c,$e) = random_subset(3,-30..-1,1..30);
+if($envir{problemSeed}==1){$fname='f';$x='x';$a=16;$b=24;$c=3;$d=7;$e=-1;};
+Context()->variables->are($x => 'Real');
+$formula = Formula("($a $x^3+$b $x^2 + $c $x) (($d $x + $e)/($a $x^3+$b $x^2 + $c $x))")->reduce;
+$df = Formula("$d")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`[$fname]([$x]) = [$formula]`]
+
+[_]{$df}{80}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

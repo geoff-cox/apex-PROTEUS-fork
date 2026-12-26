@@ -1,0 +1,66 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.6.3.46)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$a = -ln(2);
+$b = ln(2);
+$F = Formula("sinh(x)");
+$r = $F->eval(x=>$b) - $F->eval(x=>$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given definite integral.
+
+Evaluate the definite integral [`\ds \int_{-\ln(2) }^{\ln(2) } \cosh(x) \, dx\text{.}`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

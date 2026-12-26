@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-hyperbolic-derivative-2" assembly-id="ex-hyperbolic-derivative-2">
+  <static seed="870">
+    <statement><p>Find the derivative of <m>f(x) = \cosh ^2x\text{.}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>2\cosh\mathopen{}\left(x\right)\sinh\mathopen{}\left(x\right)</m>
+      </p>
+    </answer>
+    <solution><p>Taking the derivative of <m>(\cosh x)^2</m> directly, one gets <m>2\cosh x\sinh x\text{;}</m> using the identity <m>\cosh^2x=\frac12(\cosh2x+1)</m> first, one gets <m>\sinh 2x\text{;}</m> by known hyperbolic identities, these are equal.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_6_3_12.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.6.3.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$f = Formula("(cosh(x))^2");
+$df = $f->D('x');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the derivative of the given function.
+
+Find the derivative of [`f(x) = \cosh ^2x\text{.}`]
+
+[_]{$df}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Taking the derivative of [`(\cosh x)^2`] directly, one gets [`2\cosh x\sinh x\text{;}`] using the identity [`\cosh^2x=\frac12(\cosh2x+1)`] first, one gets [`\sinh 2x\text{;}`] by known hyperbolic identities, these are equal.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

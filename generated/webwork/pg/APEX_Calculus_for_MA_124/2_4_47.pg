@@ -1,0 +1,66 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.47)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$trig = list_random('csc','cot','sec','tan');
+if($envir{problemSeed}==1){$trig = 'csc'};
+$formula = Formula("$trig(x)");
+$answer=$formula->D('x')->D('x');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the requested higher order derivative.
+
+[`f''(x)\text{,}`] where [`f(x) = [$formula]`]
+
+[_]{$answer}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-partial-fractions-decompose-no-solve-1" assembly-id="ex-partial-fractions-decompose-no-solve-1">
+  <static seed="841">
+    <statement><p><m>\ds {\frac{1}{x^{2}-7x}}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{A}{x}+\frac{B}{x-7}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_5_3.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.3)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserOneOf.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$r = non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$r=-3};
+Context("Form")->variables->add(s=>"Real",t=>"Real",A=>"Real",B=>"Real",C=>"Real");
+Context()->reductions->set("(-x)+y" => 1);
+$f = Formula("1/(x^2 + $r x)")->reduce;
+$template = Formula("s/x + t/(x+$r)")->reduce,
+@answer = ();
+for my $s (A..C) {
+  for my $t (A..C) {
+    if ($s ne $t) {
+      for my $ss ("","-") {
+        for my $st ("","-") {
+          push(@answer,$template->substitute(s=>Formula("$ss $s"),t=>Formula("$st $t"))->reduce);
+        }
+      }
+    }
+  }
+}
+$evaluator = $answer[0]->cmp(
+  bypass_equivalence_test => 1,
+  checker=> sub {
+  my ($correct,$student,$ansHash) = @_;
+  for my $ans (@answer) {
+    if ($ans->cmp->evaluate($student)->{score} == 1) {return 1};
+  }
+  Value->Error("Your answer should use paramaters A, B, and/or C.") unless ($student->usesOneOf(A..C));
+  return 0;
+});
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Decompose without solving for the coefficients, as done in Example[$NBSP]*6.5.2.
+
+[`\ds [$f]`]
+
+[@KeyboardInstructions('Use [|A|]*, [|B|]*, and [|C|]* as needed. Do not actually solve for these coefficients.')@]**
+
+[_]{$evaluator}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

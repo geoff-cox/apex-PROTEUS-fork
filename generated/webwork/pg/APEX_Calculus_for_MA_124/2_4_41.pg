@@ -1,0 +1,73 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.41)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+Context()->noreduce('(-x)+y','(-x)-y');
+$a = non_zero_random(-9,9,1);
+($b,$c) = random_subset(2,-30..-1,1..30);
+if($envir{problemSeed}==1){$a=6;$b=-18;$c=-24;};
+$formula = Formula("$a x^2 + $b x + $c")->reduce;
+@x = (Fraction(-$b,2*$a));
+$answer = List(@x);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the [`x`]-values where the graph of the function has a horizontal tangent line.
+
+[`f(x) = [$formula]`]
+
+[@KeyboardInstructions('Use commas to separate more than one [`x`]-value. If there are no such [`x`]-values, answer with [|NONE|]*.')@]**
+
+[_]{$answer}{15}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

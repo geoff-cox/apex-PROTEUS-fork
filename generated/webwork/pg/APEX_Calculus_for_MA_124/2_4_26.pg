@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.26)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$fname = list_random('f','g','h','j','k','p');
+$x = list_random('q','r','t','x','y','z');
+($a,$b) = random_subset(2,3,5,7,9);
+$pm = list_random('+','-');
+if($envir{problemSeed}==1){$fname='g';$x='t';$a=5;$b=3;$pm='-';};
+Context()->variables->are($x => 'Real');
+$formula = Formula("($x^$a $pm $x^$b) / e^($x)")->reduce;
+$df = Formula("(-$x^$a + $a $x^($a-1) - $pm $x^$b $pm $b $x^($b-1)) / e^($x)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`[$fname]([$x]) = [$formula]`]
+
+[_]{$df}{80}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

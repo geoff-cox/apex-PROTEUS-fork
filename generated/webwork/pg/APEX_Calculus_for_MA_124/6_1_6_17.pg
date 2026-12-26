@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(-9,-1,1);
+$b = random(1,9,1);
+$trig = list_random('sin','cos');
+if($envir{problemSeed}==1){$m=-6;$b=3;$trig='cos'};
+Context("Fraction");
+$f = Formula("$trig($b+$m x)")->reduce;
+$trigAD =Formula("-$trig(x)")->D('x');
+$F = $trigAD->substitute(x=>Formula("$b+$m x"));
+$F = FormulaUpToConstant("$F/$m")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving trigonometric functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

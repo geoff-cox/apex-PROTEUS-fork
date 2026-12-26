@@ -1,0 +1,88 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+  ymin=-.5,ymax=1.1,%
+  xmin=-1.1,xmax=1.1,%
+]
+
+\addplot [firstcurvestyle,infiniteleft,domain=-1:0] {x^2};
+\addplot [firstcurvestyle,infiniteright,domain=0:1] {x};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 0,0) node [below right,black] {\((0,0)\)} circle (2.4pt);
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = \begin{cases}x^2,\amp x\leq0\\x,\amp x\gt0\end{cases}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"The graph of a piecewise-defined function with a relative minimum at the origin.")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(0)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$dne}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

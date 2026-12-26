@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1.11</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Integrating by substitution: the antiderivative of <span class="process-math">\(\tan(x)\)</span>.</span>
+</h2>
+<div class="para">Evaluate <span class="process-math">\(\int \tan(x) \, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">The previous paragraph established that we did not know the antiderivatives of tangent, hence we must assume that we have learned something in this section that can help us evaluate this indefinite integral.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Rewrite <span class="process-math">\(\tan(x)\)</span> as <span class="process-math">\(\sin(x) /\cos(x)\text{.}\)</span> While the presence of a composition of functions may not be immediately obvious, recognize that <span class="process-math">\(\cos(x)\)</span> is “inside” the <span class="process-math">\(1/x\)</span> function. Therefore, we see if setting <span class="process-math">\(u = \cos(x)\)</span> returns usable results. We have that <span class="process-math">\(du = -\sin(x) \, dx\text{,}\)</span> hence <span class="process-math">\(-du = \sin(x) \, dx\text{.}\)</span> We can integrate:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\int \tan(x) \, dx \amp = \int \frac{\sin(x) }{\cos(x) }\, dx\\
+\amp = \int \frac1{\underbrace{\cos(x) }_u}\underbrace{\sin(x) \, dx}_{-du}\\
+\amp = \int \frac {-1}u \, du\\
+\amp = -\ln\abs{u} + C\\
+\amp = -\ln\abs{\cos(x) } + C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub6-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Some texts prefer to bring the <span class="process-math">\(-1\)</span> inside the logarithm as a power of <span class="process-math">\(\cos(x)\text{,}\)</span> as in:</div>
+<div class="displaymath process-math">
+\begin{align*}
+-\ln\abs{\cos(x) } + C \amp = \ln\abs{(\cos(x) )^{-1}} + C\\
+\amp = \ln\abs{ \frac{1}{\cos(x) }} + C\\
+\amp = \ln\abs{\sec(x) } + C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub6-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Thus the result they give is <span class="process-math">\(\int \tan(x) \, dx = \ln\abs{\sec(x) } + C\text{.}\)</span> These two answers are equivalent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub6-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.1.11.1"><a tabindex="-1" href="#ex_sub6-3" title="Copy heading and permalink for Solution 6.1.11.1" aria-label="Copy heading and permalink for Solution 6.1.11.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.1.11: Integrating by substitution: the antiderivative of \tan(x)"><a tabindex="-1" href="#ex_sub6" title="Copy heading and permalink for Example 6.1.11: Integrating by substitution: the antiderivative of \tan(x)" aria-label="Copy heading and permalink for Example 6.1.11: Integrating by substitution: the antiderivative of \tan(x)">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_substitution.html#ex_sub6">In Context</a></span>
+</body>
+</html>

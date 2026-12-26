@@ -1,0 +1,77 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$h = non_zero_random(-4,4,1);
+$k = list_random(4,9,16,25,36);
+$r = non_zero_random(-9,9,1);
+$A = non_zero_random(-5,5,1);
+$C = non_zero_random(-5,5,1);
+if($envir{problemSeed}==1){$h=-1;$k=16;$r=7;$A=-2;$C=1;};
+$sqrtk = sqrt($k);
+Context("Fraction");
+$B = Fraction(1-$A,2);
+$C = Fraction($C,2);
+$f = Formula("(($A+2*$B)x^2 + (-2*$A*$h - 2*$B*$r + $C*$sqrtk - 2*$B*$h)x + ($A*($h)**2 + $A*$k - $r*$C*$sqrtk + 2*$r*$B*$h))/((x-$r)(x^2+(-2*$h) x+(($h)^2+$k)))")->reduce;
+Context()->flags->set(reduceConstantFunctions=>0);
+$F = FormulaUpToConstant("$A ln(abs(x-$r)) + $B ln(x^2+(-2*$h) x+(($h)^2+$k)) + $C atan((x-$h)/$sqrtk)")->reduce;
+$F->{test_at} = [[$r-0.25],[$r+0.25]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

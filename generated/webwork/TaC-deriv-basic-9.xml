@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-deriv-basic-9" assembly-id="TaC-deriv-basic-9">
+  <static seed="165">
+    <statement><p>If <m>f(x)</m> describes a position function, then <m>\fp(x)</m> describes what kind of function? What kind of function is <m>\fpp(x)\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{a velocity function}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{an acceleration function}</m>
+      </p>
+    </answer>
+    <solution><p><m>\fp(x)</m> is a velocity function, and <m>\fpp(x)</m> is acceleration.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_3_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('a velocity function'=>{});
+Context()->strings->add(
+  'velocity'=>{alias=>'a velocity function'},
+  'velocity function'=>{alias=>'a velocity function'},
+);
+$velocity = Compute("a velocity function");
+Context()->strings->add('an acceleration function'=>{});
+Context()->strings->add(
+  'acceleration'=>{alias=>'an acceleration function'},
+  'acceleration function'=>{alias=>'an acceleration function'},
+);
+$acceleration = Compute("an acceleration function");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+If [`f(x)`] describes a position function, then [`\fp(x)`] describes what kind of function? What kind of function is [`\fpp(x)\text{?}`]
+
+[@KeyboardInstructions('What kind of function is [`\fp(x)\text{?}`]')@]**
+
+[_]{$velocity}{20}
+
+[@KeyboardInstructions('What kind of function is [`\fpp(x)\text{?}`]')@]**
+
+[_]{$acceleration}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+[`\fp(x)`] is a velocity function, and [`\fpp(x)`] is acceleration.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

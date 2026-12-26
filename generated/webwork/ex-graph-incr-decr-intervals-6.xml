@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-incr-decr-intervals-6" assembly-id="ex-graph-incr-decr-intervals-6">
+  <static seed="371">
+    <statement><p><m>f(x)={\frac{x^{2}-1}{x^{2}-9}}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+<p><fillin characters="30" name="AnSwEr0003"/></p>
+<p><fillin characters="30" name="AnSwEr0004"/></p>
+<p><fillin characters="30" name="AnSwEr0005"/></p>
+<p><fillin characters="30" name="AnSwEr0006"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left(-\infty ,-3\right)\cup \left(-3,3\right)\cup \left(3,\infty \right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left(-\infty ,-3\right), \left(-3,0\right]</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left[0,3\right), \left(3,\infty \right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{NONE}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_3_20.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($r,$t) = random_subset(2,1..9);
+$R = ($r)**2;
+$T = ($t)**2;
+$crit=List(0);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$f = Formula("(x^2-$R)/(x^2-$T)")->reduce;
+$domain = Compute("(-inf,-$t)U(-$t,$t)U($t,inf)");
+$inc = List(Interval("[0,$t)"),Interval("($t,inf)"));
+$dec = List(Interval("(-inf,-$t)"),Interval("(-$t,0]"));
+$max = List(Compute("None"));
+$min = List(0);
+if ($r < $t) {
+  ($inc,$dec) = ($dec,$inc);
+  ($max,$min) = ($min,$max);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Give the domain of [`f\text{.}`]
+
+a.  Find the critical numbers of [`f\text{.}`]
+
+a.  Find the intervals on which [`f`] is increasing.
+
+a.  Find the intervals on which [`f`] is decreasing.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative maximum.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative minimum.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Give the domain of [`f`] using interval notation. Use [|U|]* for union if the domain consists of more than one interval.')@]**
+
+[_]{$domain}{30}
+
+[@KeyboardInstructions('Enter the critical numbers of [`f\text{,}`] separating with commas if needed. If there are no critical numbers, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is increasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$inc}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is decreasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dec}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

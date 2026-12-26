@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-intro-graph-approx-2" assembly-id="ex-deriv-intro-graph-approx-2">
+  <static seed="145">
+    <introduction><p>The graph of <m>f(x)=\frac{1}{x+1}</m> is shown.</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-deriv-intro-graph-approx-2-image-1" width="47%">
+<shortdescription>Graph of function f(x) = 1 divided by (x+1).</shortdescription>
+</image>
+</introduction>
+    <task>
+      <statement><p>Use the graph to approximate the slope of the tangent line to <m>f</m> at <m>(0,1)</m> and <m>(1,0.5)\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>-1, -0.25</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>Using the definition of the derivative, find <m>\fp(x)\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>\frac{-1}{\left(x+1\right)^{2}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>Use the derivative to find the slope of the tangent line at the points <m>(0,1)</m> and <m>(1,0.5)\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>-1, -0.25</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_1_3_28.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.3.28)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+@approx=(
+  Compute("-1")->with(tolType=>'absolute',tolerance=>0.2),
+  Compute("-1/4")->with(tolType=>'absolute',tolerance=>0.1)
+);
+$approx_list=List($approx[0],$approx[1]);
+$derivative=Formula("-1/(x+1)^2");
+$slopes=List(-1,'-1/4');
+$showwork = '[@ explanation_box(message => "Show your work.") @]*';
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+      ytick={1,2,3,4,5},
+      ymin=-.5,ymax=5.5,%
+      xmin=-1.1,xmax=3.1,%
+      grid=major
+]
+
+\addplot [firstcurvestyle,infinite,domain=-.9:3.1,samples=50] {1/(x+1)};
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The graph of [`f(x)=\frac{1}{x+1}`] is shown.
+
+>> [@image(insertGraph($image_1), width=>282, alt=>qq"Graph of function f(x) = 1 divided by (x\+1).")@]*  <<
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Use the graph to approximate the slope of the tangent line to [`f`] at [`(0,1)`] and [`(1,0.5)\text{.}`]
+
+[@KeyboardInstructions('Enter your answers as a comma-separated list of values.')@]**
+
+[_]{$approx_list}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Using the definition of the derivative, find [`\fp(x)\text{.}`]
+
+[_]{$derivative}{10}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Use the derivative to find the slope of the tangent line at the points [`(0,1)`] and [`(1,0.5)\text{.}`]
+
+[@KeyboardInstructions('Enter your answers as a comma-separated list of values.')@]**
+
+[_]{$slopes}{10}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

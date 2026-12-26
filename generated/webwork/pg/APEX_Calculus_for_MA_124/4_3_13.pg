@@ -1,0 +1,103 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "parserMultiAnswer.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$D = random(10,20,1);
+if($envir{problemSeed}==1){$D=12;};
+$w = Compute("$D/sqrt(3)");
+$h = Compute("sqrt($D^2 - $w^2)");
+$wU = NumberWithUnits("$w in");
+$hU = NumberWithUnits("$h in");
+$multians = MultiAnswer($wU, $hU)->with(
+  singleResult => 1,
+  checker => sub {
+    my ( $correct, $student, $self ) = @_;
+    my ( $stu1, $stu2 ) = @{$student};
+    my ( $cor1, $cor2 ) = @{$correct};
+    if ( ($cor1 == $stu1 && $cor2 == $stu2) ||
+         ($cor1 == $stu2 && $cor2 == $stu1) ) {
+        return 1;
+    } else {
+        return 0;
+    }
+  }
+);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}[scale=1.8]
+  \draw [thick] (0,0) circle (1cm);
+  \draw [thick] (-.6,.8) -- node [pos=.5,right] { \(12\)} (.6,-.8);
+  \draw [thick] (-.6,-.8) rectangle (.6,.8);
+  \draw (.7,0) node { \(h\)} (0,.7) node { \(w\)};
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The strength [`S`] of a wooden beam is directly proportional to its cross sectional width [`w`] and the square of its height [`h\text{.}`] that is, [`S = kwh^2`] for some constant [`k\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>150, alt=>qq"A circle with a rectangle divided diagonally inscribed inside it.")@]*  <<
+
+Given a circular log with diameter of [`[$D]`] inches, what sized beam can be cut from the log with maximum strength?
+
+[@KeyboardInstructions('Enter the cross-sectional dimensions here.')@]**
+
+[_]{$multians}{20}
+
+[_]{$multians}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

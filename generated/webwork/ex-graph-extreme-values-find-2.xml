@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-extreme-values-find-2" assembly-id="ex-graph-extreme-values-find-2">
+  <static seed="339">
+    <statement><p><m>f(x) = {x^{3}+3x^{2}-45x-8}</m> on <m>[{0},4]</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-8</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-89</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_18.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.18)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction-NoDecimals");
+$r = random(-9,-1,1);
+$s = random(1,9,1);
+$d = non_zero_random(-9,9,1);
+$high = $s+random(1,2,1);
+if($envir{problemSeed}==1){$r=-2;$s=5;$d=3;$high=6};
+$low = Real(0);
+$b = Fraction(-3*($r+$s)/2);
+$c = 3*$r*$s;
+$f = Formula("x^3+$b x^2+$c x+$d")->reduce;
+$max = Fraction(max($f->eval(x=>$low),$f->eval(x=>$high),$f->eval(x=>$s)));
+$min = Fraction(min($f->eval(x=>$low),$f->eval(x=>$high),$f->eval(x=>$s)));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the extreme values of the function on the given interval. 
+
+[`f(x) = [$f]`] on [`[[$low],[$high]]`]
+
+[@KeyboardInstructions(q"Enter the maximimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$max}{10}
+
+[@KeyboardInstructions(q"Enter the minimimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$min}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

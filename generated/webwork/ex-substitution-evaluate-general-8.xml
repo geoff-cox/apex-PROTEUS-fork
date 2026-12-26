@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-evaluate-general-8" assembly-id="ex-substitution-evaluate-general-8">
+  <static seed="709">
+    <statement><p><m>\ds \int {\frac{5}{6x+3}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left({\frac{5}{6}}\right)\ln\mathopen{}\left(\left|6x+3\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_60.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.60)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$b,$c) = random_subset(3,1..9);
+if($envir{problemSeed}==1){$a=7;$b=3;$c=2;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+Context()->variables->set(x => {limits => [-$c/$b-2,-$c/$b+2]});
+$f = Formula("$a/($b x+$c)")->reduce;
+$frac = Fraction($a,$b);
+$F = FormulaUpToConstant("$frac ln(abs($b x+$c))")->reduce;
+$F->{test_at} = [[-$c/$b-2],[-$c/$b+2]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-error-3" assembly-id="ex-differentials-error-3">
+  <static seed="487">
+    <statement><p>What is the propagated error in the measurement of the cross sectional area of a circular log if the diameter is measured at <m>20''\text{,}</m> accurate to <m>1/16''\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1.9635\ {\rm in^{2}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_33.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.33)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$diameter = random(12,20,1);
+$dx = list_random(2,4,8,16);
+if($envir{problemSeed}==1){$diameter=15;$dx=4};
+$f = Compute("pi/4*x^2");
+$df = $f->D('x');
+$err = $df->eval(x=>$diameter) * 1/$dx;
+$errU = NumberWithUnits("$err in^2");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+What is the propagated error in the measurement of the cross sectional area of a circular log if the diameter is measured at [`[$diameter]''\text{,}`] accurate to [`1/[$dx]''\text{?}`]
+
+[@KeyboardInstructions('Type [|in^2|]* for square inches.')@]**
+
+[_]{$errU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,74 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.3.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserImplicitPlane.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$b=non_zero_random(-10,10,1);
+$c=non_zero_random(-9,9,1);
+$a=non_zero_random(-9,9,1);
+do {$a=non_zero_random(-9,9,1)} until ($a+$c != 0);
+if($envir{problemSeed}==1){$a=10;$b=1;$c=9;};
+Context("ImplicitPlane");
+Context()->variables->are(x=>'Real',y=>'Real');
+$f=Formula("$b/(x+$c)")->reduce;
+$fa=$f->eval(x=>$a);
+$h=0.1;
+$m=($f->eval(x=>$a+$h) - $fa)/$h;
+$tangentline=Compute("y=$m(x-$a)+$fa");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f`] and an [`x`]-value [`a`] are given. Approximate the equation of the tangent line to the graph of [`f`] at [`x=a`] by numerically approximating [`f'(a)\text{,}`] using [`h=0.1\text{.}`]
+
+[`f(x) = [$f]`] and [`a=[$a]`]
+
+[_]{$tangentline}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

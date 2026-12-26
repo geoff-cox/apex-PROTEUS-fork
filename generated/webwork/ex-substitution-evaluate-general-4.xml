@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-evaluate-general-4" assembly-id="ex-substitution-evaluate-general-4">
+  <static seed="705">
+    <statement><p><m>\ds \int x^{2} \csc^2\left({x^{3}-9}\right) \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>C-\cot\mathopen{}\left(x^{3}-9\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_56.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.56)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(3,9,1);
+$c = non_zero_random(-9,9,1);
+$trig = list_random('tan','-cot');
+if($envir{problemSeed}==1){$m=3;$c=1;$trig='-cot'};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$dt = ($trig eq 'tan') ? '\sec^2' : '\csc^2';
+$h = Formula("x^$m+$c")->reduce;
+$g = Formula("$trig(x)")->D('x')->reduce->substitute(x=>$h)->reduce;
+$f = Formula("x^($m-1) $g")->reduce;
+$F = FormulaUpToConstant("$trig(x^$m+$c)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int x^{[$m-1]} [$dt]\left([$h]\right) \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

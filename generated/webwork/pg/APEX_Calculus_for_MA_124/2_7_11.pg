@@ -1,0 +1,98 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.7.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$n = random(2,4,1);
+$d = list_random(6*$n,4*$n,3*$n);
+$trig = list_random('sin','cos');
+if($envir{problemSeed}==1){$n=2; $d=6; $trig='sin';};
+$x0 = Formula("pi/$d");
+$f = Formula("$trig($n x)");
+($num2,$den2) = Fraction($f->eval(x=>$x0->eval(x=>0))**2)->value;
+if ($num2 == 3) {
+  $y0 = Formula("sqrt(3)/2");
+} elsif ($den2 == 2) {
+  $y0 = Formula("sqrt(2)/2");
+} else {
+  $y0 = Formula("1/2");
+};
+$fp = $f->D('x');
+$fpx0 = $fp->eval(x=>$x0->eval(x=>0));
+$fipy0 = 1/$fpx0;
+if ($fipy0 == 1/sqrt(3)) {$fipy0 = Formula("sqrt(3)/3");}
+elsif ($fipy0 == 2/(3*sqrt(3))) {$fipy0 = Formula("2 sqrt(3)/9");}
+elsif ($fipy0 == 1/(2*sqrt(3))) {$fipy0 = Formula("sqrt(3)/6");}
+elsif ($fipy0 == 1/sqrt(2)) {$fipy0 = Formula("sqrt(2)/2");}
+elsif ($fipy0 == sqrt(2)/3) {$fipy0 = Formula("sqrt(2)/3");}
+elsif ($fipy0 == 1/(2*sqrt(2))) {$fipy0 = Formula("sqrt(2)/4");}
+elsif ($fipy0 == 1) {$fipy0 = Formula("1");}
+elsif ($fipy0 == 2/3) {$fipy0 = Formula("2/3");}
+elsif ($fipy0 == 1/2) {$fipy0 = Formula("1/2");};
+$d2 = 2*$n;
+if ($trig eq 'sin') {
+  $low = Formula("-pi/$d2");
+  $high = Formula("pi/$d2");
+} else {
+  $low = Formula("0");
+  $high = Formula("pi/$n");
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An invertible function [`f(x)`] is given along with a point that lies on its graph. Using Theorem[$NBSP]*2.7.5, evaluate [`\left(f^{-1}\right)'(x)`] at the indicated value.
+
+The point [`\left([$x0],[$y0]\right)`] is on the graph of [`f(x) = [$f],
+                [$low]\leq x\leq [$high]\text{.}`] Find [`\left(f^{-1}\right)'\left([$y0]\right)\text{.}`]
+
+[_]{$fipy0}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

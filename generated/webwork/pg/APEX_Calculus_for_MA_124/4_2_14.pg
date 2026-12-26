@@ -1,0 +1,104 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$distance = random(80,120,5);
+$height = random(5,6,1);
+$rate = random(3,8,1);
+if($envir{problemSeed}==1){$distance=100;$height=5;};
+$heightU = NumberWithUnits("$height ft");
+$elev = $distance + $height;
+$elevU = NumberWithUnits("$elev ft");
+$speed = 2*$distance*$rate*pi/180;
+$speedU = NumberWithUnits("$speed ft/min");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A hot air balloon lifts off from ground rising vertically. From [`[$distance]`] feet away, a [`[$heightU]`] tall woman tracks the path of the balloon. When her sightline with the balloon makes a [`45^\circ`] angle with the horizontal, she notes the angle is increasing at about [`[$rate]^\circ`] per minute.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the elevation of the balloon?
+
+[_]{$elevU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How fast is it rising?
+
+[_]{$speedU}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

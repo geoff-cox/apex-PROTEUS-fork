@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-chain-tangent-6" assembly-id="ex-deriv-chain-tangent-6">
+  <static seed="271">
+    <statement><p>Compute <m>\lzoo{x}{\ln\mathopen{}\left(x^k\right)\mathclose{}}</m> two ways. First by using the Chain Rule. Second, by using the logarithm rule <m>\ln\mathopen{}\left(a^p\right)\mathclose{} = p\ln(a)</m> (for positive <m>a</m>) and then taking the derivative.</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{k}{x}</m>
+      </p>
+    </answer>
+    <solution><p>In both cases the derivative is the same: <m>k/x\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_5_42.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.42)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(k=>'Real');
+$f = Formula("ln(x^k)");
+$d = Formula("k/x");
+$showwork = '[@ explanation_box(message => "Show the work for both parts.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute [`\lzoo{x}{\ln\mathopen{}\left(x^k\right)\mathclose{}}`] two ways. First by using the Chain Rule. Second, by using the logarithm rule [`\ln\mathopen{}\left(a^p\right)\mathclose{} = p\ln(a)`] (for positive [`a`]) and then taking the derivative.
+
+[_]{$d}{20}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+In both cases the derivative is the same: [`k/x\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

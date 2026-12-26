@@ -1,0 +1,125 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.8)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "PCCmacros.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+$speed = random(400,600,50);
+$speedU = NumberWithUnits("$speed mi/h");
+@a = (random(1000,2000,100), random(100,500,50), 0);
+if($envir{problemSeed}==1){$a[0]=1000,$a[1]=100;};
+@aU = map{NumberWithUnits("$_ ft")}(@a);
+@b = map{100*$speed*5280/3600/(100**2 + $_**2)}(@a);
+@bU = map{NumberWithUnits("$_ rad/s")}(@b);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An F-22 aircraft is flying at [$speedU] with an elevation of [`100\,\text{ft}`] on a straight-line path that will take it directly over an anti-aircraft gun as in Exercise[$NBSP]*4.2.7 (note the lower elevation here).
+
+How fast (in radians per second) must the gun be able to turn to accurately track the aircraft when the plane is:
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$aU[0]]`] away?
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+[_]{$bU[0]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$aU[1]]`] away?
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+[_]{$bU[1]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Directly overhead?
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+[_]{$bU[2]}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

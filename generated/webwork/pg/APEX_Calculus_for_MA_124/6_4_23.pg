@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.23)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$h = non_zero_random(-9,9,1);
+$m = random(1,9,1);
+if($envir{problemSeed}==1){$h=-2;$m=3;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("1/(x^2 - (2*$h) x + (($h)^2+$m^2))^2")->reduce;
+$frac = Fraction(1,2*$m**2);
+$frac2 = Fraction(1,2*$m**3);
+$F = FormulaUpToConstant("$frac (x-$h)/(x^2 - (2*$h) x + (($h)^2+$m^2)) + $frac2 atan((x-$h)/$m) ")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral. Trigonometric Substitution may not be required.
+
+[`\ds \int [$f]\, dx`]
+
+[_]{$F}{50}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

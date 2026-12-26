@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-extreme-values-find-8" assembly-id="ex-graph-extreme-values-find-8">
+  <static seed="345">
+    <statement><p><m>f(x) = {e^{x}\sin\mathopen{}\left(x\right)}</m> on <m>[{0},{\pi }]</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{e^{\frac{3\pi }{4}}}{\sqrt{2}}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_24.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Numeric");
+$trig='sin';
+$low = Formula("0");
+$high = Formula("pi");
+$f = Formula("e^x $trig(x)");
+$a = Formula("3pi/4");
+$max = Compute("e^($a)/sqrt(2)");
+$min = Compute("0");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the extreme values of the function on the given interval. 
+
+[`f(x) = [$f]`] on [`[[$low],[$high]]`]
+
+[@KeyboardInstructions(q"Enter the maximimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$max}{10}
+
+[@KeyboardInstructions(q"Enter the minimimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$min}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

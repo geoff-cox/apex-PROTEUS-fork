@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-evaluate-general-2" assembly-id="ex-substitution-evaluate-general-2">
+  <static seed="703">
+    <statement><p><m>\ds \int {\left(10x^{4}+3x^{2}\right)\mathopen{}\left(8x^{5}+4x^{3}+7\right)^{6}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{28}}\mathopen{}\left(8x^{5}+4x^{3}+7\right)^{7}+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_54.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.54)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = random(1,9,1);
+($b,$c) = random_subset(2,-9..-1,1..9);
+($n,$m) = num_sort(random_subset(2,2..6));
+$p = random(4,9,1);
+if($envir{problemSeed}==1){$a=5;$b=5;$c=2;$m=3;$n=2;$p=8;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$u = Formula("$a x^$m + $b x^$n + $c")->reduce;
+$g = gcd($a*$m,$b*$n);
+$A = $a*$m/$g;
+$B = $b*$n/$g;
+$f = Formula("($A x^($m-1) + $B x^($n-1))($u)^$p")->reduce;
+$F = FormulaUpToConstant("1/(($p+1)*$g) ($u)^($p+1)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

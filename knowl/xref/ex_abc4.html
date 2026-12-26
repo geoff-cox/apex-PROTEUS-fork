@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.1.12</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding the area of a triangle.</span>
+</h2>
+<div class="para">Compute the area of the regions bounded by the lines<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para">
+<span class="process-math">\(y=x+1\text{,}\)</span> <span class="process-math">\(y=-2x+7\)</span> and <span class="process-math">\(y=-\frac12x+\frac52\text{,}\)</span> as shown in <a href="sec_ABC.html#fig_abc4" class="xref" data-knowl="./knowl/xref/fig_abc4.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.1.13">Figure 7.1.13</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_abc4.svg" role="img" class="contained" alt="Graph of the triangle having corners on the points (1,2), (2,3) and (3,1)."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_abc4-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_abc4-2-1-1">Graph showing the enclosed area of the triangular region bounded by <span class="process-math">\(y=x+1\text{,}\)</span> <span class="process-math">\(y=-2x+7\)</span> and <span class="process-math">\(y=-\frac12x+\frac52\text{.}\)</span> The corners of the triangle are the points <span class="process-math">\((1,2) \text{,}\)</span> <span class="process-math">\((2,3) \)</span> and <span class="process-math">\((3,1) \text{.}\)</span> The line <span class="process-math">\(y=x+1\)</span> lies above the line <span class="process-math">\(y=-\frac12x+\frac52\)</span> between <span class="process-math">\(x=1\)</span> and <span class="process-math">\(x=2\text{.}\)</span> The line <span class="process-math">\(y=-2x+7\)</span> also lies above the line <span class="process-math">\(y=-\frac12x+\frac52\)</span> between <span class="process-math">\(x=2\)</span> and <span class="process-math">\(x=3\text{.}\)</span> For integrating in terms of <span class="process-math">\(y\text{,}\)</span> the line <span class="process-math">\(y=x+1\)</span> lies to the left of <span class="process-math">\(y=-2x+7\)</span> between <span class="process-math">\(y=2\)</span> and <span class="process-math">\(y=3\text{.}\)</span> The line <span class="process-math">\(y=-\frac12x+\frac52\)</span> lies to the left of <span class="process-math">\(y=-2x+7\)</span> between <span class="process-math">\(y=1\)</span> and <span class="process-math">\(y=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_abc4-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.1.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graphing a triangular region in <a href="sec_ABC.html#ex_abc4" class="xref" data-knowl="./knowl/xref/ex_abc4.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.1.12: Finding the area of a triangle">Example 7.1.12</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.1.13"><a tabindex="-1" href="#fig_abc4" title="Copy heading and permalink for Figure 7.1.13" aria-label="Copy heading and permalink for Figure 7.1.13">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">Recognize that there are two “top” functions to this region, causing us to use two definite integrals.</div>
+<div class="displaymath process-math">
+\begin{align*}
+\text{Total Area}  \amp = \int_1^2\big((x+1)-(-\frac12x+\frac52)\big)\, dx\\
+\amp \quad + \int_2^3\big((-2x+7)-(-\frac12x+\frac52)\big)\, dx\\
+\amp = 3/4+3/4\\
+\amp =3/2\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We can also approach this by converting each function into a function of <span class="process-math">\(y\text{.}\)</span> This also requires 2 integrals, so there isn’t really any advantage to doing so. We do it here for demonstration purposes.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The “top” function is always <span class="process-math">\(x=\frac{7-y}2\)</span> while there are two “bottom” functions. Being mindful of the proper integration bounds, we have</div>
+<div class="displaymath process-math">
+\begin{align*}
+\text{Total Area}  \amp = \int_1^2\big(\frac{7-y}2 - (5-2y)\big)\, dy + \int_2^3\big(\frac{7-y}2-(y-1)\big)\, dy\\
+\amp = 3/4 + 3/4\\
+\amp = 3/2\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Of course, the final answer is the same. (It is interesting to note that the area of all 4 subregions used is 3/4. This is coincidental.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_abc4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.1.12.1"><a tabindex="-1" href="#ex_abc4-3" title="Copy heading and permalink for Solution 7.1.12.1" aria-label="Copy heading and permalink for Solution 7.1.12.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.1.12: Finding the area of a triangle"><a tabindex="-1" href="#ex_abc4" title="Copy heading and permalink for Example 7.1.12: Finding the area of a triangle" aria-label="Copy heading and permalink for Example 7.1.12: Finding the area of a triangle">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_ABC.html#ex_abc4">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.11</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Improper integration of functions with infinite range.</span>
+</h2>
+<div class="para">Evaluate the following improper integrals:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical">
+<ol class="decimal cols2 multicolumn" id="ex_impint3-2-2-1">
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_0^1\frac1{\sqrt{x}}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint3-2-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_{-1}^1\frac{1}{x^2}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint3-2-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<ol class="decimal" id="ex_impint3-3-1-1">
+<li>
+<div class="para logical">
+<div class="para">A graph of <span class="process-math">\(f(x) = 1/\sqrt{x}\)</span> is given in <a href="sec_improper_integration.html#fig_impint3" class="xref" data-knowl="./knowl/xref/fig_impint3.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.12">Figure 6.8.12</a>. Notice that <span class="process-math">\(f\)</span> has a vertical asymptote at <span class="process-math">\(x=0\text{;}\)</span> in some sense, we are trying to compute the area of a region that has no “top.” Could this have a finite value?</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_impint3.html">
+\begin{align*}
+\int_0^1 \frac{1}{\sqrt{x}}\, dx \amp = \lim_{a\to0^+}\int_a^1 \frac1{\sqrt{x}}\, dx\\
+\amp =  \lim_{a\to0^+} 2\sqrt{x}\Big|_a^1\\
+\amp = \lim_{a\to0^+} 2\left(\sqrt{1}-\sqrt{a}\right)\\
+\amp =  2\text{.}
+\end{align*}
+</div>
+<div class="para">It turns out that the region does have a finite area even though it has no upper bound (strange things can occur in mathematics when considering the infinite).</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details class="aside aside-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">Aside</span></h3></summary>
+<aside class="aside aside-like knowl__content">
+<div class="para">In <a href="sec_improper_integration.html#def_imp_int2" class="xref" data-knowl="./knowl/xref/def_imp_int2.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 6.8.10: Improper Integration with Infinite Range">Definition 6.8.10</a>, <span class="process-math">\(c\)</span> can be one of the endpoints (<span class="process-math">\(a\)</span> or <span class="process-math">\(b\)</span>). In that case, there is only one limit to consider as part of the definition.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-3-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</aside></details>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint3.svg" role="img" class="contained" alt="Graph of function 1 over square root of x."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint3-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint3-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(10\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(2\text{.}\)</span> The function <span class="process-math">\(f(x)=\frac{1}{\sqrt{x}}\)</span> starts at <span class="process-math">\((0,10)\)</span> then it decreases sharply while being very close to the <span class="process-math">\(y\)</span> axis at about <span class="process-math">\(y=4\)</span> it starts diverging away, it moves away from the <span class="process-math">\(y\)</span> axis and appears to move almost parallel to the <span class="process-math">\(x\)</span> axis until <span class="process-math">\(x=1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x)=\frac{1}{\sqrt{x}}\)</span> in <a href="sec_improper_integration.html#ex_impint3" class="xref" data-knowl="./knowl/xref/ex_impint3.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.11: Improper integration of functions with infinite range">Example 6.8.11</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.12"><a tabindex="-1" href="#fig_impint3" title="Copy heading and permalink for Figure 6.8.12" aria-label="Copy heading and permalink for Figure 6.8.12">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint3-3-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">The function <span class="process-math">\(f(x) = 1/x^2\)</span> has a vertical asymptote at <span class="process-math">\(x=0\text{,}\)</span> as shown in <a href="sec_improper_integration.html#fig_impint3b" class="xref" data-knowl="./knowl/xref/fig_impint3b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.13">Figure 6.8.13</a>, so this integral is an improper integral. Let’s eschew using limits for a moment and proceed without recognizing the improper nature of the integral. This leads to:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_impint3b.html">
+\begin{align*}
+\int_{-1}^1\frac1{x^2}\, dx \amp = -\frac1x\Big|_{-1}^1\\
+\amp = -1 - (1)\\
+\amp =-2. \,(!)
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint3b.svg" role="img" class="contained" alt="Graph of function f(x) = 1/x^2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint3b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint3b-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(-1\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(20\text{.}\)</span> The graph of function <span class="process-math">\(f(x)=\frac{1}{x^2}\)</span> is drawn in the first and the second quadrants. From left to right, in the second quadrant the function starts at <span class="process-math">\(x=-1\)</span> a little above the <span class="process-math">\(x\)</span> axis then it curves up sharply and runs parallel to the <span class="process-math">\(y\)</span> axis, at <span class="process-math">\(x=-0.4\text{.}\)</span> In the first quadrant, from left to right the function runs parallel to the <span class="process-math">\(y\)</span> axis and declines sharply, it then bends and moves along the <span class="process-math">\(x\)</span> axis until <span class="process-math">\(x=1\text{.}\)</span> Between <span class="process-math">\(x=-1\)</span> and <span class="process-math">\(x=1\)</span> and from <span class="process-math">\(y=0\)</span> to <span class="process-math">\(y=20\)</span> the area within the curves is shaded.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint3b-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x)=\frac{1}{x^2}\)</span> in <a href="sec_improper_integration.html#ex_impint3" class="xref" data-knowl="./knowl/xref/ex_impint3.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.11: Improper integration of functions with infinite range">Example 6.8.11</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.13"><a tabindex="-1" href="#fig_impint3b" title="Copy heading and permalink for Figure 6.8.13" aria-label="Copy heading and permalink for Figure 6.8.13">🔗</a></div></figcaption>
+</figure>
+<div class="para logical">
+<div class="para">Clearly the area in question is above the <span class="process-math">\(x\)</span>-axis, yet the area is supposedly negative! Why does our answer not match our intuition? To answer this, evaluate the integral using <a href="sec_improper_integration.html#def_imp_int2" class="xref" data-knowl="./knowl/xref/def_imp_int2.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 6.8.10: Improper Integration with Infinite Range">Definition 6.8.10</a>.</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/def_imp_int2.html">
+\begin{align*}
+\int_{-1}^1\frac1{x^2}\, dx \amp = \lim_{t\to0^-}\int_{-1}^t \frac1{x^2}\, dx + \lim_{t\to0^+}\int_t^1\frac1{x^2}\, dx\\
+\amp = \lim_{t\to0^-}-\frac1x\Big|_{-1}^t + \lim_{t\to0^+}-\frac1x\Big|_t^1\\
+\amp = \lim_{t\to0^-}-\frac1t-1 + \lim_{t\to0^+} -1+\frac1t\\
+\amp \Rightarrow \Big(\infty-1\Big)\,+ \,\Big(- 1+\infty\Big)\text{.}
+\end{align*}
+</div>
+<div class="para">Neither limit converges hence the original improper integral diverges. The nonsensical answer we obtained by ignoring the improper nature of the integral is just that: nonsensical.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-3-1-1-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint3-3-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.8.11.1"><a tabindex="-1" href="#ex_impint3-3" title="Copy heading and permalink for Solution 6.8.11.1" aria-label="Copy heading and permalink for Solution 6.8.11.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.8.11: Improper integration of functions with infinite range"><a tabindex="-1" href="#ex_impint3" title="Copy heading and permalink for Example 6.8.11: Improper integration of functions with infinite range" aria-label="Copy heading and permalink for Example 6.8.11: Improper integration of functions with infinite range">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_improper_integration.html#ex_impint3">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-optimization-inscribed-rectangle" assembly-id="ex-optimization-inscribed-rectangle">
+  <static seed="460">
+    <statement><p>What are the dimensions of the rectangle with largest area that can be drawn inside the unit circle?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+<p><fillin characters="20" name="MuLtIaNsWeR_AnSwEr0001_1"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\sqrt{2};\,\sqrt{2}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_3_18.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.18)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserMultiAnswer.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$w = Compute("sqrt(2)");
+$multians = MultiAnswer($w,$w)->with(
+  singleResult => 1,
+  checker => sub {
+    my ( $correct, $student, $self ) = @_;
+    my ( $stu1, $stu2 ) = @{$student};
+    my ( $cor1, $cor2 ) = @{$correct};
+    if ( ($cor1 == $stu1 && $cor2 == $stu2) ||
+         ($cor1 == $stu2 && $cor2 == $stu1) ) {
+        return 1;
+    } else {
+        return 0;
+    }
+  }
+);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+What are the dimensions of the rectangle with largest area that can be drawn inside the unit circle?
+
+[_]{$multians}{20}
+
+[_]{$multians}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

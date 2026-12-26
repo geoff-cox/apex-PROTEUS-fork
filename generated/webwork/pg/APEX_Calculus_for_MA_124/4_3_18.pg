@@ -1,0 +1,77 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.18)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserMultiAnswer.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$w = Compute("sqrt(2)");
+$multians = MultiAnswer($w,$w)->with(
+  singleResult => 1,
+  checker => sub {
+    my ( $correct, $student, $self ) = @_;
+    my ( $stu1, $stu2 ) = @{$student};
+    my ( $cor1, $cor2 ) = @{$correct};
+    if ( ($cor1 == $stu1 && $cor2 == $stu2) ||
+         ($cor1 == $stu2 && $cor2 == $stu1) ) {
+        return 1;
+    } else {
+        return 0;
+    }
+  }
+);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+What are the dimensions of the rectangle with largest area that can be drawn inside the unit circle?
+
+[_]{$multians}{20}
+
+[_]{$multians}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

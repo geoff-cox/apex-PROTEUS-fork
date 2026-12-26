@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-approximate-1" assembly-id="ex-differentials-approximate-1">
+  <static seed="461">
+    <statement><p><m>{2.08^{2}}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>4.32</m>
+      </p>
+    </answer>
+    <solution><p>Use <m>y = {x^{2}}\text{;}</m> <m>dy = {2x}\cdot dx</m> with <m>x=2</m> and <m>dx = 0.08\text{.}</m> Thus <m>dy = {0.32}\text{;}</m> knowing <m>{2.08^{2}}={4}\text{,}</m> we have <m>{2.08^{2}} \approx {4.32}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_7.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$x0 = random(2,9,1);
+$dx = random(0.03,0.09,0.01);
+if($envir{problemSeed}==1){$x0=2;$dx=0.05};
+Context()->flags->set(tolType=>'absolute',tolerance=>10**-8);
+$f = Compute("x^2");
+$df = $f->D('x');
+$x1 = $x0 + $dx;
+$dy = $dx * $df->eval(x=>$x0);
+$y = $f->eval(x=>$x0);
+$r = $y+$dy;
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$given = $f->substitute(x=>Formula("$x1"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use differentials to approximate the given value by hand.
+
+[`[$given]`]
+
+[_]{$r}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Use [`y = [$f]\text{;}`] [`dy = [$df]\cdot dx`] with [`x=[$x0]`] and [`dx = [$dx]\text{.}`] Thus [`dy = [$dy]\text{;}`] knowing [`[$given]=[$y]\text{,}`] we have [`[$given] \approx [$r]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

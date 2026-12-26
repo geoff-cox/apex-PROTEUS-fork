@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.44)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = random(2,9,1);
+if($envir{problemSeed}==1){$a=3;};
+Context("Fraction");
+Context()->variables->set(x => {limits => [-$a,$a]});
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("$a/sqrt($a^2-x^2)")->reduce;
+$F = FormulaUpToConstant("$a asin(x/$a)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving inverse trigonometric functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-integrate-substitution-evaluate-10" assembly-id="ex-integrate-substitution-evaluate-10">
+  <static seed="661">
+    <statement><p><m>\ds \int {\frac{x^{4}}{\sqrt{x^{5}-6}}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left({\frac{2}{5}}\right)\sqrt{x^{5}-6}+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_12.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$b = non_zero_random(-9,9,1);
+$m = random(4,8,1);
+if($envir{problemSeed}==1){$m=5;$b=1;};
+Context("Fraction");
+$f = Formula("x^($m-1)/sqrt(x^$m+$b)")->reduce;
+$frac = Fraction(2,$m);
+$F = FormulaUpToConstant("$frac sqrt(x^$m+$b)")->reduce;
+if ($b < 0) {
+  $absb = abs($b);
+  $F->{limits} = [$absb**(1/$m)+1,$absb**(1/$m)+4];
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral to develop an understanding of Substitution.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

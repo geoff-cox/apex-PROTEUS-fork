@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-analytically-evaluate-7" assembly-id="ex-limit-analytically-evaluate-7">
+  <static seed="41">
+    <statement><p><m>\lim\limits_{x\to {\frac{\pi }{4}}}\csc(x)</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\sqrt{2}</m>
+      </p>
+    </answer>
+    <solution><p><me>\begin{aligned}
+\lim_{x\to {\frac{\pi }{4}}}\csc(x)\amp=\csc\mathopen{}\left({\frac{\pi }{4}}\right)\mathclose{}\\
+\amp={\sqrt{2}}
+\end{aligned}</me></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_3_25.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$d=list_random(3,4,6);
+if($envir{problemSeed}==1){$d=6;};
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$a=Formula("pi/$d");
+%f=(3=>Formula("2sqrt(3)/3"),4=>Formula("sqrt(2)"),6=>Formula("2"));
+$L=$f{$d};
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit.
+
+[`\lim\limits_{x\to [$a]}\csc(x)`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+[_]{$L}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+
+[```
+\begin{aligned}
+\lim_{x\to [$a]}\csc(x)\amp=\csc\mathopen{}\left([$a]\right)\mathclose{}\\
+\amp=[$L]
+\end{aligned}
+```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-rational-3" assembly-id="ex-substitution-rational-3">
+  <static seed="688">
+    <statement><p><m>\ds \int {\frac{x^{3}+8}{x-1}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{3}}\mathopen{}\left(x-1\right)^{3}-\left({\frac{3}{2}}\right)\mathopen{}\left(x-1\right)^{2}+3\mathopen{}\left(x-1\right)+7\ln\mathopen{}\left(\left|x-1\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_39.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.39)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$c = list_random(-1,1);
+$b = non_zero_random(-9,9,1);
+if ($b == $c) {$b = list_random(-9..-2,2..9);}
+if($envir{problemSeed}==1){$c=1;$b=-1};
+Context("Fraction");
+Context()->variables->set(x => {limits => [-$c-2,-$c+2]});
+$f = Formula("(x^3 + $b)/(x + $c)")->reduce;
+$frac = Fraction(3*$c,2);
+$F = FormulaUpToConstant("1/3 (x+$c)^3 + $frac (x+$c)^2 + 3*($c)^2 (x+$c) + (($c)^3 + $b) ln(abs(x+$c))")->reduce;
+$F->{test_at} = [[-$c-2],[-$c+2]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving rational functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.44)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+Context()->noreduce('(-x)+y','(-x)-y');
+($a,$b,$c) = random_subset(3,-3..-1,1..3);
+if($envir{problemSeed}==1){$a=1;$b=1;$c=1;};
+$formula = Formula("($a x^2)/($b x + $c)")->reduce;
+@x = (Fraction(0),Fraction(-(2*$c)/$b));
+$points = List(@x);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the [`x`]-values where the graph of the function has a horizontal tangent line.
+
+[`f(x) = [$formula]`]
+
+[@KeyboardInstructions('Use commas to separate more than one [`x`]-value. If there are no such [`x`]-values, answer with [|NONE|]*.')@]**
+
+[_]{$points}{15}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

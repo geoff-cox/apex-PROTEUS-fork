@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">8.4.5</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Disease Spread 2.</span>
+</h2>
+<div class="para">Suppose a disease spreads through a population at a rate proportional to the number of individuals who are not sick. If 5% of the population is sick initially and 10% of the population is sick one week later, find a formula for the proportion of the popoulation that is sick at time <span class="process-math">\(t\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_disease_newton-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">The intuition behind the assumption here is that a disease can only spread if there are individuals who are susceptible to the infection. As fewer and fewer people are able to be infected, the disease spread should slow down. Since <span class="process-math">\(y\)</span> is proportion of the population that is sick, <span class="process-math">\(1-y\)</span> is the proportion who are not sick, and the differential equation is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\frac{dy}{dt} = k(1-y)\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_disease_newton-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Though the context is quite different, the differential equation is identical to the differential equation for Newton’s Law of Cooling, with <span class="process-math">\(A=1\text{.}\)</span> The solution is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+y = 1 - Ce^{-kt}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_disease_newton-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The conditions <span class="process-math">\(y(0)=0.05\)</span> and <span class="process-math">\(y(1) = 0.1\)</span> yield <span class="process-math">\(C = 0.95\)</span> and <span class="process-math">\(k = -\ln\left(\frac{18}{19}\right) \approx 0.0541\text{,}\)</span> so the final function is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+y = 1-.95e^{\ln\left(\frac{18}{19}\right)t}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_disease_newton-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Notice that this function approaches <span class="process-math">\(y=1\)</span> in the limit as <span class="process-math">\(t \to \infty\text{,}\)</span> and does not suffer from the non-physical behavior described in <a href="sec_Modeling.html#ex_disease_exponential" class="xref" data-knowl="./knowl/xref/ex_disease_exponential.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 8.4.4: Disease Spread 1">Example 8.4.4</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_disease_newton-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 8.4.5.1"><a tabindex="-1" href="#ex_disease_newton-3" title="Copy heading and permalink for Solution 8.4.5.1" aria-label="Copy heading and permalink for Solution 8.4.5.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 8.4.5: Disease Spread 2"><a tabindex="-1" href="#ex_disease_newton" title="Copy heading and permalink for Example 8.4.5: Disease Spread 2" aria-label="Copy heading and permalink for Example 8.4.5: Disease Spread 2">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_Modeling.html#ex_disease_newton">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,97 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.18)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+$a=Formula("3pi/2");
+$g=Formula("1+sin(x*180/pi)");
+$answer=DropDown(['Yes.','No.'],0,showInStatic=>0);
+$showwork = '[@ explanation_box(message => "If not, state why it is not.") @]*';
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+    xmin = -pi/2,
+    xmax = 2.5*pi,
+    ymin = -0.5,
+    ymax = 2.5,
+    xtick={
+      -2*pi, -(3*pi)/2, -pi, -pi/2,
+      pi/2, pi, (3*pi)/2, 2*pi
+    },
+    xticklabels={
+      \(-2\pi\), \(-\frac{3\pi}{2}\), \(-\pi\), \(-\frac{\pi}{2}\),
+      \(\frac{\pi}{2}\), \(\pi\), \(\frac{3\pi}{2}\), \(2\pi\)
+    }
+  ]
+    \addplot[firstcurvestyle, domain=0:2*pi, smooth] {$g};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the graph to determine if the function is continuous at the given point.
+
+Is [`f`] in the graph below continuous at [`[$a]\text{?}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"The graph used for the current exercise.")@]*  <<
+
+[_]{$answer}{5}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

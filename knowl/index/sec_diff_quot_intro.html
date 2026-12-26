@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<section class="paragraphs"><h2 class="heading"><span class="title">Limits of Difference Quotients.</span></h2>
+<div class="para">We have approximated limits of functions as <span class="process-math">\(x\)</span> approached a particular number. We will consider another important kind of limit after explaining a few key ideas. <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Let <span class="process-math">\(f(x)\)</span> represent the position function, in feet, of some particle that is moving in a straight line, where <span class="process-math">\(x\)</span> is measured in seconds. Let’s say that when <span class="process-math">\(x=1\text{,}\)</span> the particle is at position <span class="process-math">\(10\)</span> ft., and when <span class="process-math">\(x=5\text{,}\)</span> the particle is at <span class="process-math">\(20\)</span> ft. Another way of expressing this is to say<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<blockquote class="blockquote">
+<div class="para">
+<span class="process-math">\(f(1)=10\)</span> and <span class="process-math">\(f(5) = 20\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#sec_diff_quot_intro-4" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote>
+<div class="para logical">
+<div class="para">Since the particle traveled <span class="process-math">\(10\)</span> feet in <span class="process-math">\(4\)</span> seconds, we can say the particle’s  <dfn class="terminology">average velocity</dfn> was <span class="process-math">\(2.5\)</span> ft/s. We write this calculation using a “quotient of differences,” or, a  <dfn class="terminology">difference quotient</dfn>:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\frac{f(5) - f(1)}{5-1} \frac{\text{ ft}}{\text{s}} = \frac{10 \text{ ft}}{4\text{ s}} = 2.5 \text{ ft/s }\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">This difference quotient can be thought of as the familiar “rise over run” used to compute the slopes of lines. In fact, that is essentially what we are doing: given two points on the graph of <span class="process-math">\(f\text{,}\)</span> we are finding the slope of the <em class="emphasis">secant line</em> through those two points. See <a href="sec_limit_intro.html#fig_diffquot1" class="xref" data-knowl="./knowl/xref/fig_diffquot1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.24">Figure 1.1.24</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_diffquot1.svg" role="img" class="contained" alt="A downward curved graph, with marked points at (1,10) and (5,20), and a line intercepting both points."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_diffquot1-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_diffquot1-2-1-1">The image shows the graph of a function, along with a line that intersects the graph at two points. The graph has the shape of a parabola that opens downward, and is displayed over the region <span class="process-math">\(0\leq x\leq 6\text{,}\)</span> with a <span class="process-math">\(y\)</span> range from 0 to 25. There are two points plotted on the graph at coordinates <span class="process-math">\((1, 10)\)</span> and <span class="process-math">\((5, 20)\text{,}\)</span> and the line through these points is an example of a secant line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_diffquot1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.1.24<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Interpreting a difference quotient as the slope of a secant line<div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.24"><a tabindex="-1" href="#fig_diffquot1" title="Copy heading and permalink for Figure 1.1.24" aria-label="Copy heading and permalink for Figure 1.1.24">🔗</a></div></figcaption>
+</figure>
+<div class="para logical">
+<div class="para">Now consider finding the average speed on another time interval. We again start at <span class="process-math">\(x=1\text{,}\)</span> but consider the position of the particle <span class="process-math">\(h\)</span> seconds later. That is, consider the positions of the particle when <span class="process-math">\(x=1\)</span> and when <span class="process-math">\(x=1+h\text{.}\)</span> The difference quotient (excluding units) is now</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\frac{f(1+h)-f(1)}{(1+h)-1} = \frac{f(1+h)-f(1)}{h}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Let <span class="process-math">\(f(x) = -1.5x^2+11.5x\text{;}\)</span> note that <span class="process-math">\(f(1)=10\)</span> and <span class="process-math">\(f(5) = 20\text{,}\)</span> as in our discussion. We can compute this difference quotient for all values of <span class="process-math">\(h\)</span> (even negative values!) except <span class="process-math">\(h=0\text{,}\)</span> for then we get “0/0,” the indeterminate form introduced earlier. For all values <span class="process-math">\(h\neq 0\text{,}\)</span> the difference quotient computes the average velocity of the particle over an interval of time of length <span class="process-math">\(h\)</span> starting at <span class="process-math">\(x=1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">For small values of <span class="process-math">\(h\text{,}\)</span> i.e., values of <span class="process-math">\(h\)</span> close to <span class="process-math">\(0\text{,}\)</span> we get average velocities over very short time periods and compute secant lines over small intervals. See <a href="sec_limit_intro.html#fig_diff_quot_smallh" class="xref" data-knowl="./knowl/xref/fig_diff_quot_smallh.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.25">Figure 1.1.25</a>. This leads us to wonder what the limit of the difference quotient is as <span class="process-math">\(h\)</span> approaches <span class="process-math">\(0\text{.}\)</span> That is,</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_diff_quot_smallh.html">
+\begin{equation*}
+\lim_{h\to 0} \frac{f(1+h)-f(1)}{h} = \text{ ? }
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:31% 31% 31%;column-gap:3.5%;">
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<img src="generated/latex-image/img_diff_quot_smallha.svg" role="img" class="contained" alt="Graph of the same function as the previous figure, with the points (1,10) and (3,21). The secant line has a steeper slope, equal to 5.5."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_diff_quot_smallha-2-description">
+<div class="para" id="fig_diff_quot_smallha-2-1-1">Graph of the function from <a href="sec_limit_intro.html#fig_diffquot1" class="xref" data-knowl="./knowl/xref/fig_diffquot1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.24">Figure 1.1.24</a>, with the points on the graph <span class="process-math">\((1,10)\)</span> and <span class="process-math">\((3,21)\)</span> marked. A secant line is drawn through these points; it has a steeper slope than in <a href="sec_limit_intro.html#fig_diffquot1" class="xref" data-knowl="./knowl/xref/fig_diffquot1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.24">Figure 1.1.24</a>. Here the value of <span class="process-math">\(h\)</span> is <span class="process-math">\(2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_diff_quot_smallha-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="process-math">\(h=2\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.25(a)"><a tabindex="-1" href="#fig_diff_quot_smallha" title="Copy heading and permalink for Figure 1.1.25(a)" aria-label="Copy heading and permalink for Figure 1.1.25(a)">🔗</a></div></figcaption>
+</figure>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<img src="generated/latex-image/img_diff_quot_smallhb.svg" role="img" class="contained" alt="Graph of the same function as the previous figure, with the points (1,10) and (2,17) marked. The secant line has a steeper slope equal to 7."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_diff_quot_smallhb-2-description">
+<div class="para" id="fig_diff_quot_smallhb-2-1-1">Graph of the function from <a href="sec_limit_intro.html#fig_diff_quot_smallha" class="xref" data-knowl="./knowl/xref/fig_diff_quot_smallha.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.25(a)">Figure 1.1.25(a)</a>, but with the points <span class="process-math">\((1,10)\)</span> and <span class="process-math">\((2,17)\)</span> on the graph marked. These points correspond to a value of <span class="process-math">\(h=1\text{,}\)</span> and the secant line through these points has a steeper slope than in <a href="sec_limit_intro.html#fig_diff_quot_smallha" class="xref" data-knowl="./knowl/xref/fig_diff_quot_smallha.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.25(a)">Figure 1.1.25(a)</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_diff_quot_smallhb-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="process-math">\(h=1\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.25(b)"><a tabindex="-1" href="#fig_diff_quot_smallhb" title="Copy heading and permalink for Figure 1.1.25(b)" aria-label="Copy heading and permalink for Figure 1.1.25(b)">🔗</a></div></figcaption>
+</figure>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<img src="generated/latex-image/img_diff_quot_smallhc.svg" role="img" class="contained" alt="Graph of the same function, with the points (1,10) and (1.5,13.875). The secant line has a steeper slope equal to 7.75."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_diff_quot_smallhc-2-description">
+<div class="para" id="fig_diff_quot_smallhc-2-1-1">Graph of the function from <a href="sec_limit_intro.html#fig_diff_quot_smallhb" class="xref" data-knowl="./knowl/xref/fig_diff_quot_smallhb.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.25(b)">Figure 1.1.25(b)</a>, but with the points <span class="process-math">\((1,10)\)</span> and <span class="process-math">\((1.5,13.875)\)</span> on the graph marked, corresponding to the value <span class="process-math">\(h=0.5\text{.}\)</span> The secant line through these points again has a steeper slope than in the previous figures.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_diff_quot_smallhc-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="process-math">\(h=0.5\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.25(c)"><a tabindex="-1" href="#fig_diff_quot_smallhc" title="Copy heading and permalink for Figure 1.1.25(c)" aria-label="Copy heading and permalink for Figure 1.1.25(c)">🔗</a></div></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.1.25<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Secant lines of <span class="process-math">\(f(x)\)</span> at <span class="process-math">\(x=1\)</span> and <span class="process-math">\(x=1+h\text{,}\)</span> for shrinking values of <span class="process-math">\(h\)</span> (i.e., <span class="process-math">\(h\rightarrow 0\)</span>)<div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.25"><a tabindex="-1" href="#fig_diff_quot_smallh" title="Copy heading and permalink for Figure 1.1.25" aria-label="Copy heading and permalink for Figure 1.1.25">🔗</a></div></figcaption>
+</figure>
+<div class="para">As we do not yet have a true definition of a limit nor an exact method for computing it, we settle for approximating the value. While we could graph the difference quotient (where the <span class="process-math">\(x\)</span>-axis would represent <span class="process-math">\(h\)</span> values and the <span class="process-math">\(y\)</span>-axis would represent values of the difference quotient) we settle for making a table. See <a href="sec_limit_intro.html#table_diff_quot_smallh" class="xref" data-knowl="./knowl/xref/table_diff_quot_smallh.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.1.26">Figure 1.1.26</a>. The table gives us reason to assume the value of the limit is about <span class="process-math">\(8.5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b2 r0 l0 t0 lines"><span class="process-math">\(h\)</span></th>
+<th scope="col" class="l m b2 r0 l0 t0 lines"><span class="process-math">\(\frac{f(1+h)-f(1)}{h}\)</span></th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-0.5\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(9.25\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-0.1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(8.65\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(-0.01\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(8.515\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.01\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(8.485\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(8.35\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0.5\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(7.75\)</span></td>
+</tr>
+</table></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.1.26<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The difference quotient evaluated at values of <span class="process-math">\(h\)</span> near <span class="process-math">\(0\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.1.26"><a tabindex="-1" href="#table_diff_quot_smallh" title="Copy heading and permalink for Figure 1.1.26" aria-label="Copy heading and permalink for Figure 1.1.26">🔗</a></div></figcaption>
+</figure>
+<div class="para">Proper understanding of limits is key to understanding calculus. With limits, we can accomplish seemingly impossible mathematical things, like adding up an infinite number of numbers (and not get infinity) and finding the slope of a line between two points, where the “two points” are actually the same point. These are not just mathematical curiosities; they allow us to link position, velocity and acceleration together, connect cross-sectional areas to volume, find the work done by a variable force, and much more.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="exercise exercise-like"><h3 class="heading">
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.1.27</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">PROTEUS EXERCISE.</span>
+</h3>
+<div class="para" id="APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-1">In some calculus textbooks, a “definition” of the limit is given as follows:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<blockquote class="blockquote" id="APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-2">
+<div class="para logical" id="APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-2-1">
+<div class="para">Let <span class="process-math">\(f(x)\)</span> be a function defined on an open interval containing <span class="process-math">\(c\text{,}\)</span> but not possibly at <span class="process-math">\(c\text{.}\)</span> We say that the <dfn class="terminology">limit</dfn> of <span class="process-math">\(f(x)\)</span> as <span class="process-math">\(x\)</span> approaches <span class="process-math">\(c\)</span> is <span class="process-math">\(L\text{,}\)</span> and write</div>
+<div class="displaymath process-math" id="APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-2-1-9">
+\begin{equation*}
+\lim_{x\to c}f(x)=L\text{,}
+\end{equation*}
+</div>
+<div class="para">if <span class="process-math">\(f(x)\)</span> can be made arbitrarily close to <span class="process-math">\(L\)</span> by choosing <span class="process-math">\(x\)</span> sufficiently close, but not equal, to <span class="process-math">\(c\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Quotation"><a tabindex="-1" href="#APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-2" title="Copy heading and permalink for Quotation" aria-label="Copy heading and permalink for Quotation">🔗</a></div>
+</blockquote> 
+<div class="para" id="APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-3">Can you think of any shortcomings with this definition? Why wouldn’t mathematicians consider this definition to be sufficient? (In particular, why are we about to consider a more “precise” definition of the limit in the next section?)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#APEX-PROTEUS-sec-1_1-limit-intro-4-v1-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 1.1.27: PROTEUS EXERCISE"><a tabindex="-1" href="#APEX-PROTEUS-sec-1_1-limit-intro-4-v1" title="Copy heading and permalink for Exercise 1.1.27: PROTEUS EXERCISE" aria-label="Copy heading and permalink for Exercise 1.1.27: PROTEUS EXERCISE">🔗</a></div>
+</article>
+<div class="para">In the next section we give the formal definition of the limit and begin our study of finding limits analytically. In the following exercises, we continue our introduction and approximate the value of limits.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_diff_quot_intro-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Limits of Difference Quotients"><a tabindex="-1" href="#sec_diff_quot_intro" title="Copy heading and permalink for Paragraphs: Limits of Difference Quotients" aria-label="Copy heading and permalink for Paragraphs: Limits of Difference Quotients">🔗</a></div>
+</section><span class="incontext"><a class="internal" href="sec_limit_intro.html#sec_diff_quot_intro">In Context</a></span>
+</body>
+</html>

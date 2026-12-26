@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Evaluating improper integrals.</span>
+</h2>
+<div class="para">Evaluate the following improper integrals.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical">
+<ol class="decimal cols2 multicolumn" id="ex_impint1-2-2-1">
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_1^\infty \frac1{x^2}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint1-2-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_1^\infty \frac1x\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint1-2-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_{-\infty}^0 e^x\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#ex_impint1-2-2-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_{-\infty}^\infty \frac1{1+x^2}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#ex_impint1-2-2-1-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<ol class="decimal" id="ex_impint1-3-1-1">
+<li>
+<div class="para logical">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_impint1a.html">
+\begin{align*}
+\int_1^\infty \frac{1}{x^2}\, dx = \lim_{b\to\infty} \int_1^b\frac1{x^2}\, dx \amp = \lim_{b\to\infty} \frac{-1}{x}\Big|_1^b\\
+\amp = \lim_{b\to\infty} \frac{-1}{b} + 1\\
+\amp = 1\text{.}
+\end{align*}
+</div>
+<div class="para">A graph of the area defined by this integral is given in <a href="sec_improper_integration.html#fig_impint1a" class="xref" data-knowl="./knowl/xref/fig_impint1a.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.4">Figure 6.8.4</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint1a.svg" role="img" class="contained" alt="Graph of the area under the curve 1/x^2 from 1 to infinity."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint1a-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint1a-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(10\text{.}\)</span> The function <span class="process-math">\(f(x) = \frac{1}{x^2}\)</span> starts from point <span class="process-math">\((1,1)\text{,}\)</span> the curve drops sharply then bends before <span class="process-math">\(x=5\)</span> after which it runs very close to the <span class="process-math">\(x\)</span> axis. The area under the curve is shaded from <span class="process-math">\(x=1\)</span> to <span class="process-math">\(x=10\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint1a-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = \frac{1}{x^2}\)</span> in <a href="sec_improper_integration.html#ex_impint1" class="xref" data-knowl="./knowl/xref/ex_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.3: Evaluating improper integrals">Example 6.8.3</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.4"><a tabindex="-1" href="#fig_impint1a" title="Copy heading and permalink for Figure 6.8.4" aria-label="Copy heading and permalink for Figure 6.8.4">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint1-3-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_impint1a.html ./knowl/xref/fig_impint1b.html">
+\begin{align*}
+\int_1^\infty \frac1x\, dx \amp = \lim_{b\to\infty}\int_1^b\frac1x\, dx\\
+\amp = \lim_{b\to\infty} \ln\abs{x}\Big|_1^b\\
+\amp = \lim_{b\to\infty} \ln(b)\\
+\amp = \infty\text{.}
+\end{align*}
+</div>
+<div class="para">The limit does not exist, hence the improper integral <span class="process-math">\(\ds\int_1^\infty\frac1x\, dx\)</span> diverges. Compare the graphs in <a href="sec_improper_integration.html#fig_impint1a" class="xref" data-knowl="./knowl/xref/fig_impint1a.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.4">Figures 6.8.4</a> and <a href="sec_improper_integration.html#fig_impint1b" class="xref" data-knowl="./knowl/xref/fig_impint1b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.5">6.8.5</a>; notice how the graph of <span class="process-math">\(f(x) = 1/x\)</span> is noticeably larger. This difference is enough to cause the improper integral to diverge.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint1b.svg" role="img" class="contained" alt="Graph of area of the curve 1/x from 1 to 10."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint1b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint1b-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(10\text{.}\)</span> The function <span class="process-math">\(f(x) = \frac{1}{x}\)</span> starts from point <span class="process-math">\((1,1)\text{,}\)</span> the curve drops sharply then bends before <span class="process-math">\(x=5\)</span> after which it runs almost parallel to the <span class="process-math">\(x\)</span> axis about line <span class="process-math">\(y=0.2\text{.}\)</span> The area under the curve is shaded from <span class="process-math">\(x=1\)</span> to <span class="process-math">\(x=10\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint1b-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = \frac{1}{x}\)</span> in <a href="sec_improper_integration.html#ex_impint1" class="xref" data-knowl="./knowl/xref/ex_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.3: Evaluating improper integrals">Example 6.8.3</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.5"><a tabindex="-1" href="#fig_impint1b" title="Copy heading and permalink for Figure 6.8.5" aria-label="Copy heading and permalink for Figure 6.8.5">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint1-3-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_impint1c.html">
+\begin{align*}
+\int_{-\infty}^0 e^x \, dx \amp = \lim_{a\to-\infty} \int_a^0e^x\, dx\\
+\amp = \lim_{a\to-\infty} e^x\Big|_a^0\\
+\amp = \lim_{a\to-\infty} e^0-e^a\\
+\amp = 1\text{.}
+\end{align*}
+</div>
+<div class="para">A graph of the area defined by this integral is given in <a href="sec_improper_integration.html#fig_impint1c" class="xref" data-knowl="./knowl/xref/fig_impint1c.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.6">Figure 6.8.6</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-3-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint1c.svg" role="img" class="contained" alt="Graph of area under the curve f(x)=e^x from -10 to 0."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint1c-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint1c-2-2-1">The graph of function <span class="process-math">\(f(x)= e^x\)</span> is drawn in the second quadrant.The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(-10\)</span> to <span class="process-math">\(0\text{.}\)</span> From left to right the function appears to coincide with the <span class="process-math">\(x\)</span> axis, at about <span class="process-math">\(x=5\)</span> it gets a positive slope and rises sharply until it reaches point <span class="process-math">\((0,1)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint1c-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = e^x\)</span> in <a href="sec_improper_integration.html#ex_impint1" class="xref" data-knowl="./knowl/xref/ex_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.3: Evaluating improper integrals">Example 6.8.3</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.6"><a tabindex="-1" href="#fig_impint1c" title="Copy heading and permalink for Figure 6.8.6" aria-label="Copy heading and permalink for Figure 6.8.6">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#ex_impint1-3-1-1-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">We will need to break this into two improper integrals and choose a value of <span class="process-math">\(c\)</span> as in part 3 of <a href="sec_improper_integration.html#def_imp_int1" class="xref" data-knowl="./knowl/xref/def_imp_int1.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 6.8.2: Improper Integrals with Infinite Bounds; Converge, Diverge">Definition 6.8.2</a>. Any value of <span class="process-math">\(c\)</span> is fine; we choose <span class="process-math">\(c=0\text{.}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/def_imp_int1.html ./knowl/xref/fig_impint1d.html">
+\begin{align*}
+\int_{-\infty}^\infty \frac1{1+x^2}\, dx \amp = \lim_{a\to-\infty} \int_a^0\frac{1}{1+x^2}\, dx + \lim_{b\to\infty} \int_0^b\frac{1}{1+x^2}\, dx\\
+\amp = \lim_{a\to-\infty} \tan^{-1}(x) \Big|_a^0 + \lim_{b\to\infty} \tan^{-1}(x) \Big|_0^b\\
+\amp = \lim_{a\to-\infty} \left(\tan^{-1}(0) -\tan^{-1}(a) \right)\\
+\amp \quad\quad + \lim_{b\to\infty} \left(\tan^{-1}(b) -\tan^{-1}(0) \right)\\
+\amp = \left(0-\frac{-\pi}2\right) + \left(\frac{\pi}2-0\right).
+\end{align*}
+</div>
+<div class="para intertext">Each	limit exists, hence the original integral converges and has value:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/def_imp_int1.html ./knowl/xref/fig_impint1d.html">
+\begin{align*}
+\amp = \pi\text{.}
+\end{align*}
+</div>
+<div class="para">A graph of the area defined by this integral is given in <a href="sec_improper_integration.html#fig_impint1d" class="xref" data-knowl="./knowl/xref/fig_impint1d.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.7">Figure 6.8.7</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-3-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint1d.svg" role="img" class="contained" alt="Graph of function 1/(1+x^2)."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint1d-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint1d-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(-10\)</span> to <span class="process-math">\(10\text{.}\)</span>The function <span class="process-math">\(f(x)= \frac{1}{1+x^2}\)</span> is symmetrical about the <span class="process-math">\(y\)</span> axis. From left to right the function moves very closely to the <span class="process-math">\(x\)</span> axis after <span class="process-math">\(x=-5\)</span> it bends and sharply increases to point <span class="process-math">\((0,1)\text{,}\)</span> from this point it decreases sharply and then gets a dip then after <span class="process-math">\(x=5\)</span> runs very closely to the <span class="process-math">\(x\)</span> axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint1d-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = \frac{1}{1+x^2}\)</span> in <a href="sec_improper_integration.html#ex_impint1" class="xref" data-knowl="./knowl/xref/ex_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.3: Evaluating improper integrals">Example 6.8.3</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.7"><a tabindex="-1" href="#fig_impint1d" title="Copy heading and permalink for Figure 6.8.7" aria-label="Copy heading and permalink for Figure 6.8.7">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#ex_impint1-3-1-1-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.8.3.1"><a tabindex="-1" href="#ex_impint1-3" title="Copy heading and permalink for Solution 6.8.3.1" aria-label="Copy heading and permalink for Solution 6.8.3.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.8.3: Evaluating improper integrals"><a tabindex="-1" href="#ex_impint1" title="Copy heading and permalink for Example 6.8.3: Evaluating improper integrals" aria-label="Copy heading and permalink for Example 6.8.3: Evaluating improper integrals">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_improper_integration.html#ex_impint1">In Context</a></span>
+</body>
+</html>

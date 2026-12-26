@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-concavity-deriv-crit-11" assembly-id="ex-graph-concavity-deriv-crit-11">
+  <static seed="1">
+    <statement><p><m>f(x)={\sin\mathopen{}\left(x\right)+\cos\mathopen{}\left(x\right)}</m> on <m>(-\pi,\pi)</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-0.785398</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>2.35619</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_4_3_53.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.53)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f = Formula("sin(x) + cos(x)");
+$inflecs = List(Compute("-pi/4"),Compute("3pi/4"));
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-pi,-pi/4]"),Interval("[3pi/4,pi)"));
+$dn = List(Interval("[-pi/4,3pi/4]"));
+$crit = List(Compute("-3pi/4"),Compute("pi/4"));
+$max = List(Compute("pi/4"));
+$min = List(Compute("-3pi/4"));
+$fpmax = List(Compute("-pi/4"));
+$fpmin = List(Compute("3pi/4"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given. Find the [`x`] values where [`\fp(x)`] has a relative maximum or minimum. (Note: these are the same functions as in Exercises[$NBSP]*15[$NDASH]*28.)
+
+[`f(x)=[$f]`] on [`(-\pi,\pi)`]
+
+[@KeyboardInstructions('Enter the points where [`\fp(x)`] has a relative maximum, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$fpmax}{30}
+
+[@KeyboardInstructions('Enter the points where [`\fp(x)`] has a relative minimum, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$fpmin}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

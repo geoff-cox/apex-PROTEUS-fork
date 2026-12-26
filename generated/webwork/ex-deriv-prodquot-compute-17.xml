@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-prodquot-compute-17" assembly-id="ex-deriv-prodquot-compute-17">
+  <static seed="218">
+    <statement><p><m>f(r) = {\frac{\csc\mathopen{}\left(r\right)}{r}+\frac{r}{\tan\mathopen{}\left(r\right)}}</m></p>
+<p><fillin characters="80" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{\tan\mathopen{}\left(r\right)-r\sec^{2}\mathopen{}\left(r\right)}{\tan^{2}\mathopen{}\left(r\right)}-\frac{\csc\mathopen{}\left(r\right)\cot\mathopen{}\left(r\right)r+\csc\mathopen{}\left(r\right)}{r^{2}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_4_31.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.31)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$fname = list_random('f','g','h','j','k','p');
+$x = list_random('q','r','t','x','y','z');
+($triga,$trigb) = random_subset(2,'cos','sin','sec','csc','tan','cot');
+if($envir{problemSeed}==1){$fname='f';$x='x';$triga='cos';$trigb='tan';};
+Context()->variables->are($x => 'Real');
+$formula = Formula("$triga($x)/$x + $x/$trigb($x)");
+$df = $formula->D("$x");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`[$fname]([$x]) = [$formula]`]
+
+[_]{$df}{80}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

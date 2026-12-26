@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = Compute("-2");
+$x1 = Compute("1");
+$f = Formula("x^2+4x-1");
+$g = Formula("2x^2+5x-3");
+$F = Formula("x^3/3+2x^2-x");
+$G = Formula("2x^3/3+5x^2/2-3x");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the total area enclosed by the functions [`f`] and [`g\text{.}`]
+
+[`f(x) = 2x^2+5x-3\text{,}`] [`g(x) = x^2+4x-1`]
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

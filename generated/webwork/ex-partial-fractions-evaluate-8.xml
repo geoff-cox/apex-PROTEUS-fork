@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-partial-fractions-evaluate-8" assembly-id="ex-partial-fractions-evaluate-8">
+  <static seed="852">
+    <statement><p><m>\ds \int {\frac{-66x^{2}-323x-1192}{\left(x+3\right)\mathopen{}\left(x-8\right)\mathopen{}\left(-8+9x\right)}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>6\ln\mathopen{}\left(\left|9x-8\right|\right)-\ln\mathopen{}\left(\left|x+3\right|\right)-7\ln\mathopen{}\left(\left|x-8\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_5_14.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($r,$s) = random_subset(2,-9..-1,1..9);
+($m,$n) = random_subset(2,-9..-2,2..9);
+($A,$B,$C) = random_subset(3,-9..-1,1..9);
+if($envir{problemSeed}==1){$r=1;$s=-3;$m=-2;$n=3;$A=5;$B=2;$C=-1};
+Context()->noreduce('(-x)-y','(-x)+y');
+$f = Formula("(($A+$B*$m+$C*$m)x^2 + ($A*$m*(-$r-$s)+$B*($n-$m*$s)+$C*($n-$r*$m))x + ($A*$m*$r*$s-$B*$n*$s-$C*$r*$n))/((x-$r)(x-$s)($n + $m x))")->reduce;
+Context("Fraction");
+$F = FormulaUpToConstant("$A ln(abs($m*x+$n)) + $B ln(abs(x-$r)) + $C ln(abs(x-$s))")->reduce;
+$F->{test_at} = [[$s-0.1],[$s+0.1],[$r-0.1],[$r+0.1],[-$n/$m+0.1],[-$n/$m-0.1]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

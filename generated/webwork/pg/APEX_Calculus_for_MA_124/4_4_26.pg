@@ -1,0 +1,67 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.26)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($trig1,$trig2) = random_subset(2,'sin','cos','tan','sec','csc','cot');
+if($envir{problemSeed}==1){$trig1='cos';$trig2='sin';};
+Context()->variables->add(dx=>"Real");
+$f = Compute("$trig1($trig2(x))")->reduce;
+$df = $f->D('x')->reduce;
+$A = Formula("$df dx");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the differential [`dy\text{.}`]
+
+[`y=[$f]`]
+
+[_]{$A}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-analytically-evaluate-1" assembly-id="ex-limit-analytically-evaluate-1">
+  <static seed="35">
+    <statement><p><m>\lim\limits_{x\to 8}\left({x^{2}+5x-3}\right)</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>101</m>
+      </p>
+    </answer>
+    <solution><p><me>\begin{aligned}
+\lim\limits_{x\to 8}\left({x^{2}+5x-3}\right)\amp=\lim\limits_{x\to 8}x^2+\lim\limits_{x\to 8}5x+\lim\limits_{x\to 8}-3\\
+\amp=\left(\lim\limits_{x\to 8}x\right)^2+\lim\limits_{x\to 8}5x+\lim\limits_{x\to 8}8\\
+\amp=\left(8\right)^2+ 5\left(8\right) - 3\\
+\amp={101}
+\end{aligned}</me></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_3_19.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$a=random(2,8,1);
+$b=non_zero_random(-5,5,1);
+$c=non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$a=3;$b=-3;$c=7};
+$f=Formula("x^2+$b x+$c")->reduce;
+$L=$f->eval(x=>$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit.
+
+[`\lim\limits_{x\to [$a]}\left([$f]\right)`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+[_]{$L}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+
+[```
+\begin{aligned}
+\lim\limits_{x\to [$a]}\left([$f]\right)\amp=\lim\limits_{x\to [$a]}x^2+\lim\limits_{x\to [$a]}[$b]x+\lim\limits_{x\to [$a]}[$c]\\
+\amp=\left(\lim\limits_{x\to [$a]}x\right)^2+\lim\limits_{x\to [$a]}[$b]x+\lim\limits_{x\to [$a]}[$a]\\
+\amp=\left([$a]\right)^2+ [$b]\left([$a]\right)+ [$c]\\
+\amp=[$L]
+\end{aligned}
+```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

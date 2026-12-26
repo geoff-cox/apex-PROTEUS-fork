@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="li"><h2 class="heading">
+<span class="type">Item</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
+</h2>
+<div class="para logical">
+<div class="para">We begin by writing the first few partial sums of the series:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_series4b.html">
+\begin{align*}
+S_1 \amp = \ln\left(2\right)\\
+S_2 \amp = \ln\left(2\right)+\ln\left(\frac32\right)\\
+S_3 \amp = \ln\left(2\right)+\ln\left(\frac32\right)+\ln\left(\frac43\right)\\
+S_4 \amp = \ln\left(2\right)+\ln\left(\frac32\right)+\ln\left(\frac43\right)+\ln\left(\frac54\right)
+\end{align*}
+</div>
+<div class="para">At first, this does not seem helpful, but recall the logarithmic identity: <span class="process-math">\(\ln(x) +\ln(y) = \ln(xy)\text{.}\)</span> Applying this to <span class="process-math">\(S_4\)</span> gives:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_series4b.html">
+\begin{align*}
+S_4 \amp = \ln\left(2\right)+\ln\left(\frac32\right)+\ln\left(\frac43\right)+\ln\left(\frac54\right)\\
+\amp = \ln\left(\frac21\cdot\frac32\cdot\frac43\cdot\frac54\right) = \ln\left(5\right)\text{.}
+\end{align*}
+</div>
+<div class="para">We can conclude that <span class="process-math">\(\{S_n\} = \big\{\ln(n+1)\big\}\text{.}\)</span> This sequence  does not converge, as <span class="process-math">\(\lim\limits_{n\to\infty}S_n=\infty\text{.}\)</span> Therefore  <span class="process-math">\(\ds\infser  \ln\left(\frac{n+1}{n}\right)=\infty\text{;}\)</span> the series diverges. Note in <a href="sec_series.html#fig_series4b" class="xref" data-knowl="./knowl/xref/fig_series4b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 9.2.20">Figure 9.2.20</a> how the sequence of partial sums grows slowly; after 100 terms, it is not yet over 5. Graphically we may be fooled into thinking the series converges, but our analysis above shows that it does not.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_series4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_series4b.svg" role="img" class="contained" alt="Scatter plots of the sequence, and corresponding partial sums, for the second part of this example."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_series4b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_series4b-2-2-1">Scatter plots are shown for both <span class="process-math">\(a_n = \ln(1+1/n)\)</span> and <span class="process-math">\(S_n = \ln(n+1)\text{,}\)</span> for <span class="process-math">\(n=10,20,\ldots, 100\text{.}\)</span> The points for the sequence <span class="process-math">\(a_n\)</span> are all very close to the <span class="process-math">\(n\)</span> axis. The points for the sequence <span class="process-math">\(S_n\)</span> of partial sums follow the graph <span class="process-math">\(y=\ln(x+1)\text{;}\)</span> although this may appear to be bounded, we know that the value of the logarithm will eventually approach infinity, even if it does so very slowly.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_series4b-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.2.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Scatter plots of the sequence and corresponding partial sums in <a href="sec_series.html#ex_series4-2" class="xref" data-knowl="./knowl/xref/ex_series4-2.html" data-reveal-label="Reveal" data-close-label="Close" title="Item 2">Item 2</a> of <a href="sec_series.html#ex_series4" class="xref" data-knowl="./knowl/xref/ex_series4.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 9.2.18: Evaluating series">Example 9.2.18</a><div class="autopermalink" aria-hidden="true" data-description="Figure 9.2.20"><a tabindex="-1" href="#fig_series4b" title="Copy heading and permalink for Figure 9.2.20" aria-label="Copy heading and permalink for Figure 9.2.20">🔗</a></div></figcaption>
+</figure></article><span class="incontext"><a class="internal" href="sec_series.html#ex_series4-2">In Context</a></span>
+</body>
+</html>

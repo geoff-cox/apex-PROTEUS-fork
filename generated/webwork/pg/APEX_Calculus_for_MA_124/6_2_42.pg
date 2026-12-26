@@ -1,0 +1,67 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.2.42)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+($a,$b) = num_sort(random_subset(2,-2,-1,1,2));
+if($envir{problemSeed}==1){$a=-1;$b=1;};
+$f = Formula("x e^(-x)");
+$F = Formula("-e^(-x)*(x+1)");
+$r = Formula("-($b+1)e^(-$b)+($a+1)e^(-$a)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral. Note: the corresponding indefinite integral appears in Exercises[$NBSP]*5[$NDASH]*13.
+
+[`\ds \int_{[$a]}^{[$b]} [$f] \, dx`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

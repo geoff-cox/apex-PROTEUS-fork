@@ -1,0 +1,73 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.7.4.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(a=>"Real",b=>"Real");
+$xlim = 0;
+$fu = Formula("sin(a*x)");
+$fl = Formula("sin(b*x)");
+$dfu = $fu->D('x');
+$dfl = $fl->D('x');
+if ($dfl->substitute(x=>$xlim)==Formula("0")) {
+  $l = Compute("inf");
+}
+else {
+  $l = $dfu->substitute(x=>$xlim) / $dfl->substitute(x=>$xlim);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit using l'Hospital's rule.
+
+[```\lim\limits_{x\to 0} \frac{[$fu] }{[$fl]}```]
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

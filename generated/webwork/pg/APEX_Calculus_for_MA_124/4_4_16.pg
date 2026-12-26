@@ -1,0 +1,84 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserRoot.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$x0 = 0;
+$dx = random(0.1,0.5,0.1);
+if($envir{problemSeed}==1){$dx=0.1};
+Context()->flags->set(tolType=>'absolute',tolerance=>10**-8);
+parser::Root->Enable;
+$f = Compute("e^x");
+$df = $f->D('x');
+$x1 = $x0 + $dx;
+$dy = $dx * $df->eval(x=>$x0);
+$y = $f->eval(x=>$x0);
+$r = $y+$dy;
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$given = $f->substitute(x=>Formula("$x1"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use differentials to approximate the given value by hand.
+
+[`[$given]`]
+
+[_]{$r}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Use [`y = [$f]\text{;}`] [`dy = [$df]\cdot dx`] with [`x=[$x0]`] and [`dx = [$dx]\text{.}`] Thus [`dy = [$dy]\text{;}`] knowing [`[$given]=[$y]\text{,}`] we have [`[$given] \approx [$r]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

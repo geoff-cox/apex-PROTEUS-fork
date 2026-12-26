@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-infinity-asymptotes-1" assembly-id="ex-limit-infinity-asymptotes-1">
+  <static seed="114">
+    <statement><p><m>f(x)={\frac{4x^{2}-10x-6}{x^{2}+6x+5}}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>y = 4, x = -1, x = -5</m>
+      </p>
+    </answer>
+    <solution><p>There are horizontal/vertical asymptotes at <m>{y = 4, x = -1, x = -5}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_6_5_19.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.6.5.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+@b = random_subset(3,-9..-1,1..9);
+do {@c=(random(2,5,1),non_zero_random(-9,9,1))} until ($b[1] != $c[1]/$c[0] and $b[2] !=  $c[1]/$c[0]);
+if($envir{problemSeed}==1){@c=(2,-2);@b=(2,4,-5)};
+$f=Formula("($c[0] x^2-($c[1]+$b[0]*$c[0])*x+$b[0]*$c[1])/(x^2-($b[1]+$b[2])*x+$b[1]*$b[2])")->reduce;
+parser::Assignment->Allow;
+Context()->variables->are(x=>'Real',y=>'Real');
+Context()->flags->set(reduceConstants=>0);
+$asymptotes=Formula("y=$c[0],x=$b[1],x=$b[2]");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Identify the horizontal and vertical asymptotes, if any, of the given function.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Submit your answer as a list, using commas. Each asymptote is line of the form [|x=...|]* or [|y=...|]*. If there are no such asymptotes, you may type [|NONE|]*.')@]**
+
+[_]{$asymptotes}{30}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+There are horizontal/vertical asymptotes at [`[$asymptotes]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

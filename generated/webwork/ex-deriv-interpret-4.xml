@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-interpret-4" assembly-id="ex-deriv-interpret-4">
+  <static seed="151">
+    <statement><p>Knowing <m>f(10)=25</m> and <m>\fp(10) = 5</m> and the methods described in this section, which approximation is likely to be most accurate? <fillin name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{f(10.1)}</m>
+      </p>
+    </answer>
+    <solution><p><m>f(10.1)</m> is likely most accurate, as accuracy is lost the farther from <m>x=10</m> we go.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_2_5_7.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGessaymacros.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$popup = DropDown(['f(10.1)','f(11)','f(20)'],0,showInStatic=>0);
+$showwork = '[@ explanation_box(message => "Explain your reasoning.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Knowing [`f(10)=25`] and [`\fp(10) = 5`] and the methods described in this section, which approximation is likely to be most accurate? [_]{$popup}{5}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+[`f(10.1)`] is likely most accurate, as accuracy is lost the farther from [`x=10`] we go.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

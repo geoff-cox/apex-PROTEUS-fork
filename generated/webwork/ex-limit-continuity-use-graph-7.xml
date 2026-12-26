@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-continuity-use-graph-7" assembly-id="ex-limit-continuity-use-graph-7">
+  <static seed="82">
+    <statement><p>Is <m>f</m> in the graph below continuous at <m>-2\text{,}</m> <m>0\text{,}</m> and <m>2\text{?}</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-limit-continuity-use-graph-7-image-1" width="100%">
+<shortdescription>The graph used for the current exercise.</shortdescription>
+</image>
+<p>At <m>-2\text{:}</m> <fillin name="AnSwEr0001"/></p>
+<p>At <m>0\text{:}</m> <fillin name="AnSwEr0002"/></p>
+<p>At <m>2\text{:}</m> <fillin name="AnSwEr0003"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{No.}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{Yes.}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{No.}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_5_17.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+@b=(0,2,0,2,0,0,0,2,Compute("DNE"),2,0);
+for my$i(0..3){$f[$i]=Formula("($b[3*$i+1]-$b[3*$i])/2*(x-(2*$i-4))+$b[3*$i]");}
+@choices=('Yes.','No.');
+for my$i(0..2){if($b[3*$i+2]==Compute("DNE")){$correct[$i]=1;}
+  elsif($f[$i]->eval(x=>(2*$i-2))!=$f[$i+1]->eval(x=>(2*$i-2))){$correct[$i]=1;}
+  elsif($f[$i]->eval(x=>(2*$i-2))!=$b[3*$i+2]){$correct[$i]=1;}
+  else{$correct[$i]=0;};
+  $answer[$i]=DropDown(~~@choices,$correct[$i],showInStatic=>0);
+};
+$showwork = '[@ explanation_box(message => "If not, state why it is not.") @]*';
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+    xmin = -5,
+    xmax = 5,
+    ymin = -4,
+    ymax = 4,
+  ]
+    \addplot[firstcurvestyle, domain=-4:-2] {x+4};
+    \addplot[firstcurvestyle, domain=-2:0] {-x};
+    \addplot[firstcurvestyle, domain=0:2] {x};
+    \addplot[firstcurvestyle, domain=2:4] {4-x};
+    \addplot[soliddot] coordinates {(-4,0) (-2,0) (4,0)};
+    \addplot[hollowdot] coordinates {(-2,2) (2,2)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the graph to determine if the function is continuous at the given point.
+
+Is [`f`] in the graph below continuous at [`-2\text{,}`] [`0\text{,}`] and [`2\text{?}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"The graph used for the current exercise.")@]*  <<
+
+At [`-2\text{:}`] [_]{$answer[0]}{5}
+
+[$showwork]**
+
+At [`0\text{:}`] [_]{$answer[1]}{5}
+
+[$showwork]**
+
+At [`2\text{:}`] [_]{$answer[2]}{5}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<section class="paragraphs"><h2 class="heading"><span class="title">Consequences of continuity.</span></h2>
+<div class="para">A common way of thinking of a continuous function is that “its graph can be sketched without lifting your pencil.” That is, its graph forms a “continuous” curve, without holes, breaks or jumps. This pseudo-definition glosses over some of the finer points of continuity. There are some very strange continuous functions that one would be hard pressed to actually sketch by hand.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">However, this intuitive notion of continuity does help us understand another important concept as follows. Suppose <span class="process-math">\(f\)</span> is defined on <span class="process-math">\([1,2]\text{,}\)</span> and <span class="process-math">\(f(1) = -10\)</span> and <span class="process-math">\(f(2) = 5\text{.}\)</span> If <span class="process-math">\(f\)</span> is continuous on <span class="process-math">\([1,2]\)</span> (i.e., its graph can be sketched as a continuous curve from <span class="process-math">\((1,-10)\)</span> to <span class="process-math">\((2,5)\)</span>) then we know intuitively that somewhere on the interval <span class="process-math">\([1,2]\)</span> <span class="process-math">\(f\)</span> must be equal to <span class="process-math">\(-9\text{,}\)</span> and <span class="process-math">\(-8\text{,}\)</span> and <span class="process-math">\(-7,-6,\ldots,0,1/2\text{,}\)</span> etc. In short, <span class="process-math">\(f\)</span> takes on all <em class="emphasis">intermediate</em> values between <span class="process-math">\(-10\)</span> and <span class="process-math">\(5\text{.}\)</span> It may take on more values; <span class="process-math">\(f\)</span> may actually equal <span class="process-math">\(6\)</span> at some time, for instance, but we are guaranteed all values between <span class="process-math">\(-10\)</span> and <span class="process-math">\(5\text{.}\)</span> This concept is illustrated in <a href="sec_continuity.html#fig_intermediate_value" class="xref" data-knowl="./knowl/xref/fig_intermediate_value.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.5.18">Figure 1.5.18</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_intermediate_value.svg" role="img" class="contained" alt="Graph illustrating the Intermediate Value Theorem."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_intermediate_value-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_intermediate_value-2-1-1">The image shows the graph of three functions defined on the interval <span class="process-math">\(1  \leq x \leq 2\text{.}\)</span> One function is plotted in blue, using a solid line style. Two other functions are plotted in red, with a dash-dot line style. All three functions are continuous, and satisfy <span class="process-math">\(f(1)=-10\text{,}\)</span> and <span class="process-math">\(f(2)=5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_intermediate_value-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="fig_intermediate_value-2-1-2">There are other lines marking certain values on the graphs. A horizontal line at <span class="process-math">\(y=-10\)</span> indicates that all graphs start at the point <span class="process-math">\((1,-10)\text{.}\)</span> Another horizontal line at <span class="process-math">\(y=5\)</span> indicates that all graphs end at the point <span class="process-math">\((2,5)\text{.}\)</span> A third horizontal line indicates the value <span class="process-math">\(y=3\text{,}\)</span> which is a value between <span class="process-math">\(-10\)</span> and <span class="process-math">\(5\text{.}\)</span> There are also three shorter vertical lines, marking an <span class="process-math">\(x\)</span> value on each of the three graphs where <span class="process-math">\(f(x)=3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_intermediate_value-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5.18<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Illustration of the Intermediate Value Theorem: the output <span class="process-math">\(3\)</span> is in between <span class="process-math">\(-10\)</span> and <span class="process-math">\(5\text{,}\)</span> and therefore any continuous function on <span class="process-math">\([1,2]\)</span> with <span class="process-math">\(f(1) = -10\)</span> and <span class="process-math">\(f(2) = 5\)</span> will achieve the output <span class="process-math">\(3\)</span> somewhere in <span class="process-math">\([1,2]\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.5.18"><a tabindex="-1" href="#fig_intermediate_value" title="Copy heading and permalink for Figure 1.5.18" aria-label="Copy heading and permalink for Figure 1.5.18">🔗</a></div></figcaption>
+</figure>
+<div class="para">While this notion seems intuitive, it is not trivial to prove and its importance is profound. Therefore the concept is stated in the form of a theorem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="theorem theorem-like"><h3 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5.19</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Intermediate Value Theorem.</span>
+</h3>
+<div class="para">Let <span class="process-math">\(f\)</span> be a continuous function on <span class="process-math">\([a,b]\)</span> and, without loss of generality, let <span class="process-math">\(f(a) \lt f(b)\text{.}\)</span> Then for every value <span class="process-math">\(y\text{,}\)</span> where <span class="process-math">\(f(a) \lt y \lt f(b)\text{,}\)</span> there is at least one value <span class="process-math">\(c\)</span> in <span class="process-math">\((a,b)\)</span> such that <span class="process-math">\(f(c) = y\text{.}\)</span> <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_IVT-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Theorem 1.5.19: Intermediate Value Theorem"><a tabindex="-1" href="#thm_IVT" title="Copy heading and permalink for Theorem 1.5.19: Intermediate Value Theorem" aria-label="Copy heading and permalink for Theorem 1.5.19: Intermediate Value Theorem">🔗</a></div>
+</article>
+<div class="para">One important application of the <a href="sec_continuity.html#thm_IVT" class="xref" data-knowl="./knowl/xref/thm_IVT.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 1.5.19: Intermediate Value Theorem">Intermediate Value Theorem</a> is root finding. Given a function <span class="process-math">\(f\text{,}\)</span> we are often interested in finding values of <span class="process-math">\(x\)</span> where <span class="process-math">\(f(x) = 0\text{.}\)</span> These roots may be very difficult to find exactly. Good approximations can be found through successive applications of this theorem. Suppose through direct computation we find that <span class="process-math">\(f(a) \lt 0\)</span> and <span class="process-math">\(f(b)\gt 0\text{,}\)</span> where <span class="process-math">\(a\lt b\text{.}\)</span> The <a href="sec_continuity.html#thm_IVT" class="xref" data-knowl="./knowl/xref/thm_IVT.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 1.5.19: Intermediate Value Theorem">Intermediate Value Theorem</a> states that there is at least one <span class="process-math">\(c\)</span> in <span class="process-math">\((a,b)\)</span> such that <span class="process-math">\(f(c) = 0\text{.}\)</span> The theorem does not give us any clue as to where to find such a value in the interval <span class="process-math">\((a,b)\text{,}\)</span> just that at least one such value exists.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">There is a technique that produces a good approximation of <span class="process-math">\(c\text{.}\)</span> Let <span class="process-math">\(d\)</span> be the midpoint of the interval <span class="process-math">\([a,b]\text{,}\)</span> with <span class="process-math">\(f(a) \lt 0\)</span> and <span class="process-math">\(f(b) \gt 0\)</span> and consider <span class="process-math">\(f(d)\text{.}\)</span> There are three possibilities:</div>
+<ol class="decimal" id="sec_continuity-31-8-7">
+<li>
+<div class="para">
+<span class="process-math">\(f(d) = 0\text{:}\)</span> We got lucky and stumbled on the actual value. We stop as we found a root.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-8-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#sec_continuity-31-8-7-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para">
+<span class="process-math">\(f(d) \lt 0\text{:}\)</span> Then we know there is a root of <span class="process-math">\(f\)</span> on the interval <span class="process-math">\([d,b]\)</span> — we have halved the size of our interval, hence are closer to a good approximation of the root.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-8-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#sec_continuity-31-8-7-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para">
+<span class="process-math">\(f(d) \gt 0\text{:}\)</span> Then we know there is a root of <span class="process-math">\(f\)</span> on the interval <span class="process-math">\([a,d]\)</span> — again,we have halved the size of our interval, hence are closer to a good approximation of the root.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-8-7-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#sec_continuity-31-8-7-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Successively applying this technique is called the <dfn class="terminology">Bisection Method</dfn>  of root finding. We continue until the interval is sufficiently small. We demonstrate this in the following example.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="example example-like"><h3 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5.20</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using the Bisection Method.</span>
+</h3>
+<div class="para">Approximate the root of <span class="process-math">\(f(x) = x-\cos(x)\text{,}\)</span> accurate to three places after the decimal.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">Consider the graph of <span class="process-math">\(f(x) = x-\cos(x)\text{,}\)</span> shown in <a href="sec_continuity.html#fig_xminuscosx" class="xref" data-knowl="./knowl/xref/fig_xminuscosx.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.5.21">Figure 1.5.21</a>. It is clear that the graph crosses the <span class="process-math">\(x\)</span>-axis somewhere near <span class="process-math">\(x=0.8\text{.}\)</span> To start the Bisection Method, pick an interval that contains <span class="process-math">\(0.8\text{.}\)</span> We choose <span class="process-math">\([0.7,0.9]\text{.}\)</span> Note that all we care about are signs of <span class="process-math">\(f(x)\text{,}\)</span> not their actual value, so this is all we display.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<dl class="description-list">
+<dt>Iteration 1:<div class="autopermalink" aria-hidden="true" data-description="Item: Iteration 1:"><a tabindex="-1" href="#ex_bisect_method-3-2-1-1" title="Copy heading and permalink for Item: Iteration 1:" aria-label="Copy heading and permalink for Item: Iteration 1:">🔗</a></div>
+</dt>
+<dd>
+<div class="para">
+<span class="process-math">\(f(0.7) \lt 0\text{,}\)</span> <span class="process-math">\(f(0.9) \gt 0\text{,}\)</span> and <span class="process-math">\(f(0.8) \gt 0\text{.}\)</span> So replace <span class="process-math">\(0.9\)</span> with <span class="process-math">\(0.8\)</span> and repeat.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-2-1-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+<dt>Iteration 2:<div class="autopermalink" aria-hidden="true" data-description="Item: Iteration 2:"><a tabindex="-1" href="#ex_bisect_method-3-2-1-2" title="Copy heading and permalink for Item: Iteration 2:" aria-label="Copy heading and permalink for Item: Iteration 2:">🔗</a></div>
+</dt>
+<dd>
+<div class="para">
+<span class="process-math">\(f(0.7)\lt 0\text{,}\)</span> <span class="process-math">\(f(0.8) \gt 0\text{,}\)</span> and at the midpoint, <span class="process-math">\(0.75\text{,}\)</span> we have <span class="process-math">\(f(0.75) \gt 0\text{.}\)</span> So replace <span class="process-math">\(0.8\)</span> with <span class="process-math">\(0.75\)</span> and repeat. Note that we don’t need to continue to check the endpoints, just the midpoint. Thus we put the rest of the iterations in <a href="sec_continuity.html#table_rootfinding" class="xref" data-knowl="./knowl/xref/table_rootfinding.html" data-reveal-label="Reveal" data-close-label="Close" title="Table 1.5.22: Iterations of the Bisection Method of Root Finding">Table 1.5.22</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-2-1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</dd>
+</dl>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_xminuscosx.svg" role="img" class="contained" alt="Graph of f(x) = x - cos(x), showing the x intercept between values x = 0.7 and x = 0.9."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_xminuscosx-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_xminuscosx-2-1-1">Graph of the function <span class="process-math">\(f(x)=x-\cos(x)\)</span> on <span class="process-math">\([0,1]\text{.}\)</span> The graph has an upward curve and intersects the <span class="process-math">\(x\)</span> axis around <span class="process-math">\(x = 0.8\text{.}\)</span> There are two vertical guide lines, one at <span class="process-math">\(x = 0.7\text{,}\)</span> the other at <span class="process-math">\(x = 0.9\text{.}\)</span> The guide lines mark the interval in which the intercept occurs.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_xminuscosx-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5.21<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graphing a root of <span class="process-math">\(f(x) = x-\cos(x)\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.5.21"><a tabindex="-1" href="#fig_xminuscosx" title="Copy heading and permalink for Figure 1.5.21" aria-label="Copy heading and permalink for Figure 1.5.21">🔗</a></div></figcaption>
+</figure>
+<figure class="table table-like"><figcaption><span class="type">Table</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.5.22<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Iterations of the Bisection Method of Root Finding<div class="autopermalink" aria-hidden="true" data-description="Table 1.5.22: Iterations of the Bisection Method of Root Finding"><a tabindex="-1" href="#table_rootfinding" title="Copy heading and permalink for Table 1.5.22: Iterations of the Bisection Method of Root Finding" aria-label="Copy heading and permalink for Table 1.5.22: Iterations of the Bisection Method of Root Finding">🔗</a></div></figcaption><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b0 r0 l0 t0 lines">Iteration #</th>
+<th scope="col" class="l m b0 r0 l0 t0 lines">Interval</th>
+<th scope="col" class="l m b0 r0 l0 t0 lines">Midpoint Sign</th>
+</tr>
+<tr>
+<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="l m b1 r0 l0 t0 lines"></td>
+<td class="l m b1 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7},0.9]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.8) \gt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7},0.8]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.75) \gt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(3\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7},\highlight{0.75}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.725)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(4\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([0.725,\highlight{0.75}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7375)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(5\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7375},\highlight{0.75}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7438)\gt \)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(6\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7375},0.7438]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7407)\gt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(7\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7375},0.7407]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7391)\gt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(8\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([\highlight{0.7375},\highlight{0.7391}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7383)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(9\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([0.7383,\highlight{0.7391}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7387)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(10\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([0.7387,\highlight{0.7391}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7389)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(11\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([0.7389,\highlight{0.7391}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(f(0.7390)\lt 0\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(12\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\([0.7390,\highlight{0.7391}]\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+<td class="l m b0 r0 l0 t0 lines"></td>
+</tr>
+</table></div>
+</figure>
+<div class="para logical">
+<div class="para">Notice that in the 12th iteration we have the endpoints of the interval each starting with <span class="process-math">\(0.739\text{.}\)</span> Thus we have narrowed the zero down to an accuracy of the first three places after the decimal. Using a computer, we have</div>
+<div class="displaymath process-math">
+\begin{equation*}
+f(0.7390) = -0.00014, f(0.7391) = 0.000024\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Either endpoint of the interval gives a good approximation of where <span class="process-math">\(f\)</span> is <span class="process-math">\(0\text{.}\)</span> The <a href="sec_continuity.html#thm_IVT" class="xref" data-knowl="./knowl/xref/thm_IVT.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 1.5.19: Intermediate Value Theorem">Theorem 1.5.19</a> states that the actual zero is still within this interval. While we do not know its exact value, we know it starts with <span class="process-math">\(0.739\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">This type of exercise is rarely done by hand. Rather, it is simple to program a computer to run such an algorithm and stop when the endpoints differ by a preset small amount. One of the authors did write such a program and found the zero of <span class="process-math">\(f\)</span> to be <span class="process-math">\(0.7390851332\text{,}\)</span> accurate to <span class="process-math">\(10\)</span> places after the decimal. While it took a few minutes to write the program, it took less than a thousandth of a second for the program to run the necessary <span class="process-math">\(35\)</span> iterations. In less than <span class="process-math">\(8\)</span> hundredths of a second, the zero was calculated to <span class="process-math">\(100\)</span> decimal places (with less than <span class="process-math">\(200\)</span> iterations).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_bisect_method-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.5.20.1"><a tabindex="-1" href="#ex_bisect_method-3" title="Copy heading and permalink for Solution 1.5.20.1" aria-label="Copy heading and permalink for Solution 1.5.20.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.5.20: Using the Bisection Method"><a tabindex="-1" href="#ex_bisect_method" title="Copy heading and permalink for Example 1.5.20: Using the Bisection Method" aria-label="Copy heading and permalink for Example 1.5.20: Using the Bisection Method">🔗</a></div>
+</article>
+<div class="para">It is a simple matter to extend the Bisection Method to solve problems similar to “Find <span class="process-math">\(x\text{,}\)</span> where <span class="process-math">\(f(x) = 0\text{.}\)</span>” For instance, we can find <span class="process-math">\(x\text{,}\)</span> where <span class="process-math">\(f(x) = 1\text{.}\)</span> It actually works very well to define a new function <span class="process-math">\(g\)</span> where <span class="process-math">\(g(x) = f(x) - 1\text{.}\)</span> Then use the Bisection Method to solve <span class="process-math">\(g(x)=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Similarly, given two functions <span class="process-math">\(f\)</span> and <span class="process-math">\(g\text{,}\)</span> we can use the Bisection Method to solve <span class="process-math">\(f(x) = g(x)\text{.}\)</span> Once again, create a new function <span class="process-math">\(h\)</span> where <span class="process-math">\(h(x) = f(x)-g(x)\)</span> and solve <span class="process-math">\(h(x) = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-12" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">In <a href="sec_newton.html" class="internal" title="Section 4.1: Newton’s Method">Section 4.1</a> another equation solving method will be introduced, called Newton’s Method. In many cases, Newton’s Method is much faster. It relies on more advanced mathematics, though, so we will wait before introducing it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">This section formally defined what it means to be a continuous function. “Most” functions that we deal with are continuous, so often it feels odd to have to formally define this concept. Regardless, it is important, and forms the basis of the next chapter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_continuity-31-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraphs: Consequences of continuity"><a tabindex="-1" href="#sec_continuity-31" title="Copy heading and permalink for Paragraphs: Consequences of continuity" aria-label="Copy heading and permalink for Paragraphs: Consequences of continuity">🔗</a></div>
+</section><span class="incontext"><a class="internal" href="sec_continuity.html#sec_continuity-31">In Context</a></span>
+</body>
+</html>

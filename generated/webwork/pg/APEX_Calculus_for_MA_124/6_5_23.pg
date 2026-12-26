@@ -1,0 +1,77 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.23)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$k = list_random(4,9,16,25);
+$r = non_zero_random(-9,9,1);
+$a = random(2,9,1);
+($b,$c) = random_subset(2,-9..-1,1..9);
+if($envir{problemSeed}==1){$k=9;$r=-1;$a=2;$b=1;$c=1;};
+$sqrtk = sqrt($k);
+Context("Fraction");
+$C = Fraction(($c*$r - $k*$a*$r - $b*$k)/-$sqrtk/(($r)**2+$k));
+$B = ($b*$k - $C*$k*$sqrtk)/(-2*$r*$k);
+$A = $a - 2*$B;
+$f = Formula("(($A+2*$B)x^2 + (-2*$B*$r + $C*$sqrtk)x + ($A*$k - $r*$C*$sqrtk))/((x-$r)(x^2+$k))")->reduce;
+Context()->flags->set(reduceConstantFunctions=>0);
+$F = FormulaUpToConstant("$A ln(abs(x-$r)) + $B ln(x^2+$k) + $C atan(x/$sqrtk)")->reduce;
+$F->{test_at} = [[$r-0.25],[$r+0.25]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

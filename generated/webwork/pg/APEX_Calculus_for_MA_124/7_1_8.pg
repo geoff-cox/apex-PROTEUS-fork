@@ -1,0 +1,99 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.8)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = Compute("0");
+$x1 = Compute("pi");
+$f = Formula("sin(x)+1");
+$g = Formula("sin(x)");
+$F = Formula("-cos(x)+x");
+$G = Formula("-cos(x)");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+xtick=\empty,
+extra x ticks={3.14,1.57},
+extra x tick labels={\(\pi\),\(\pi/2\)},
+ytick={-1,1,2,3},
+ymin=-.5,ymax=2.2,
+xmin=-.1,xmax=3.5
+]
+
+\addplot [name path=A,firstcurvestyle,domain=-.1:3.5,samples=40] {sin(deg(x))} node [shift={(-80pt,45pt)} ,black] { \(y=\sin(x) \)};
+\addplot [name path=B,firstcurvestyle,domain=-.1:3.5,samples=40] {sin(deg(x))+1} node [shift={(-45pt,85pt)} ,black] { \(y=\sin(x) +1\)};
+
+\addplot [firstcurvestyle,areastyle] fill between [of=A and B,soft clip={domain=0:pi}];
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the shaded region in the given graph.
+
+Between [`y=\sin(x)+1`] and [`y=\sin(x)\text{,}`] for [`0\leq x\leq \pi\text{.}`]
+
+[_]{$area}{10}
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region between the two sine graphs between x=0 and x=pi.")@]*  <<
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

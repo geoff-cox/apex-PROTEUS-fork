@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-extreme-values-find-4" assembly-id="ex-graph-extreme-values-find-4">
+  <static seed="341">
+    <statement><p><m>f(x) = {x^{6}\sqrt{9-x^{2}}}</m> on <m>[-3,3]</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>520.546</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_20.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction-NoDecimals");
+$n = list_random(2,4,6);
+$r = random(1,4,1);
+if($envir{problemSeed}==1){$n=2;$r=2;};
+$low = -$r;
+$high = $r;
+$f = Formula("x^$n sqrt($r^2-x^2)");
+$a = -sqrt($n*$r**2/($n+1));
+$b = sqrt($n*$r**2/($n+1));
+$max = max($f->eval(x=>$low),$f->eval(x=>$high),$f->eval(x=>$a),$f->eval(x=>$b),$f->eval(x=>0));
+$min = min($f->eval(x=>$low),$f->eval(x=>$high),$f->eval(x=>$a),$f->eval(x=>$b),$f->eval(x=>0));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the extreme values of the function on the given interval. 
+
+[`f(x) = [$f]`] on [`[[$low],[$high]]`]
+
+[@KeyboardInstructions(q"Enter the maximimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$max}{10}
+
+[@KeyboardInstructions(q"Enter the minimimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$min}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-analytically-evaluate-3" assembly-id="ex-limit-analytically-evaluate-3">
+  <static seed="37">
+    <statement><p><m>\lim\limits_{x\to {\frac{\pi }{3}}}\cos(x)\sin(x)</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{\sqrt{3}}{4}</m>
+      </p>
+    </answer>
+    <solution><p><me>\begin{aligned}
+\lim_{x\to {\frac{\pi }{3}}}\cos(x)\sin(x)\amp=\lim_{x\to {\frac{\pi }{3}}}\cos(x)\cdot\lim_{x\to {\frac{\pi }{3}}}\sin(x)\\
+\amp=\cos\mathopen{}\left({\frac{\pi }{3}}\right)\mathclose{}\cdot\sin\mathopen{}\left({\frac{\pi }{3}}\right)\mathclose{}\\
+\amp={\frac{1}{2}}\cdot {\frac{\sqrt{3}}{2}}\\
+\amp={\frac{\sqrt{3}}{4}}
+\end{aligned}</me></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_3_21.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.21)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$d=list_random(3,4,6);
+if($envir{problemSeed}==1){$d=4;};
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$a=Formula("pi/$d");
+%f=(3=>Formula("sqrt(3)/4"),4=>Formula("1/2"),6=>Formula("sqrt(3)/4"));
+$L=$f{$d};
+%p=(3=>Formula("1/2"),4=>Formula("sqrt(2)/2"),6=>Formula("sqrt(3)/2"));
+$l=$p{$d};
+$r=$p{$d**2/2-5.5*$d+18};
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit.
+
+[`\lim\limits_{x\to [$a]}\cos(x)\sin(x)`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+[_]{$L}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+
+[```
+\begin{aligned}
+\lim_{x\to [$a]}\cos(x)\sin(x)\amp=\lim_{x\to [$a]}\cos(x)\cdot\lim_{x\to [$a]}\sin(x)\\
+\amp=\cos\mathopen{}\left([$a]\right)\mathclose{}\cdot\sin\mathopen{}\left([$a]\right)\mathclose{}\\
+\amp=[$l]\cdot [$r]\\
+\amp=[$L]
+\end{aligned}
+```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

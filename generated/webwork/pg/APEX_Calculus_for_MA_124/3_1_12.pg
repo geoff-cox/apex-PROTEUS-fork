@@ -1,0 +1,99 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$f=Formula("x^2*sqrt(4-x)");
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+  ymin=-1.8,ymax=11,%
+  xmin=-2.5,xmax=4.5,%
+]
+
+\addplot [firstcurvestyle,infiniteleft,domain=-2:4,samples=101] {x^2*sqrt(4-x)};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 0,0) node [below right,black] {\((0,0)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 3.2,9.16) node [above,black] {\(\left(\frac{16}{5},\frac{512}{25\sqrt{5}}\right)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 4,0) node [above left,black] {\((4,0)\)} circle (2.4pt);
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = [$f]`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A curved graph with a relative minimum at (0,0), and a relative maximum when x=16/5")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(0)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(16/5)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(4)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$dne}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

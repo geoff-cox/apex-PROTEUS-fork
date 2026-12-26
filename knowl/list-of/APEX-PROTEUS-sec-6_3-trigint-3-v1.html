@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="exercise exercise-like"><h2 class="heading">
+<span class="type">Exercise</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">PROTEUS EXERCISE.</span>
+</h2>
+<div class="ptx-runestone-container"><div class="runestone parsons_section" style="max-width: none;"><div data-component="parsons" class="parsons" id="rs-APEX-PROTEUS-sec-6_3-trigint-3-v1">
+<div class="parsons_question parsons-text">
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-2-1">The techniques demonstrated in the examples above will work well for any integrals involving powers of sines and cosines. Another technique is to derive a power reduction identity that allows integrals of large powers of sine or cosine to be reduced to integrals involving lower powers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#APEX-PROTEUS-sec-6_3-trigint-3-v1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-2-2">By rearranging the blocks below, produce a valid derivation of the power reduction identity for powers of sine.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#APEX-PROTEUS-sec-6_3-trigint-3-v1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<pre class="parsonsblocks" data-question_label="" style="visibility: hidden;" data-language="natural" data-adaptive="true" data-noindent="true">
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-1-1">We are given the integral <span class="process-math">\(\int \sin^k(x)\,dx\text{,}\)</span> where <span class="process-math">\(k\geq 2\)</span> is a positive integer.</div>
+---
+
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-2-1">Let <span class="process-math">\(u = \sin^{k-1}(x)\)</span> and <span class="process-math">\(dv = \sin(x)\,dx\text{.}\)</span>
+</div>
+---
+
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-3-1">Then <span class="process-math">\(du = (k-1)\sin^{k-2}(x)\cos(x)\,dx\)</span> and <span class="process-math">\(v = -\cos(x)\text{.}\)</span>
+</div>
+---
+
+<div class="para logical" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-4-1">
+<div class="para">It follows that</div>
+<div class="displaymath process-math" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-4-1-1">
+\begin{equation*}
+\int \sin^k(x)\,dx = -\sin^{k-1}(x)\cos(x)+(k-1)\int \sin^{k-2}(x)\cos^2(x)\,dx\text{.}
+\end{equation*}
+</div>
+</div>
+---
+
+<div class="para" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-5-1">Since <span class="process-math">\(\cos^2(x)=1-\sin^2(x)\text{,}\)</span> <span class="process-math">\(\sin^{k-2}(x)\cos^2(x) = \sin^{k-2}(x)-\sin^k(x)\)</span>
+</div>
+---
+
+<div class="para logical" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-6-1">
+<div class="para">Therefore,</div>
+<div class="displaymath process-math" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-6-1-1">
+\begin{equation*}
+\int\sin^k(x)\,dx = -\sin^{k-1}(x)\cos(x)+(k-1)\int\sin^{k-2}(x)\,dx - (k-1)\int\sin^k(x)\,dx\text{.}
+\end{equation*}
+</div>
+</div>
+---
+
+<div class="para logical" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-7-1">
+<div class="para">Gathering terms, we get</div>
+<div class="displaymath process-math" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-7-1-1">
+\begin{equation*}
+(1+k-1)\int\sin^k(x)\,dx = -\sin^{k-1}(x)\cos(x)+(k-1)\int\sin^{k-2}(x)\,dx\text{.}
+\end{equation*}
+</div>
+</div>
+---
+
+<div class="para logical" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-8-1">
+<div class="para">Finally, we divide by <span class="process-math">\(k\)</span> to get our formula:</div>
+<div class="displaymath process-math" id="APEX-PROTEUS-sec-6_3-trigint-3-v1-3-8-1-2">
+\begin{equation*}
+\int\sin^k(x)\,dx = -\frac1k\sin^{k-1}(x)\cos(x)+\frac{k-1}{k}\int\sin^{k-2}(x)\,dx\text{.}
+\end{equation*}
+</div>
+</div></pre>
+</div></div></div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 6.3.8: PROTEUS EXERCISE"><a tabindex="-1" href="#APEX-PROTEUS-sec-6_3-trigint-3-v1" title="Copy heading and permalink for Exercise 6.3.8: PROTEUS EXERCISE" aria-label="Copy heading and permalink for Exercise 6.3.8: PROTEUS EXERCISE">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_trigint.html#APEX-PROTEUS-sec-6_3-trigint-3-v1">In Context</a></span>
+</body>
+</html>

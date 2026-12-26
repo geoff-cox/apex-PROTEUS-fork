@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.4.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Trigonometric Substitution.</span>
+</h2>
+<div class="para">Evaluate <span class="process-math">\(\ds \int \sqrt{4x^2-1}\, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">We start by rewriting the integrand so that it looks like <span class="process-math">\(\sqrt{x^2-a^2}\)</span> for some value of <span class="process-math">\(a\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\sqrt{4x^2-1} \amp = \sqrt{4\left(x^2-\frac14\right)}\\
+\amp = 2\sqrt{x^2-\left(\frac12\right)^2}\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">So we have <span class="process-math">\(a=1/2\text{,}\)</span> and following <a href="sec_trig_sub.html#idea_trigsubc" class="xref" data-knowl="./knowl/xref/idea_trigsubc.html" data-reveal-label="Reveal" data-close-label="Close" title="Item 3: Integrands containing \sqrt{x^2-a^2}">Part 3</a> of <a href="sec_trig_sub.html#idea_trigsub" class="xref" data-knowl="./knowl/xref/idea_trigsub.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 6.4.2: Trigonometric Substitution">Key Idea 6.4.2</a>, we set <span class="process-math">\(x= \frac12\sec(\theta)\text{,}\)</span> and hence <span class="process-math">\(dx = \frac12\sec(\theta) \tan(\theta) \, d\theta\text{.}\)</span> We now rewrite the integral with these substitutions:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/idea_trigsubc.html ./knowl/xref/idea_trigsub.html">
+\begin{align*}
+\int \sqrt{4x^2-1}\, dx \amp = \int 2\sqrt{x^2-\left(\frac12\right)^2}\, dx\\
+\amp = \int 2\sqrt{\frac14\sec^2(\theta) - \frac14}\left(\frac12\sec(\theta) \tan(\theta) \right)\, d\theta\\
+\amp =\int \sqrt{\frac14(\sec^2(\theta) -1)}\Big(\sec(\theta) \tan(\theta) \Big)\, d\theta\\
+\amp =\int\sqrt{\frac14\tan^2(\theta) }\Big(\sec(\theta) \tan(\theta) \Big)\, d\theta\\
+\amp =\int \frac12\tan^2(\theta) \sec(\theta) \, d\theta\\
+\amp =\frac12\int \Big(\sec^2(\theta) -1\Big)\sec(\theta) \, d\theta\\
+\amp =\frac12\int \big(\sec^3(\theta) - \sec(\theta) \big)\, d\theta\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We integrated <span class="process-math">\(\sec^3(\theta)\)</span> in <a href="sec_trigint.html#ex_trigint6" class="xref" data-knowl="./knowl/xref/ex_trigint6.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.3.12: Integrating powers of tangent and secant">Example 6.3.12</a>, finding its antiderivatives to be</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/ex_trigint6.html">
+\begin{equation*}
+\int \sec^3(\theta) \, d\theta = \frac12\Big(\sec(\theta) \tan(\theta) + \ln\abs{\sec(\theta) +\tan(\theta) }\Big)+C\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Thus</div>
+<div class="displaymath process-math">
+\begin{align*}
+\amp \int \sqrt{4x^2-1}\, dx =\frac12\int \big(\sec^3(\theta) - \sec(\theta) \big)\, d\theta\\
+\amp = \frac12\left(\frac12\Big(\sec(\theta) \tan(\theta) + \ln\abs{\sec(\theta) +\tan(\theta) }\Big) -\ln\abs{\sec(\theta) + \tan(\theta) }\right) + C\\
+\amp = \frac14\left(\sec(\theta) \tan(\theta) -\ln\abs{\sec(\theta) +\tan(\theta) }\right)+C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We are not yet done. Our original integral is given in terms of <span class="process-math">\(x\text{,}\)</span> whereas our final answer, as given, is in terms of <span class="process-math">\(\theta\text{.}\)</span> We need to rewrite our answer in terms of <span class="process-math">\(x\text{.}\)</span> With <span class="process-math">\(a=1/2\text{,}\)</span> and <span class="process-math">\(x=\frac12\sec(\theta)\text{,}\)</span> the reference triangle in <a href="sec_trig_sub.html#fig_trigsub_intro2" class="xref" data-knowl="./knowl/xref/fig_trigsub_intro2.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.4.5">Figure 6.4.5</a> shows that</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_trigsub_intro2.html">
+\begin{equation*}
+\tan(\theta) = \sqrt{x^2-1/4}\Big/(1/2) = 2\sqrt{x^2-1/4} \text{ and }  \sec(\theta) = 2x\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Thus</div>
+<div class="displaymath process-math">
+\begin{align*}
+\amp \frac14\Big(\sec(\theta) \tan(\theta) -\ln\abs{\sec(\theta) +\tan(\theta) }\Big)+C\\
+\amp\quad = \frac14\Big(2x\cdot 2\sqrt{x^2-1/4} - \ln\abs{2x + 2\sqrt{x^2-1/4}}\Big)+C\\
+\amp\quad = \frac14\Big(4x\sqrt{x^2-1/4} - \ln\abs{2x + 2\sqrt{x^2-1/4}}\Big)+C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The final answer is given in the last line above, repeated here:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\int \sqrt{4x^2-1}\, dx = \frac14\Big(4x\sqrt{x^2-1/4} - \ln\abs{2x + 2\sqrt{x^2-1/4}}\Big)+C\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigsub2-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.4.8.1"><a tabindex="-1" href="#ex_trigsub2-3" title="Copy heading and permalink for Solution 6.4.8.1" aria-label="Copy heading and permalink for Solution 6.4.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.4.8: Using Trigonometric Substitution"><a tabindex="-1" href="#ex_trigsub2" title="Copy heading and permalink for Example 6.4.8: Using Trigonometric Substitution" aria-label="Copy heading and permalink for Example 6.4.8: Using Trigonometric Substitution">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_trig_sub.html#ex_trigsub2">In Context</a></span>
+</body>
+</html>

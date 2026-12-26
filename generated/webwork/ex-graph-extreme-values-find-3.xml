@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-extreme-values-find-3" assembly-id="ex-graph-extreme-values-find-3">
+  <static seed="340">
+    <statement><p><m>f(x) = {3\cos\mathopen{}\left(x\right)}</m> on <m>\left[{\frac{3\pi }{4}},{\frac{7\pi }{6}}\right]</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-2.12132</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-3</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_19.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction-NoDecimals");
+$c = random(2,4,1);
+$trig = list_random('sin','cos');
+($lowd,$highd) = random_subset(2,3,4,6);
+if ($trig eq 'sin') {
+  if (list_random(0,1)) {$low = Formula("pi/$lowd"); $high = Formula("(($highd-1)pi)/$highd")}
+  else {$low = Formula("(($lowd+1)pi)/$lowd"); $high = Formula("((2*$highd-1)pi)/$highd")}
+} else {
+  if (list_random(0,1)) {$low = Formula("-pi/$lowd"); $high = Formula("pi/$highd")}
+  else {$low = Formula("(($lowd-1)pi)/$lowd"); $high = Formula("(($highd+1)pi)/$highd")}
+}
+if($envir{problemSeed}==1){$c=3;$trig='sin';$low=Formula("pi/4");$high=Formula("(2pi)/3")};
+$f = Formula("$c $trig(x)");
+$max = max($f->eval(x=>$low->eval(x=>0)),$f->eval(x=>$high->eval(x=>0)),$c * $f->eval(x=>$low->eval(x=>0)) / abs($f->eval(x=>$low->eval(x=>0))));
+$min = min($f->eval(x=>$low->eval(x=>0)),$f->eval(x=>$high->eval(x=>0)),$c * $f->eval(x=>$low->eval(x=>0)) / abs($f->eval(x=>$low->eval(x=>0))));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the extreme values of the function on the given interval. 
+
+[`f(x) = [$f]`] on [`\left[[$low],[$high]\right]`]
+
+[@KeyboardInstructions(q"Enter the maximimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$max}{10}
+
+[@KeyboardInstructions(q"Enter the minimimum value here, or enter [|NONE|]* if there isn't one.")@]**
+
+[_]{$min}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

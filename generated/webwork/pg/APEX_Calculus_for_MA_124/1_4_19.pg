@@ -1,0 +1,138 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.4.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=random(-3,3,1);
+@y=random_subset(2,-5..5);
+if($envir{problemSeed}==1){$a=2;@y=(4,3);};
+@f=(Formula("x^2+($y[0]-2*$a)x+($y[0]-($a)^2-($y[0]-2*$a)*$a)")->reduce->reduce,Formula("x+($y[1]-$a)")->reduce,Formula("-x^2+$a*x+$y[0]")->reduce);
+Context("PiecewiseFunction");
+Context()->strings->add('does not exist'=>{alias=>'DNE'});
+$g=PiecewiseFunction("x < $a" => "$f[0]", "x = $a" => "$f[1]", "x > $a" => $f[2]);
+@L=($f[0]->eval(x=>$a),$f[2]->eval(x=>$a));
+$L[2]=($L[0]==$L[1])?$L[0]:Compute("DNE");
+$L[3]=$g->eval(x=>$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limits of the piecewise defined function.
+
+[`f(x) =[$g]`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]^-} f(x)`]
+
+[_]{$L[0]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]^+} f(x)`]
+
+[_]{$L[1]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]} f(x)`]
+
+[_]{$L[2]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`f([$a])`]
+
+[_]{$L[3]}{10}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

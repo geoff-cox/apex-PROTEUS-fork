@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-chain-compute-20" assembly-id="ex-deriv-chain-compute-20">
+  <static seed="255">
+    <statement><p><m>g(x) = {\frac{6^{x}}{7^{x}}}</m></p>
+<p><fillin characters="60" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{1.79176\cdot 6^{x}\cdot 7^{x}-6^{x}\cdot 1.94591\cdot 7^{x}}{\left(7^{x}\right)^{2}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_5_26.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.26)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$fname = list_random('f','g','h','j','k','p','m');
+$x = list_random('q','r','t','x','y','z','w');
+do {($a,$b) = random_subset(2,2..9);} until (gcd($a,$b) == 1);
+if($envir{problemSeed}==1){$fname='m';$x='w';$a=3;$b=2;};
+Context()->variables->are($x=>'Real');
+Context()->flags->set(reduceConstantFunctions=>0);
+$f=Formula("$a^$x/$b^$x");
+$fp=$f->D($x);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`[$fname]([$x]) = [$f]`]
+
+[_]{$fp}{60}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

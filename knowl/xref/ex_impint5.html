@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.19</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Determining convergence of improper integrals.</span>
+</h2>
+<div class="para">Determine the convergence of the following improper integrals.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical">
+<ol class="decimal cols2 multicolumn" id="ex_impint5-2-2-1">
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_1^\infty e^{-x^2}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint5-2-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para"><span class="process-math">\(\displaystyle \int_3^\infty \frac{1}{\sqrt{x^2-x}}\, dx\)</span></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint5-2-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint5-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<ol class="decimal" id="ex_impint5-3-1-1">
+<li>
+<div class="para">The function <span class="process-math">\(f(x) = e^{-x^2}\)</span> does not have an antiderivative expressible in terms of elementary functions, so we cannot integrate directly. It is comparable to <span class="process-math">\(g(x)=1/x^2\text{,}\)</span> and as demonstrated in <a href="sec_improper_integration.html#fig_impint5" class="xref" data-knowl="./knowl/xref/fig_impint5.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.20">Figure 6.8.20</a>, <span class="process-math">\(e^{-x^2} \lt 1/x^2\)</span> on <span class="process-math">\([1,\infty)\text{.}\)</span> We know from <a href="sec_improper_integration.html#idea_impint1" class="xref" data-knowl="./knowl/xref/idea_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 6.8.17: Convergence of Improper Integrals involving 1/x^p">Key Idea 6.8.17</a> that <span class="process-math">\(\ds \int_1^\infty \frac{1}{x^2}\, dx\)</span> converges, hence <span class="process-math">\(\ds\int_1^\infty e^{-x^2}\, dx\)</span> also converges.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint5-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint5.svg" role="img" class="contained" alt="Graph of two functions e to the power negative x^2 and 1/x^2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint5-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint5-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(4\text{.}\)</span> There are two functions drawn <span class="process-math">\(f(x) = e^{-x^2}\)</span> and <span class="process-math">\(f(x)= 1/x^2\text{.}\)</span> The function <span class="process-math">\(e\)</span> appears to start from <span class="process-math">\((1,0.4)\)</span> then decreases and merges with the <span class="process-math">\(x\)</span> axis after <span class="process-math">\(x=2\text{.}\)</span> The function <span class="process-math">\(1/x^2\)</span> is above the function <span class="process-math">\(e^{-x^2}\text{,}\)</span> it starts from point <span class="process-math">\((1,1)\)</span> and curves down and appears to be parallel to the <span class="process-math">\(x\)</span> axis after <span class="process-math">\(x=3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint5-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graphs of <span class="process-math">\(f(x) = e^{-x^2}\)</span> and <span class="process-math">\(f(x)= 1/x^2\)</span> in <a href="sec_improper_integration.html#ex_impint5" class="xref" data-knowl="./knowl/xref/ex_impint5.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.19: Determining convergence of improper integrals">Example 6.8.19</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.20"><a tabindex="-1" href="#fig_impint5" title="Copy heading and permalink for Figure 6.8.20" aria-label="Copy heading and permalink for Figure 6.8.20">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_impint5-3-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">Note that for large values of <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(\ds \frac{1}{\sqrt{x^2-x}} \approx \frac{1}{\sqrt{x^2}} =\frac{1}{x}\text{.}\)</span> We know from <a href="sec_improper_integration.html#idea_impint1" class="xref" data-knowl="./knowl/xref/idea_impint1.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 6.8.17: Convergence of Improper Integrals involving 1/x^p">Key Idea 6.8.17</a> and the subsequent note that  <span class="process-math">\(\ds \int_3^\infty \frac1x\, dx\)</span> diverges, so we seek to compare the original integrand to <span class="process-math">\(1/x\text{.}\)</span> It is easy to see that when <span class="process-math">\(x \gt 0\text{,}\)</span> we have <span class="process-math">\(x = \sqrt{x^2}  \gt  \sqrt{x^2-x}\text{.}\)</span> Taking reciprocals reverses the inequality, giving</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/idea_impint1.html ./knowl/xref/thm_impint_comparison.html ./knowl/xref/fig_impint5b.html">
+\begin{equation*}
+\frac1x \lt  \frac1{\sqrt{x^2-x}}\text{.}
+\end{equation*}
+</div>
+<div class="para">Using <a href="sec_improper_integration.html#thm_impint_comparison" class="xref" data-knowl="./knowl/xref/thm_impint_comparison.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.8.18: Direct Comparison Test for Improper Integrals">Theorem 6.8.18</a>, we conclude that since <span class="process-math">\(\ds\int_3^\infty\frac1x\, dx\)</span> diverges, <span class="process-math">\(\ds\int_3^\infty\frac1{\sqrt{x^2-x}}\, dx\)</span> diverges as well. <a href="sec_improper_integration.html#fig_impint5b" class="xref" data-knowl="./knowl/xref/fig_impint5b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.8.21">Figure 6.8.21</a> illustrates this.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint5-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint5b.svg" role="img" class="contained" alt="Graph of the two functions used in this example."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint5b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint5b-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(0.4\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0 \)</span> to <span class="process-math">\(6\text{.}\)</span> Two functions <span class="process-math">\(f(x)=1/x\)</span> and <span class="process-math">\(f(x) = 1/\sqrt{x^2-x}\)</span> are drawn. At <span class="process-math">\(x=3\text{,}\)</span> the function <span class="process-math">\(1/x\)</span> starts at <span class="process-math">\(y=3.33\)</span> then curves down with a negative slope. The function <span class="process-math">\(f(x) = 1/\sqrt{x^2-x}\)</span> at <span class="process-math">\(x=3\)</span> starts at <span class="process-math">\(y=0.41\)</span> and also curves down with a negative slope. The function <span class="process-math">\(1/x\)</span> is below function <span class="process-math">\(f(x) = 1/\sqrt{x^2-x}\)</span> they are comparatively more apart at <span class="process-math">\(x=3\)</span> than at <span class="process-math">\(x=6\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint5b-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.21<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Graphs of <span class="process-math">\(f(x) = 1/\sqrt{x^2-x}\)</span> and <span class="process-math">\(f(x)= 1/x\)</span> in <a href="sec_improper_integration.html#ex_impint5" class="xref" data-knowl="./knowl/xref/ex_impint5.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.19: Determining convergence of improper integrals">Example 6.8.19</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.21"><a tabindex="-1" href="#fig_impint5b" title="Copy heading and permalink for Figure 6.8.21" aria-label="Copy heading and permalink for Figure 6.8.21">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_impint5-3-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.8.19.1"><a tabindex="-1" href="#ex_impint5-3" title="Copy heading and permalink for Solution 6.8.19.1" aria-label="Copy heading and permalink for Solution 6.8.19.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.8.19: Determining convergence of improper integrals"><a tabindex="-1" href="#ex_impint5" title="Copy heading and permalink for Example 6.8.19: Determining convergence of improper integrals" aria-label="Copy heading and permalink for Example 6.8.19: Determining convergence of improper integrals">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_improper_integration.html#ex_impint5">In Context</a></span>
+</body>
+</html>

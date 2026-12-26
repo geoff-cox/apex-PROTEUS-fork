@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-onesided-use-graph-5" assembly-id="ex-limit-onesided-use-graph-5">
+  <static seed="63">
+    <introduction><!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-limit-onesided-use-graph-5-image-1" width="100%">
+<shortdescription>Graph for exercise problem 9.</shortdescription>
+</image>
+</introduction>
+    <task>
+      <statement><p><m>\lim\limits_{x\to 1^-} f(x)</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>4</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>\lim\limits_{x\to 1^+} f(x)</m></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>4</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>\lim\limits_{x\to 1} f(x)</m></p>
+<p><fillin characters="10" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>4</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>f(1)</m></p>
+<p><fillin characters="10" name="AnSwEr0004"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>4</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_4_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.4.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('does not exist'=>{alias=>'DNE'});
+@x=num_sort((0,random_subset(2,1..5)));
+@y=random_subset(2,1..5);
+$y[2]=$y[0];
+if($envir{problemSeed}==1){@x=(0,1,2);@y=(0,2,0);};
+$a=$x[1];
+$f=Formula("($y[0]-$y[1])/($x[0]-$x[1])^2*(x-$x[1])^2+$y[1]");
+$g=Formula("($y[2]-$y[1])/($x[2]-$x[1])*(x-$x[1])+$y[1]");
+$xmin=min(0,@x)-1;$xmax=max(0,@x)+1;$ymin=min(0,@y,0)-1;$ymax=max(0,@y,0)+1;
+@L=($y[1],$y[1],$y[1],$y[1]);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+    xmin = $xmin,
+    xmax = $xmax,
+    ymin = $ymin,
+    ymax = $ymax,
+  ]
+    \addplot[firstcurvestyle, domain=$x[0]:$x[1]] {$f};
+    \addplot[firstcurvestyle, domain=$x[1]:$x[2]] {$g};
+    \addplot[soliddot] coordinates {($x[0],$y[0]) ($x[2],$y[2])};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate each expression using the given graph of [`f\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph for exercise problem 9.")@]*  <<
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]^-} f(x)`]
+
+[_]{$L[0]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]^+} f(x)`]
+
+[_]{$L[1]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`\lim\limits_{x\to [$a]} f(x)`]
+
+[_]{$L[2]}{10}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`f([$a])`]
+
+[_]{$L[3]}{10}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

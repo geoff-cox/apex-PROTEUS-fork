@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-int-by-parts-definite-7" assembly-id="ex-int-by-parts-definite-7">
+  <static seed="1">
+    <statement><p><m>\ds \int_{1}^{2} {xe^{-2x}} \, dx</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left(-{\frac{5}{4}}\right)e^{-4}-\left(-{\frac{3}{4}}\right)e^{-2}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_2_47.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.2.47)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$b) = num_sort(random_subset(2,1..4));
+if($envir{problemSeed}==1){$a=1;$b=2};
+$f = Formula("x e^(-2x)");
+$F = Formula("(-x/2-1/4) e^(-2x)");
+Context("Fraction");
+$fracb = Fraction(-$b/2-1/4);
+$fraca = Fraction(-$a/2-1/4);
+$b2 = 2*$b;
+$a2 = 2*$a;
+$r = Formula("$fracb e^(-$b2) - $fraca e^(-$a2)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral. Note: the corresponding indefinite integral appears in Exercises[$NBSP]*5[$NDASH]*13.
+
+[`\ds \int_{[$a]}^{[$b]} [$f] \, dx`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

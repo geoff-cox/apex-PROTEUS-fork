@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-newtons-method-known-roots-2" assembly-id="ex-newtons-method-known-roots-2">
+  <static seed="419">
+    <statement><p><m>f(x) = {\sin\mathopen{}\left(x\right)}\text{,}</m> <m>x_0=1</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+<p><fillin characters="10" name="AnSwEr0003"/></p>
+<p><fillin characters="10" name="AnSwEr0004"/></p>
+<p><fillin characters="10" name="AnSwEr0005"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-0.557408</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0.0659365</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-9.57219\times 10^{-5}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_1_4.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.1.4)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f=Compute('sin(x)');
+Context("LimitedNumeric");
+$x[0]=1;
+$df=$f->D('x');
+for my $i (1..5) {
+$x[$i] = Compute($x[$i-1] - ($f->eval(x=>$x[$i-1]))/($df->eval(x=>$x[$i-1])));
+};
+$showwork = q![@ explanation_box(message => "Compare ".math_ev3('x_5')." to the known value of the root.") @]*!;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The roots of the function [`f(x)`] are known or are easily found. Use five iterations of Newton's Method with the given initial approximation to approximate the root. Compare it to the known value of the root.
+
+[`f(x) = [$f]\text{,}`] [`x_0=[$x[0]]`]
+
+[@KeyboardInstructions('Enter [`x_1\text{,}`] [`x_2\text{,}`] [`x_3\text{,}`] [`x_4\text{,}`] [`x_5\text{,}`] into the given answer blanks.')@]**
+
+[_]{$x[1]}{10}
+
+[_]{$x[2]}{10}
+
+[_]{$x[3]}{10}
+
+[_]{$x[4]}{10}
+
+[_]{$x[5]}{10}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

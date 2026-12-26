@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-trig-10" assembly-id="ex-substitution-trig-10">
+  <static seed="673">
+    <statement><p><m>\ds \int \csc(x) \, dx</m></p>
+<p>Do not just refer to Theorem<nbsp/>6.1.13 for the answer; justify it through Substitution.</p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-\ln\mathopen{}\left(\left|\csc\mathopen{}\left(x\right)+\cot\mathopen{}\left(x\right)\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_24.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->set(x => {limits => [0,2*pi]});
+$F = FormulaUpToConstant("-ln(abs(csc(x) + cot(x)))");
+$F->{test_at} = [[pi/4],[3*pi/4],[5*pi/4],[7*pi/4]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving trigonometric functions.
+
+[`\ds \int \csc(x) \, dx`]
+
+Do not just refer to Theorem[$NBSP]*6.1.13 for the answer; justify it through Substitution.
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

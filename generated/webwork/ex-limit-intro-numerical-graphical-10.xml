@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-intro-numerical-graphical-10" assembly-id="ex-limit-intro-numerical-graphical-10">
+  <static seed="10">
+    <statement><p><m>\lim\limits_{x\to {\frac{\pi }{2}}}f(x)\text{,}</m> where <m>f(x)=\begin{cases}\sin(x)\amp x\leq {\frac{\pi }{2}}\\\cos(x)\amp x\gt {\frac{\pi }{2}}\end{cases}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{DNE}</m>
+      </p>
+    </answer>
+    <solution><p>For a numerical approximation, make a table:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<tabular>
+<col/>
+<col/>
+<row bottom="minor">
+<cell><m>x</m></cell>
+<cell><m>{\begin{cases}\displaystyle{\sin\mathopen{}\left(x\right)}\amp \text{if}\ x \le 1.5708\cr
+\displaystyle{\cos\mathopen{}\left(x\right)}\amp \text{if}\ x &gt; 1.5708\end{cases}}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}-0.1}</m></cell>
+<cell><m>{0.995004}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}-0.01}</m></cell>
+<cell><m>{0.99995}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}-0.001}</m></cell>
+<cell><m>{1}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}+0.001}</m></cell>
+<cell><m>{-0.001}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}+0.01}</m></cell>
+<cell><m>{-0.00999983}</m></cell>
+</row>
+<row>
+<cell><m>{\frac{\pi }{2}+0.1}</m></cell>
+<cell><m>{-0.0998334}</m></cell>
+</row>
+</tabular>
+<p>For a graphical approximation:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-limit-intro-numerical-graphical-10-image-1" width="100%">
+<shortdescription>A piecewise-defined graph consisting of two sine waves that approach different values near x=(pi/2)</shortdescription>
+</image>
+<p>It appears that when <m>x</m> is close to <m>{\frac{\pi }{2}}\text{,}</m> that <m>f(x)</m> approaches different values from the left and right. So <m>\lim_{x\to {\frac{\pi }{2}}}f(x)</m> does not exist.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_1_16.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants => 0);
+$a = list_random(Formula("pi/2"),Formula("pi/3"),Formula("pi/6"));
+if ($envir{problemSeed} == 1){
+  $a = Formula("pi/2")
+};
+$f1=Formula("sin(x)")->reduce;
+$f2=Formula("cos(x)")->reduce;
+Context("PiecewiseFunction");
+Context()->flags->set(tolType=>"absolute",tolerance => 0.00001);
+$areal = $a->eval(x => 0);
+$f = PiecewiseFunction("x <= $areal" => "$f1", "x > $areal" => "$f2");
+$l = Compute("DNE");
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_->eval(x => 0))} (@tabin);
+$xmin = -1;
+$xmax = 3;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      xmin=$xmin,
+      xmax=$xmax,
+    ]
+    \addplot[firstcurvestyle, domain=$xmin:$a, infiniteopen] {sin(x*180/pi)};
+    \addplot[firstcurvestyle, domain=$a:$xmax, closedinfinite] {cos(x*180/pi)};
+    % Be sure to include some area above and below x-axis
+    \addplot[mark=none] coordinates {(0,2) (0,-2)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to [$a]}f(x)\text{,}`] where [`f(x)=\begin{cases}\sin(x)\amp x\leq [$a]\\\cos(x)\amp x\gt [$a]\end{cases}`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A piecewise-defined graph consisting of two sine waves that approach different values near x=$a")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`f(x)`] approaches different values from the left and right. So [`\lim_{x\to [$a]}f(x)`] does not exist.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

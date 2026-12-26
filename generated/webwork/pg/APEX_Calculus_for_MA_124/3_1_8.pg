@@ -1,0 +1,106 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.8)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+for my $A ('A'..'E') {Context()->strings->add($A=>{})};
+$absmax = List("C");
+$absmin = List("A");
+$relmax = List("C");
+$relmin = List("A","E");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+      ymin=-2.5,ymax=2.5,%
+      xmin=-.5,xmax=5.5,%
+]
+
+\draw [firstcolor] (axis cs:1,-2)	parabola 	(axis cs:2,1)
+                                                -- 	(axis cs:3,2)
+                                          parabola [bend at end] (axis cs:4,1)
+                                          -- (axis cs:5,-1);
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 1,-2) node [above,black] {\(A\)} circle (2.4pt)
+              (axis cs:2,1) node [left,black] {\(B\)} circle (2.4pt)
+              (axis cs:3,2) node [above,black] {\(C\)} circle (2.4pt)
+              (axis cs:4,1) node [right,black] {\(D\)} circle (2.4pt)
+              (axis cs:5,-1) node [below,black] {\(E\)} circle (2.4pt);
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Identify each of the marked points as being an absolute maximum or minimum, a relative maximum or minimum, or none of the above.
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A graph on the interval \[1,5\], with 5 marked points.")@]*  <<
+
+[@KeyboardInstructions('Enter the absolute maxima points here, using commas to separate them if there is more than one. If there are none, enter [|NONE|]*.')@]**
+
+[_]{$absmax}{10}
+
+[@KeyboardInstructions('Enter the absolute minima points here, using commas to separate them if there is more than one. If there are none, enter [|NONE|]*.')@]**
+
+[_]{$absmin}{10}
+
+[@KeyboardInstructions('Enter the relative maxima points here, using commas to separate them if there is more than one. If there are none, enter [|NONE|]*.')@]**
+
+[_]{$relmax}{10}
+
+[@KeyboardInstructions('Enter the relative minima points here, using commas to separate them if there is more than one. If there are none, enter [|NONE|]*.')@]**
+
+[_]{$relmin}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

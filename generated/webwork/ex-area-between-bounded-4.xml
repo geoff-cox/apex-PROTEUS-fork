@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-bounded-4" assembly-id="ex-area-between-bounded-4">
+  <static seed="999">
+    <statement><p><m>f(x) = x^3-4x^2+x-1\text{,}</m> <m>g(x) = -x^2+2x-4</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>8</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_16.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+  $x0 = Compute("-1");
+  $x1 = Compute("1");
+  $x2 = Compute("3");
+
+  $f = Formula("x^3-4x^2+x-1");
+  $g = Formula("-x^2+2x-4");
+  $F = Formula("x^4/4-4x^3/3+x^2/2-x");
+  $G = Formula("-x^3/3+x^2-4x");
+  $D1 = Formula("$F-$G");
+  $area1 = $D1->eval(x=>$x1) - $D1->eval(x=>$x0);
+  $D2 = Formula("-$D1");
+  $area2 = $D2->eval(x=>$x2) - $D2->eval(x=>$x1);
+  $area = $area1 + $area2;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the total area enclosed by the functions [`f`] and [`g\text{.}`]
+
+[`f(x) = x^3-4x^2+x-1\text{,}`] [`g(x) = -x^2+2x-4`]
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.2.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+Context()->strings->add('does not apply'=>{});
+$c=Compute("sqrt(pi^2-4)/pi, -sqrt(pi^2-4)/pi");
+$showwork = '[@ explanation_box(message => "Explain why the Mean Value Theorem can or cannot be applied.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] and interval [`[a,b]`] are given. Check if The Mean Value Theorem of Differentiation can be applied to [`f`] on [`[a,b]\text{;}`] if so, find [`c`] in [`(a,b)`] guaranteed by the Mean Value Theorem.
+
+[`f(x) = \sin^{-1}(x)`] on [`[-1,1]`]
+
+[$showwork]**
+
+[@KeyboardInstructions('If the Mean Value Theorem applies, enter the values of [`c`] in [`(a,b)`] guaranteed by the Mean Value Theorem. You may either list individual numbers separated by commas, or use interval notation. If the Mean Value Theorem does not apply, enter [|does not apply|]*.')@]**
+
+[_]{$c}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

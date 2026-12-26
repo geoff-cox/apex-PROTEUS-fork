@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-chain-tangent-5" assembly-id="ex-deriv-chain-tangent-5">
+  <static seed="270">
+    <statement><p>Compute <m>\lzoo{x}{\ln(kx)}</m> two ways. First by using the Chain Rule. Second, by using the logarithm rule <m>\ln(ab) = \ln(a) + \ln(b)</m> and then taking the derivative.</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{1}{x}</m>
+      </p>
+    </answer>
+    <solution><p>In both cases the derivative is the same: <m>1/x\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_5_41.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.41)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(k=>'Real');
+$f = Formula("ln(k x)");
+$d = Formula("1/x");
+$showwork = '[@ explanation_box(message => "Show the work for both parts.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute [`\lzoo{x}{\ln(kx)}`] two ways. First by using the Chain Rule. Second, by using the logarithm rule [`\ln(ab) = \ln(a) + \ln(b)`] and then taking the derivative.
+
+[_]{$d}{20}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+In both cases the derivative is the same: [`1/x\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

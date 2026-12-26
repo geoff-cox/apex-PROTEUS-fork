@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-survey-2" assembly-id="ex-differentials-survey-2">
+  <static seed="490">
+    <introduction><p>The length <m>L</m> of a long wall is to be approximated. The angle <m>\theta\text{,}</m> as shown in the diagram (not to scale), is measured at a distance of 100 feet from the wall, and found to be <m>71.5^\circ\text{,}</m> accurate to <m>1^\circ\text{.}</m> Assume that the triangle formed is a right triangle.</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-differentials-survey-2-image-1" width="80%">
+<shortdescription>A right-angled triangle illustrating an approximation problem related to a long wall.</shortdescription>
+</image>
+</introduction>
+    <task>
+      <statement><p>What is the measured length <m>L</m> of the wall?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>298.868\ {\rm ft}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>What is the propagated error?</p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>17.335\ {\rm ft}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>What is the percent error?</p>
+<p><fillin characters="20" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>5.8\%</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_36.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.36)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "contextPercent.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$theta = 71.5;
+$d = 100;
+$f = Compute("$d*tan(x)");
+$l = $f->eval(x=>$theta*pi/180);
+$lU = NumberWithUnits("$l ft");
+$df = $f->D('x');
+$err = $df->eval(x=>$theta*pi/180) * pi/180;
+$errU = NumberWithUnits("$err ft");
+Context("Percent");
+$err_pct = Percent("$err/$l");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}[scale=2.1]
+\draw [ultra thick] (1,-1) -- node [pos=.5,right] {\(l=\)?}(1,1);
+\draw [dashed] (1,1) -- (-1,-1) node [xshift=10pt,yshift=5pt] {\(\theta\)} -- node [pos=.5,below] {\(100'\)} (1,-1);
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The following exercises explore some issues related to surveying in which distances are approximated using other measured distances and measured angles. _(Hint: Convert all angles to radians before computing.)_
+
+The length [`L`] of a long wall is to be approximated. The angle [`\theta\text{,}`] as shown in the diagram (not to scale), is measured at a distance of 100 feet from the wall, and found to be [`[$theta]^\circ\text{,}`] accurate to [`1^\circ\text{.}`] Assume that the triangle formed is a right triangle.
+
+>> [@image(insertGraph($image_1), width=>480, alt=>qq"A right-angled triangle illustrating an approximation problem related to a long wall.")@]*  <<
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the measured length [`L`] of the wall?
+
+[_]{$lU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the propagated error?
+
+[_]{$errU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the percent error?
+
+[_]{$err_pct}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

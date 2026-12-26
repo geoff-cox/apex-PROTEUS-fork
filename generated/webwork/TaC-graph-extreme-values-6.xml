@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-graph-extreme-values-6" assembly-id="TaC-graph-extreme-values-6">
+  <static seed="327">
+    <statement><p>Fill in the blanks: The critical points of a function <m>f</m> are found where <m>\fp(x)</m> is equal to <fillin characters="10" name="AnSwEr0001"/> or where <m>\fp(x)</m> is <fillin characters="10" name="AnSwEr0002"/>.</p>
+</statement>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{undefined}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_6.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.6)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$zero = Real(0);
+Context()->strings->add('undefined'=>{});
+Context()->strings->add('not defined'=>{alias=>'undefined'});
+$undefined = String("undefined");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Fill in the blanks: The critical points of a function [`f`] are found where [`\fp(x)`] is equal to [_]{$zero}{10} or where [`\fp(x)`] is [_]{$undefined}{10}.
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

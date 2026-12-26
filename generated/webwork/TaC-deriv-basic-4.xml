@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-deriv-basic-4" assembly-id="TaC-deriv-basic-4">
+  <static seed="163">
+    <statement><p>Give an example of a function <m>f(x)</m> where <m>\fp(x) = 0\text{.}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>10</m>
+      </p>
+    </answer>
+    <solution><p>One answer is <m>f(x) = 10\text{.}</m> Any constant function will do.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_3_4.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.4)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$ans=Formula("10");
+$ev=$ans->cmp(checker=>sub{my($correct,$student,$self)=@_;
+  return 0 unless ($student->D('x') == Formula("0"));
+  return 1;
+});
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give an example of a function [`f(x)`] where [`\fp(x) = 0\text{.}`]
+
+[@KeyboardInstructions('Enter the formula for the function _without_ the "[`f(x)=`]".')@]**
+
+[_]{$ev}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+One answer is [`f(x) = 10\text{.}`] Any constant function will do.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

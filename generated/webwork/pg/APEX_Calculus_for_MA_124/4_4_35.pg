@@ -1,0 +1,134 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.35)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "contextPercent.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$theta = 85.2;
+$d = 25;
+$f = Compute("$d*tan(x)");
+$l = $f->eval(x=>$theta*pi/180);
+$lU = NumberWithUnits("$l ft");
+$df = $f->D('x');
+$err = $df->eval(x=>$theta*pi/180) * pi/180;
+$errU = NumberWithUnits("$err ft");
+Context("Percent");
+$err_pct = Percent("$err/$l");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}[scale=2.1]
+\draw [ultra thick] (1,-1) -- node [pos=.5,right] {\(l=\)?}(1,1);
+\draw [dashed] (1,1) -- (-1,-1) node [xshift=10pt,yshift=5pt] {\(\theta\)} -- node [pos=.5,below] {\(25'\)} (1,-1);
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The following exercises explore some issues related to surveying in which distances are approximated using other measured distances and measured angles. _(Hint: Convert all angles to radians before computing.)_
+
+The length [`L`] of a long wall is to be approximated. The angle [`\theta\text{,}`] as shown in the diagram (not to scale), is measured at a distance of 25 feet from the wall, and found to be [`[$theta]^\circ\text{,}`] accurate to [`1^\circ\text{.}`] Assume that the triangle formed is a right triangle.
+
+>> [@image(insertGraph($image_1), width=>480, alt=>qq"A right-angled triangle representing an approximation challenge for a wall's length.")@]*  <<
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the measured length [`L`] of the wall?
+
+[_]{$lU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the propagated error?
+
+[_]{$errU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the percent error?
+
+[_]{$err_pct}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

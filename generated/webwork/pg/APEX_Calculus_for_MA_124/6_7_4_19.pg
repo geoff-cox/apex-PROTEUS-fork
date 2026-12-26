@@ -1,0 +1,73 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.7.4.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$xlim = 0;
+$fu = Formula("x-sin(x)");
+$fl = Formula("x^3-x^2");
+$d2fu = $fu->D('x')->D('x');
+$d2fl = $fl->D('x')->D('x');
+if ($d2fl->eval(x=>$xlim)==0) {
+  $l = Compute("inf");
+}
+else {
+  $l = $d2fu->eval(x=>$xlim) / $d2fl->eval(x=>$xlim);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit using l'Hospital's rule.
+
+[```\lim\limits_{x\to 0^+} \frac{[$fu] }{[$fl]}```]
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

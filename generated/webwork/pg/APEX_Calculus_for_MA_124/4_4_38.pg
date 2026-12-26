@@ -1,0 +1,88 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.38)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "parserNumberWithUnits.pl",
+  "contextPercent.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$theta = 143;
+$d = 50;
+$f = Compute("2*x*tan( ($theta*pi/180) /2)");
+$l = $f->eval(x=>$d);
+$lU = NumberWithUnits("$l ft");
+$df = $f->D('x');
+$err = $df->eval(x=>$d) * 0.5;
+$errU = NumberWithUnits("$err ft");
+Context("Percent");
+$err_pct = Percent("$err/$l");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\draw [ultra thick] (1,-1) -- node [pos=.5,right] {\scriptsize \(l=\)?}(1,1);
+\draw [dashed] (1,1) -- (-1,0) node [xshift=10pt] {\scriptsize \(\theta\)} -- (1,-1);
+\draw (-.5,0) -- node [pos=.5,draw=white,fill=white] {\scriptsize \(50'\)} (1,0);
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The following exercises explore some issues related to surveying in which distances are approximated using other measured distances and measured angles. _(Hint: Convert all angles to radians before computing.)_
+
+Consider the setup in Exercise[$NBSP]*4.4.37. This time, assume the angle measurement of [`143^\circ`] is exact but the measured [`50'`] from the wall is accurate to [`6''\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>360, alt=>qq"An isosceles triangle used for calculating a wall's length, l.")@]*  <<
+
+What is the approximate percent error?
+
+[_]{$err_pct}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

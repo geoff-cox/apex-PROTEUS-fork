@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-MVT-Rolles-2" assembly-id="ex-graph-MVT-Rolles-2">
+  <static seed="349">
+    <statement><p><m>f(x) = 6x</m> on <m>[-1,1]</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{does not apply}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_2_4.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.2.4)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+Context()->strings->add('does not apply'=>{});
+$c=Compute("does not apply");
+$showwork = q![@ explanation_box(message => "Explain why Rolle's Theorem can or cannot be applied.") @]*!;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] and interval [`[a,b]`] are given. Check if Rolle's Theorem can be applied to [`f`] on [`[a,b]\text{;}`] if so, find [`c`] in [`(a,b)`] such that [`\fp(c)=0\text{.}`]
+
+[`f(x) = 6x`] on [`[-1,1]`]
+
+[$showwork]**
+
+[@KeyboardInstructions(q"If Rolle's Theorem applies, enter the values of [`c`] in [`(a,b)`] such that [`\fp(c)=0\text{.}`] You may either list individual numbers separated by commas, or use interval notation. If Rolle's Theorem does not apply, enter [|does not apply|]*.")@]**
+
+[_]{$c}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.30)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+$b=list_random(2..9,Formula("e"),Formula("pi"));
+if($envir{problemSeed}==1){$b=Formula("e");};
+$f=Formula("$b^x")->reduce;
+$interval=List(Interval("(-inf,inf)"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give the intervals on which the function is continuous.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Use interval notation. If the answer is a list of more than one interval, use commas to separate them.')@]**
+
+[_]{$interval}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

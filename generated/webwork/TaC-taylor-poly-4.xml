@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-taylor-poly-4" assembly-id="TaC-taylor-poly-4">
+  <static seed="1023">
+    <statement><p>For some function <m>f(x)\text{,}</m> the Maclaurin polynomial of degree 4 is <m>p_4(x) = 6+3x-4x^2+5x^3-7x^4\text{.}</m> What is <m>\fpp'(0)\text{?}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>30</m>
+      </p>
+    </answer>
+    <solution><p>Since the coefficient of <m>x^3</m> in a Maclaurin polynomial is equal to <m>\frac{\fpp'(0)}{3!}\text{,}</m> we have <m>5=\frac{\fpp'(0)}{6}\text{,}</m> so <m>\fpp'(0)=30\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_4.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.4)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+For some function [`f(x)\text{,}`] the Maclaurin polynomial of degree 4 is [`p_4(x) = 6+3x-4x^2+5x^3-7x^4\text{.}`] What is [`\fpp'(0)\text{?}`]
+
+[_]{'30'}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Since the coefficient of [`x^3`] in a Maclaurin polynomial is equal to [`\frac{\fpp'(0)}{3!}\text{,}`] we have [`5=\frac{\fpp'(0)}{6}\text{,}`] so [`\fpp'(0)=30\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

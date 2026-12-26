@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-analytically-eval-properties-7" assembly-id="ex-limit-analytically-eval-properties-7">
+  <static seed="29">
+    <statement><p><m>\lim\limits_{x\to 6}g(f(f(x)))</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>3</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_3_13.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('not possible to know'=>{});
+Context()->strings->add('NPK'=>{alias=>'not possible to know'});
+Context()->strings->add('does not exist'=>{alias=>'DNE'});
+$p = 9;
+$q = 6;
+$r = 3;
+%Lf = ($p => $q, $q => $p);
+%Lg = ($p => $r, $q => $r);
+%f = ($p => $q);
+%g = ($q => $r);
+$a = $q;
+if (exists $Lf{$a} and exists $Lf{$Lf{$a}} and exists $Lg{$Lf{$Lf{$a}}} and ($f{$Lf{$a}} == $Lf{$Lf{$a}}) and ($g{$Lf{$Lf{$a}}} == $Lg{$Lf{$Lf{$a}}}))
+  {$L=$Lg{$Lf{$Lf{$a}}};}
+else
+  {$L=Compute('not possible to know');}
+$showwork = '[@ explanation_box(message => "If it is not possible to determine the limit, state why not.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the following information to evaluate the given limit, when possible.
+
+[```
+\begin{aligned}
+\lim\limits_{x\to9}f(x)\amp=6\amp\lim\limits_{x\to6}f(x)\amp=9\amp f(9)\amp=6\\
+\lim\limits_{x\to9}g(x)\amp=3\amp\lim\limits_{x\to6}g(x)\amp=3\amp g(6)\amp=3
+\end{aligned}
+```]
+
+[`\lim\limits_{x\to [$a]}g(f(f(x)))`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*. If it is not possible to know whether or not it exists, you may type [|not possible to know|]*, or just [|NPK|]*.')@]**
+
+[_]{$L}{10}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

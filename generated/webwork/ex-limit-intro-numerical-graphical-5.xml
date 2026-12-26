@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-intro-numerical-graphical-5" assembly-id="ex-limit-intro-numerical-graphical-5">
+  <static seed="5">
+    <statement><p><m>\lim\limits_{x\to 1}\left({\frac{x^{2}-9x+8}{x^{2}+x-2}}\right)</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-{\frac{7}{3}}</m>
+      </p>
+    </answer>
+    <solution><p>For a numerical approximation, make a table:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<tabular>
+<col/>
+<col/>
+<row bottom="minor">
+<cell><m>x</m></cell>
+<cell><m>{\frac{x^{2}-9x+8}{x^{2}+x-2}}</m></cell>
+</row>
+<row>
+<cell><m>0.9</m></cell>
+<cell><m>{-2.44828}</m></cell>
+</row>
+<row>
+<cell><m>0.99</m></cell>
+<cell><m>{-2.34448}</m></cell>
+</row>
+<row>
+<cell><m>0.999</m></cell>
+<cell><m>{-2.33444}</m></cell>
+</row>
+<row>
+<cell><m>1.001</m></cell>
+<cell><m>{-2.33222}</m></cell>
+</row>
+<row>
+<cell><m>1.01</m></cell>
+<cell><m>{-2.32226}</m></cell>
+</row>
+<row>
+<cell><m>1.1</m></cell>
+<cell><m>{-2.22581}</m></cell>
+</row>
+</tabular>
+<p>For a graphical approximation:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-limit-intro-numerical-graphical-5-image-1" width="100%">
+<shortdescription>A graph with a hole at 1 and a vertical asymptote at -2</shortdescription>
+</image>
+<p>It appears that when <m>x</m> is close to <m>1\text{,}</m> that <m>{\frac{x^{2}-9x+8}{x^{2}+x-2}}</m> is close to <m>{-{\frac{7}{3}}}\text{.}</m> So <m>\lim_{x\to 1}\left({\frac{x^{2}-9x+8}{x^{2}+x-2}}\right)={-{\frac{7}{3}}}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_1_11.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$c) = random_subset(2,-5..-1,1..5);
+$b = list_random(-9..-6,6..9);
+if ($envir{problemSeed} == 1){
+  ($a,$b,$c) = (-1,-7,-5);
+};
+$f = Formula("(x^2 - ($a + $b)x + $a*$b)/(x^2 - ($a + $c)x + $a*$c)")->reduce;
+($left,$right) = num_sort($a,$c);
+# for graphing
+@d = ($c - 0.1, $c + 0.1);
+Context("Fraction");
+$l = Fraction(($a - $b)/($a - $c));
+$lreal = ($a - $b)/($a - $c);
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_)} (@tabin);
+$xmin = $left - 2;
+$xmax = $right + 2;
+$xmid1 = $c - 0.01;
+$xmid2 = $c + 0.01;
+$ymin = -ceil(abs(Real($l))) - 2;
+$ymax = ceil(abs(Real($l))) + 2;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      xmin=$xmin,
+      xmax=$xmax,
+      ymin=$ymin,
+      ymax=$ymax,
+    ]
+    \addplot[firstcurvestyle,infinite, domain=$xmin:$d[0]] {$f};
+    \addplot[firstcurvestyle,infinite, domain=$d[1]:$xmax] {$f};
+    \addplot[asymptote] coordinates {($c,$ymin) ($c,$ymax)};
+    \addplot[hollowdot] coordinates {($a,$lreal)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to [$a]}\left([$f]\right)`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A graph with a hole at $a and a vertical asymptote at $c")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`[$f]`] is close to [`[$l]\text{.}`] So [`\lim_{x\to [$a]}\left([$f]\right)=[$l]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

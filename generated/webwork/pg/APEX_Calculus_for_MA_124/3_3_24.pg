@@ -1,0 +1,129 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$n = random(3,9,1);
+if ($n == 3) {
+  $b = non_zero_random(-9,9,1);
+}
+elsif ($n == 4) {
+  $b = non_zero_random(-5,5,1);
+}
+elsif ($n == 5) {
+  $b = non_zero_random(-3,3,1);
+}
+elsif ($n >= 6 and $n <= 8) {
+  $b = non_zero_random(-2,2,1);
+}
+else {
+  $b = non_zero_random(-1,1,1);
+}
+$a = ($b)**($n-1);
+Context("Interval")->flags->set(reduceConstants=>0);
+Context()->flags->set(ignoreEndpointTypes => 1);
+$domain = Compute("(-inf,inf)");
+$f = Formula("x^$n - $a*$n x")->reduce;
+if ($n % 2 == 0) {
+  $crit = List($b);
+  $inc = List(Interval("[$b,inf)"));
+  $dec = List(Interval("(-inf,$b]"));
+  $max = List(Compute("none"));
+  $min = List($b);
+} else {
+  $crit = List($b,-$b);
+  $inc = List(Interval("(-inf,-abs($b)]"),Interval("[abs($b),inf)"));
+  $dec = List(Interval("[-abs($b),abs($b)]"));
+  $max = List(-abs($b));
+  $min = List(abs($b));
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Give the domain of [`f\text{.}`]
+
+a.  Find the critical numbers of [`f\text{.}`]
+
+a.  Find the intervals on which [`f`] is increasing.
+
+a.  Find the intervals on which [`f`] is decreasing.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative maximum.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative minimum.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Give the domain of [`f`] using interval notation. Use [|U|]* for union if the domain consists of more than one interval.')@]**
+
+[_]{$domain}{30}
+
+[@KeyboardInstructions('Enter the critical numbers of [`f\text{,}`] separating with commas if needed. If there are no critical numbers, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is increasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$inc}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is decreasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dec}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+($r,$s) = num_sort(random_subset(2,-9..-1,1..9));
+($A,$B) = random_subset(2,1..9);
+if($envir{problemSeed}==1){$r=-5;$s=2;$A=4;$B=3;};
+$f = Formula("(($A+$B)x-($A*$s+$B*$r))/(x^2 - ($r+$s)x + $r*$s)")->reduce;
+$F = FormulaUpToConstant("$A ln(abs(x-$r)) + $B ln(abs(x-$s))")->reduce;
+$F->{test_at} = [[$r-0.25],[$r+0.25],[$s-0.25],[$s+0.25]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-defint-8" assembly-id="ex-substitution-defint-8">
+  <static seed="735">
+    <statement><p><m>\ds \int_{{-1}}^{{1}} {\frac{1}{\sqrt{4-x^{2}}}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left({\frac{1}{3}}\right)\pi </m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_86.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.86)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($lbindex,$ubindex) = num_sort(random_subset(2,0..8));
+if($envir{problemSeed}==1){$lbindex=5;$ubindex=7;};
+($lb,$ub) = (-2,'-sqrt(3)','-sqrt(2)',-1,0,1,'sqrt(2)','sqrt(3)',2)[$lbindex,$ubindex];
+Context()->flags->set(reduceConstantFunctions=>0);
+$lb = Formula("$lb");
+$ub = Formula("$ub");
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("1/sqrt(4 - x^2)")->reduce;
+$A = Real("arcsin($ub/2) - arcsin($lb/2)");
+$frac = Fraction($A/pi);
+$A = Formula("$frac pi")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$lb]}^{[$ub]} [$f] \, dx`]
+
+[_]{$A}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-survey-4" assembly-id="ex-differentials-survey-4">
+  <static seed="493">
+    <statement><p>The length of the walls in Exercise<nbsp/>4.4.35<ndash/>4.4.37 are essentially the same. Which setup gives the most accurate result?</p>
+<p><fillin name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{Isosceles triangle at 50 feet}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_39.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.39)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$buttons = DropDown(
+  [
+    'Right triangle at 25 feet',
+    'Right triangle at 100 feet',
+    'Isosceles triangle at 50 feet',
+  ],2,showInStatic=>0);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The following exercises explore some issues related to surveying in which distances are approximated using other measured distances and measured angles. _(Hint: Convert all angles to radians before computing.)_
+
+The length of the walls in Exercise[$NBSP]*4.4.35[$NDASH]*4.4.37 are essentially the same. Which setup gives the most accurate result?
+
+[_]{$buttons}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

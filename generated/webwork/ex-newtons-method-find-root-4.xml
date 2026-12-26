@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-newtons-method-find-root-4" assembly-id="ex-newtons-method-find-root-4">
+  <static seed="427">
+    <statement><p><m>f(x)={x^{2}\cos\mathopen{}\left(x\right)+\left(x-1\right)\sin\mathopen{}\left(x\right)}</m> on <m>(-3,3)</m></p>
+<p><fillin characters="50" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left\{-2.16477,0,0.524501,1.81328\right\}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_1_12.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.1.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "contextFiniteSolutionSets.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f = Compute('x^2cos(x) + (x-1)sin(x)');
+Context("FiniteSolutionSets");
+Context()->flags->remove("NumberCheck");
+Context()->flags->set(preferSetNotation=>0);
+Context()->flags->set(tolType=>'absolute',tolerance=>0.0005);
+$L = Formula("{-2.16477423608072,0,0.524501487448536,1.81327843509828}");
+$showwork = q![@ explanation_box(message => "Show the steps you took using Newton's Method.") @]*!;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Newton's Method to approximate all roots of the given function accurate to three places after the decimal. If an interval is given, find only the roots that lie within that interval. Use technology to obtain good initial approximations.
+
+[`f(x)=[$f]`] on [`(-3,3)`]
+
+[@KeyboardInstructions('Use commas to separate roots.')@]**
+
+[_]{$L}{50}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-continuity-interval-6" assembly-id="ex-limit-continuity-interval-6">
+  <static seed="93">
+    <statement><p><m>g(t)={\frac{1}{\sqrt{9-t^{2}}}}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left(-3,3\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_5_28.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.28)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+$a=random(1,9,1);
+if($envir{problemSeed}==1){$a=1};
+Context()->variables->are(t=>'Real');
+$f=Formula("1/sqrt($a**2-t^2)")->reduce;
+$interval=List(Interval("(-$a,$a)"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give the intervals on which the function is continuous.
+
+[`g(t)=[$f]`]
+
+[@KeyboardInstructions('Use interval notation. If the answer is a list of more than one interval, use commas to separate them.')@]**
+
+[_]{$interval}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-indefinite-trig-integral-4" assembly-id="ex-indefinite-trig-integral-4">
+  <static seed="784">
+    <statement><p><m>\ds \int \sin^{3}(x)\cos^{8}(x) \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{11}}\cos^{11}\mathopen{}\left(x\right)-{\frac{1}{9}}\cos^{9}\mathopen{}\left(x\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_3_4_8.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.3.4.8)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+$n = 3;
+if (list_random(-1,1)) {
+  ($m,$n) = ($n,$m);
+}
+if($envir{problemSeed}==1){$m=3;$n=3;};
+Context("Fraction");
+$f = Formula("sin^$m(x) cos^$n(x)");
+$F = FormulaUpToConstant("1/($m+1)*sin(x)^($m+1)-1/($m+3)*sin(x)^($m+3)");
+if ($n != 3) {
+  $F = FormulaUpToConstant("1/($n+3)*cos(x)^($n+3)-1/($n+1)*cos(x)^($n+1)");
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int \sin^{[$m]}(x)\cos^{[$n]}(x) \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

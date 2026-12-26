@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.1.31</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Differentiability at an endpoint.</span>
+</h2>
+<div class="para">Consider <span class="process-math">\(f(x) = \sqrt{x}=x^{1/2}\)</span> and <span class="process-math">\(g(x) = \sqrt{x^3}=x^{3/2}\text{.}\)</span> The domain of each function is <span class="process-math">\([0,\infty)\text{.}\)</span> It can be shown that each is differentiable on <span class="process-math">\((0,\infty)\text{;}\)</span> determine the differentiability of each at <span class="process-math">\(x=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">We start by considering <span class="process-math">\(f\)</span> and take the right-hand limit of the difference quotient:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\lim_{h\to0^+}\frac{f(a+h)-f(a)}{h} \amp = \lim_{h\to0^+}\frac{\sqrt{0+h}-\sqrt{0}}h\\
+\amp = \lim_{h\to0^+}\frac{\sqrt{h}}h\\
+\amp = \lim_{h\to0^+}\frac{1}{h^{1/2}}\ =\ \infty\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The one-sided limit of the difference quotient does not exist at <span class="process-math">\(x=0\)</span> for <span class="process-math">\(f\text{;}\)</span> therefore <span class="process-math">\(f\)</span> is differentiable on <span class="process-math">\((0,\infty)\)</span> and not differentiable on <span class="process-math">\([0,\infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We state (without proof) that <span class="process-math">\(\fp(x) = 1/\big(2\sqrt{x}\big)\text{.}\)</span> Note that <span class="process-math">\(\lim_{x\to 0^+}\fp(x) = \infty\text{;}\)</span> this limit was easier to evaluate than the limit of the difference quotient, though it required us to already know the derivative of <span class="process-math">\(f\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Now consider <span class="process-math">\(g\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\lim_{h\to0^+}\frac{g(a+h)-g(a)}{h} \amp = \lim_{h\to0^+}\frac{\sqrt{(0+h)^3}-\sqrt{0}}h\\
+\amp = \lim_{h\to0^+}\frac{h^{3/2}}h\\
+\amp = \lim_{h\to0^+}h^{1/2}\ =\ 0\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">As the one-sided limit exists at <span class="process-math">\(x=0\text{,}\)</span> we conclude <span class="process-math">\(g\)</span> is differentiable on its domain of <span class="process-math">\([0,\infty)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We state (without proof) that <span class="process-math">\(\gp(x) = 3\sqrt{x}/2\text{.}\)</span> Note that <span class="process-math">\(\lim_{x\to 0^+}\gp(x) = 0\text{;}\)</span> again, this limit is easier to evluate than the limit of the difference quotient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_diff_closed1.svg" role="img" class="contained" alt="Two curves, one of function of square root of x and the other of x to the power 3/2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_diff_closed1-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_diff_closed1-2-2-1">The graph has two curves that form a leaf shape. The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(1\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(-0.2\)</span> to <span class="process-math">\(1.2\text{.}\)</span> The curve on top is of function <span class="process-math">\(x^(1/2)\)</span> and its a downward facing curve. The one below is of function <span class="process-math">\(x^(3/2)\)</span> and it is an upward facing curve. The two graphs intersect at points <span class="process-math">\((0,0)\)</span> and <span class="process-math">\((1,1)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_diff_closed1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2.1.32<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(y=x^{1/2}\)</span> and <span class="process-math">\(y=x^{3/2}\)</span> in <a href="sec_derivative.html#ex_diff_closed1" class="xref" data-knowl="./knowl/xref/ex_diff_closed1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 2.1.31: Differentiability at an endpoint">Example 2.1.31</a><div class="autopermalink" aria-hidden="true" data-description="Figure 2.1.32"><a tabindex="-1" href="#fig_diff_closed1" title="Copy heading and permalink for Figure 2.1.32" aria-label="Copy heading and permalink for Figure 2.1.32">🔗</a></div></figcaption>
+</figure>
+<div class="para">We state (without proof) that <span class="process-math">\(\gp(x) = 3\sqrt{x}/2\text{.}\)</span> Note that <span class="process-math">\(\lim_{x\to0^+}\gp(x) = 0\text{;}\)</span> again, this limit is easier to evaluate than the limit of the difference quotient.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The two functions are graphed in <a href="sec_derivative.html#fig_diff_closed1" class="xref" data-knowl="./knowl/xref/fig_diff_closed1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 2.1.32">Figure 2.1.32</a>. Note how <span class="process-math">\(f(x) = \sqrt{x}\)</span> seems to “go vertical” as <span class="process-math">\(x\)</span> approaches 0, implying the slopes of its tangent lines are growing toward infinity. Also note how the slopes of the tangent lines to <span class="process-math">\(g(x)= \sqrt{x^3}\)</span> approach 0 as <span class="process-math">\(x\)</span> approaches 0.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_diff_closed1-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 2.1.31.1"><a tabindex="-1" href="#ex_diff_closed1-3" title="Copy heading and permalink for Solution 2.1.31.1" aria-label="Copy heading and permalink for Solution 2.1.31.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 2.1.31: Differentiability at an endpoint"><a tabindex="-1" href="#ex_diff_closed1" title="Copy heading and permalink for Example 2.1.31: Differentiability at an endpoint" aria-label="Copy heading and permalink for Example 2.1.31: Differentiability at an endpoint">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_derivative.html#ex_diff_closed1">In Context</a></span>
+</body>
+</html>

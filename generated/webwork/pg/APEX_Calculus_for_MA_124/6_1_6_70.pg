@@ -1,0 +1,76 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.70)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = non_zero_random(-9,9,1);
+$b = random(2,9,1);
+$c = non_zero_random(1,19,1);
+$k = random(2,9,1);
+if($envir{problemSeed}==1){$a=6;$b=5;$c=19;$k=-2;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$denom = Formula("x^2 + 2*$a x + (($a)^2 + $b^2)")->reduce;
+$numer = Formula("$k x + ($k*$a + $c)")->reduce;
+$f = Formula("($numer)/($denom)")->reduce;
+$frac = Fraction($k,2);
+$frac2 = Fraction($c,$b);
+$F = FormulaUpToConstant("$frac2 atan((x+$a)/$b) + $frac ln(abs($denom))")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

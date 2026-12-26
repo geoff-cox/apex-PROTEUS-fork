@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.1.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Approximating relative extrema.</span>
+</h2>
+<div class="para">Consider <span class="process-math">\(f(x) = (3x^4-4x^3-12x^2+5)/5\text{,}\)</span> as shown in <a href="sec_extreme_values.html#fig_extval2" class="xref" data-knowl="./knowl/xref/fig_extval2.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 3.1.9">Figure 3.1.9</a>. Approximate the relative extrema of <span class="process-math">\(f\text{.}\)</span> At each of these points, evaluate <span class="process-math">\(\fp\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_extval2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_extval2.svg" role="img" class="contained" alt="The graph of a degree 4 function with several critical points."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_extval2-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_extval2-2-2-1">The graph of <span class="process-math">\(f(x)=\frac15(3x^4-4x^3-12x^2+5)\)</span> is shown, for <span class="process-math">\(x\)</span> between <span class="process-math">\(-2\)</span> and <span class="process-math">\(3\text{.}\)</span> Arrows at either end of the graph indicate that <span class="process-math">\(f(x)\)</span> will approach <span class="process-math">\(\infty\)</span> in either direction beyond the interval shown. The graph shows three relative extrema: there are minima when <span class="process-math">\(x=-1\)</span> and <span class="process-math">\(x=2\text{,}\)</span> and a maximum at <span class="process-math">\(x=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_extval2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.1.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = (3x^4-4x^3-12x^2+5)/5\)</span> as in <a href="sec_extreme_values.html#ex_extval2" class="xref" data-knowl="./knowl/xref/ex_extval2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 3.1.8: Approximating relative extrema">Example 3.1.8</a><div class="autopermalink" aria-hidden="true" data-description="Figure 3.1.9"><a tabindex="-1" href="#fig_extval2" title="Copy heading and permalink for Figure 3.1.9" aria-label="Copy heading and permalink for Figure 3.1.9">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">We still do not have the tools to exactly find the relative extrema, but the graph does allow us to make reasonable approximations. It seems <span class="process-math">\(f\)</span> has relative minima at <span class="process-math">\(x=-1\)</span> and <span class="process-math">\(x=2\text{,}\)</span> with values of <span class="process-math">\(f(-1)=0\)</span> and <span class="process-math">\(f(2) = -5.4\text{.}\)</span> It also seems that <span class="process-math">\(f\)</span> has a relative maximum at the point <span class="process-math">\((0,1)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_extval2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We approximate the relative minima to be <span class="process-math">\(0\)</span> and <span class="process-math">\(-5.4\text{;}\)</span> we approximate the relative maximum to be <span class="process-math">\(1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_extval2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">It is straightforward to evaluate <span class="process-math">\(\fp(x) =\frac{1}{5}\left(12x^3-12x^2-24x\right)\)</span> at <span class="process-math">\(x=0, 1\)</span> and <span class="process-math">\(2\text{.}\)</span> In each case, <span class="process-math">\(\fp(x) = 0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_extval2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 3.1.8.1"><a tabindex="-1" href="#ex_extval2-3" title="Copy heading and permalink for Solution 3.1.8.1" aria-label="Copy heading and permalink for Solution 3.1.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 3.1.8: Approximating relative extrema"><a tabindex="-1" href="#ex_extval2" title="Copy heading and permalink for Example 3.1.8: Approximating relative extrema" aria-label="Copy heading and permalink for Example 3.1.8: Approximating relative extrema">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_extreme_values.html#ex_extval2">In Context</a></span>
+</body>
+</html>

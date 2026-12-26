@@ -1,0 +1,99 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "parserRoot.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+parser::Root->Enable;
+$f=Formula("root(3,x^4-2x^2+1)");
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+xtick={-2,-1,1,2},
+ymin=-.5,ymax=3.5,%
+xmin=-2.5,xmax=2.5,%
+]
+
+\addplot [firstcurvestyle,infiniteleft,domain=-2:-1,samples=25] {(x^4-2*x^2+1)^(1/3)};
+\addplot [firstcurvestyle,domain=-1:1,samples=50] {(x^4-2*x^2+1)^(1/3)};
+\addplot [firstcurvestyle,infiniteright,domain=1:2,samples=25] {(x^4-2*x^2+1)^(1/3)};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 1,0) node [above right,black] {\((1,0)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: -1,0) node [above left,black] {\((-1,0)\)} circle (2.4pt);
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = [$f]`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A graph in the shape of a curved letter W. There are two cusps, both relative minima, at marked points (-1,0) and (1,0).")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(-1)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$dne}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(1)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$dne}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

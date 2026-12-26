@@ -1,0 +1,113 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.22)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("PiecewiseFunction");
+#if($envir{problemSeed}==1){@a=(0,8,-8,3,5,0)};
+@a=(0,8,-8,3,5,0);
+$f=PiecewiseFunction("x!=$a[1]" => Formula("(x^2-($a[1]+$a[2])x+($a[1]*$a[2]))/(x^2-($a[1]+$a[3])x+($a[1]*$a[3]))")->reduce,"x=$a[1]"=>$a[4]);
+@choices=('Yes.',
+  'No.'
+);
+$correct[1]=($a[4]==($a[1]-$a[2])/($a[1]-$a[3]))?0:1;
+@answer=(DropDown(~~@choices,0,showInStatic=>0),DropDown(~~@choices,$correct[1],showInStatic=>0));
+$showwork = '[@ explanation_box(message => "If not, explain why not.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Determine if [`f`] is continuous at the indicated values.
+
+[`f(x)=[$f]`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`[$a[0]]\text{?}`]
+
+[_]{$answer[0]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`[$a[1]]\text{?}`]
+
+[_]{$answer[1]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

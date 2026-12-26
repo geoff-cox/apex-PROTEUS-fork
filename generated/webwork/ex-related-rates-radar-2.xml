@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-radar-2" assembly-id="ex-related-rates-radar-2">
+  <static seed="435">
+    <introduction><p>Consider the traffic situation introduced in Example<nbsp/>4.2.6. Calculate how fast the <lq/>other car<rq/> is traveling in each of the following situations.</p>
+</introduction>
+    <task>
+      <statement><p>The officer is traveling due north at <m>55\,\text{mph}</m> and is <m>{{\frac{1}{2}}}</m> mile from the intersection, while the other car is <m>1</m> mile from the intersection traveling west and the radar reading is <m>-70\,\text{mph}\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>50.7624\ {\textstyle\frac{\rm\mathstrut mi}{\rm\mathstrut h}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>The officer is traveling due north at <m>55\,\text{mph}</m> and is <m>1</m> mile from the intersection, while the other car is <m>{{\frac{1}{2}}}</m> mile from the intersection traveling west and the radar reading is <m>-70\,\text{mph}\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>46.5248\ {\textstyle\frac{\rm\mathstrut mi}{\rm\mathstrut h}}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_6.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.6)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+$f = list_random(Fraction(1,2),Fraction(3,4),Fraction(2,3),Fraction(3,5),Fraction(4,5));
+$speed = random(45,55,5);
+$rate = random(70,90,5);
+if($envir{problemSeed}==1){$f=Fraction(1,2);$speed=50;$rate=80;};
+Context("Numeric");
+Context()->flags->set(reduceConstants=>0);
+$f2 = 1+$f**2;
+$f3 = $speed*$f;
+$a = Compute("$rate*sqrt($f2)-$f3");
+$a = NumberWithUnits("$a mi/h");
+$f4 = $rate/$f;
+$f5 = $speed/$f;
+$b = Compute("$f4 sqrt($f2)-$f5");
+$b = NumberWithUnits("$b mi/h");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the traffic situation introduced in Example[$NBSP]*4.2.6. Calculate how fast the "other car" is traveling in each of the following situations.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+The officer is traveling due north at [`[$speed]\,\text{mph}`] and is [`[$f]`] mile from the intersection, while the other car is [`1`] mile from the intersection traveling west and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$a}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+The officer is traveling due north at [`[$speed]\,\text{mph}`] and is [`1`] mile from the intersection, while the other car is [`[$f]`] mile from the intersection traveling west and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$b}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

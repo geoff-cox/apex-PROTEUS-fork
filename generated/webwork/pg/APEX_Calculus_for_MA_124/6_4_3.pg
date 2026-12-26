@@ -1,0 +1,80 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.3)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserImplicitEquation.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+if($envir{problemSeed}==1){$m=9;};
+Context()->variables->add(theta=>['Real',TeX=>'\theta']);
+# Redefine tan() so the following equtaion is not an identity
+package my::Function::numeric;
+our @ISA = ('Parser::Function::numeric');
+sub tan {
+  shift; my $x = shift;
+  return CORE::sin($x+2)/CORE::cos($x+2);
+}
+package main;
+Context()->functions->set(tan => {class => 'my::Function::numeric'});
+$I = ImplicitEquation("tan(theta)^2+1=sec(theta)^2");
+$S = Formula("$m sec(theta)^2");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the Pythagorean Identity [`\sin^2(\theta) +\cos^2(\theta) = 1\text{.}`]
+
+a.  What identity is obtained when both sides are divided by [`\cos^2(\theta)\text{?}`]
+
+    [_]{$I}{20}
+
+a.  Use the new identity to simplify [`9\tan^2(\theta) + 9\text{.}`]
+
+    [_]{$S}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

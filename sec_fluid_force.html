@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>APEX Fluid Forces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+@counter-style ptx-marker-2 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+</style>
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: true,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+lang: "en-US",
+});
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:image" content="https://geoff-cox.github.io/apex-PROTEUS-fork/external/images/APEX.png">
+<meta property="og:image" content="https://geoff-cox.github.io/apex-PROTEUS-fork/external/images/APEX.png">
+<meta name="twitter:image:alt" content="Document Logo">
+<meta property="og:image:alt" content="Document Logo">
+<meta name="twitter:title" content="APEX Calculus (for MA 124): Calculus II">
+<meta property="og:title" content="APEX Calculus (for MA 124): Calculus II">
+<meta property="book:title" content="APEX Calculus (for MA 124): Calculus II">
+<meta name="twitter:description" content="A traditional calculus textbook with many exercises and few proofs, covering calculus from limits to sequences and series.">
+<meta property="og:description" content="A traditional calculus textbook with many exercises and few proofs, covering calculus from limits to sequences and series.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.enableScratchAC = false;
+eBookConfig.runestone_version = '8.4.5';
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.a0088f9add41fca6.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="_static/pretext/js/dist/pretext-webwork.js"></script><script src="https://webwork-dev.uleth.ca/webwork2_files/node_modules/iframe-resizer/js/iframeResizer.min.js"></script><script src="https://cdn.geogebra.org/apps/deployggb.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body id="APEXCALC2" class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner">
+<a id="logo-link" class="logo-link" target="_blank" href="http://www.apexcalculus.com"><img src="external/images/APEX.png" alt="Logo image"></a><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="apex-calculus.html"><span class="title">APEX Calculus (for MA 124)</span> <span class="subtitle">Calculus II</span></a></div>
+<p class="byline">Gregory Hartman, Ph.D., Sean Fitzpatrick, Ph.D. (Editor), Alex Jordan, Ph.D. (Editor), Carly Vollet, M.S. (Editor)</p>
+</div>
+</div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><a class="index-button button" href="terminology-index.html" title="Index"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span><span class="name">Index</span></a><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button type="button" id="ptx-calculator-toggle" class="ptx-calculator-toggle button" title="Calculator"><span class="icon material-symbols-outlined" aria-hidden="true">&#xea5f;</span><span class="name">Calculator</span></button><dialog id="ptx-calculator-container" class="ptx-dialog ptx-calculator-container" aria-label="Calculator"><div id="ptx-geogebra-calculator" class="ptx-geogebra-calculator"></div>
+<script id="ptx-geogebra-calculator-params">
+let ggbParams = {
+    "appName": "graphing"
+};
+</script></dialog><button id="ptx-read-aloud-button" class="ptx-read-aloud-button button" title="Read aloud" aria-expanded="false"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf1bc;</span><span class="name">Read aloud</span></button><div id="ptx-read-aloud-player" class="ptx-read-aloud-player" hidden="hidden" role="group" aria-label="Read aloud">
+<button id="ptx-read-aloud-prev" class="button" title="Previous sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe045;</span></button><button id="ptx-read-aloud-toggle" class="ptx-read-aloud-toggle button" title="Play"><span class="ptx-read-aloud-icon-play"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></span><span class="ptx-read-aloud-icon-pause"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe034;</span></span></button><button id="ptx-read-aloud-next" class="button" title="Next sentence"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe044;</span></button><a id="ptx-read-aloud-continue" class="ptx-read-aloud-continue button" hidden="hidden">Continue<span class="icon material-symbols-outlined" aria-hidden="true">&#xe037;</span></a><button id="ptx-read-aloud-settings-button" class="ptx-read-aloud-settings-button button" title="Reading settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe429;</span></button>
+</div>
+<dialog class="ptx-dialog ptx-read-aloud-settings-popup" id="ptx-read-aloud-settings-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Read aloud settings</h2>
+<button class="ptx-read-aloud-settings-close-button button" id="ptx-read-aloud-settings-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label for="ptx-read-aloud-voice"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe91f;</span><span>Voice</span></label><select id="ptx-read-aloud-voice"></select><label class="ptx-readability-slider-label" for="ptx-read-aloud-rate"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe9e4;</span><span>Reading speed</span><output id="ptx-read-aloud-rate-value" for="ptx-read-aloud-rate">1×</output></label><input type="range" id="ptx-read-aloud-rate" min="0.5" max="2" step="0.1" value="1"><label for="ptx-read-aloud-asides"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d7;</span><span>Collapsed content</span></label><select id="ptx-read-aloud-asides"><option value="skip">Announce, do not read</option>
+<option value="read">Read automatically</option></select><label for="ptx-read-aloud-autoscroll"><input type="checkbox" id="ptx-read-aloud-autoscroll" checked><span>Follow along (auto-scroll)</span></label><label for="ptx-read-aloud-autocontinue"><input type="checkbox" id="ptx-read-aloud-autocontinue"><span>Continue to the next page automatically</span></label>
+</div></dialog><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="sec_work.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="chapter_app_of_int.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="chapter_differential_equations.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\require{cancel}\newcommand\blank[2]{\,\colorbox{gray}{$\phantom{\rule{#1pt}{#2pt}}$}\,}
+\newcommand{\highlight}[1]{{\color{blue}{#1}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\fp}{f\hskip.75pt '}
+\newcommand{\fpp}{f\hskip.75pt ''}
+
+\newcommand{\lz}[2]{\frac{d#1}{d#2}}
+\newcommand{\lzn}[3]{\frac{d^{#1}#2}{d#3^{#1}}}
+\newcommand{\lzo}[1]{\frac{d}{d#1}}
+\newcommand{\lzoo}[2]{{\frac{d}{d#1}}{\left(#2\right)}}
+\newcommand{\lzon}[2]{\frac{d^{#1}}{d#2^{#1}}}
+\newcommand{\lzoa}[3]{\left.{\frac{d#1}{d#2}}\right|_{#3}}
+\newcommand{\plz}[2]{\frac{\partial#1}{\partial#2}}
+\newcommand{\plzoa}[3]{\left.{\frac{\partial#1}{\partial#2}}\right|_{#3}}
+
+\newcommand{\inflim}[1][n]{\lim\limits_{#1 \to \infty}}
+
+\newcommand{\primeskip}{\hskip.75pt }
+\newcommand{\infser}[1][1]{\sum_{n=#1}^\infty}
+\newcommand{\Fp}{F\hskip.75pt '}
+\newcommand{\Fpp}{F\hskip.75pt ''}
+\newcommand{\yp}{y\hskip.75pt '}
+\newcommand{\gp}{g\hskip.75pt '}
+\newcommand{\dx}{\Delta x}
+\newcommand{\dy}{\Delta y}
+\newcommand{\ddz}{\Delta z}
+\newcommand{\thet}{\theta}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\vnorm}[1]{\left\lVert\vec #1\right\rVert}
+\newcommand{\snorm}[1]{\left|\left|\,#1\,\right|\right|}
+\newcommand{\la}{\left\langle}
+\newcommand{\ra}{\right\rangle}
+\newcommand{\dotp}[2]{\vec #1 \cdot \vec #2}
+\newcommand{\proj}[2]{\text{proj}_{\,\vec #2}{\,\vec #1}}
+\newcommand{\crossp}[2]{\vec #1 \times \vec #2}
+\newcommand{\veci}{\vec i}
+\newcommand{\vecj}{\vec j}
+\newcommand{\veck}{\vec k}
+\newcommand{\vecu}{\vec u}
+\newcommand{\vecv}{\vec v}
+\newcommand{\vecw}{\vec w}
+\newcommand{\vecx}{\vec x}
+\newcommand{\vecy}{\vec y}
+\newcommand{\vrp}{\vec r\hskip0.75pt '}
+\newcommand{\vrpp}{\vec r\hskip0.75pt ''}
+\newcommand{\vsp}{\vec s\hskip0.75pt '}
+\newcommand{\vrt}{\vec r(t)}
+\newcommand{\vst}{\vec s(t)}
+\newcommand{\vvt}{\vec v(t)}
+\newcommand{\vat}{\vec a(t)}
+\newcommand{\px}{\partial x}
+\newcommand{\py}{\partial y}
+\newcommand{\pz}{\partial z}
+\newcommand{\pf}{\partial f}
+\newcommand{\unittangent}{\vec{{}T}}
+\newcommand{\unitnormal}{\vec{N}}
+\newcommand{\unittangentprime}{\vec{{}T}\hskip0.75pt '}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\mathN}{\mathbb{N}}
+\newcommand{\surfaceS}{\mathcal{S}}
+\newcommand{\zerooverzero}{\displaystyle \raisebox{8pt}{\text{``\ }}\frac{0}{0}\raisebox{8pt}{\textit{ ''}}}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth3 parts focused" data-preexpanded-levels="0" data-max-levels="3"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul id="ptx-toc-group-frontmatter" class="structural toc-item-list">
+<li class="toc-item toc-colophon"><div class="toc-title-box"><a href="colophon.html" class="internal"><span class="title">Colophon</span></a></div></li>
+<li class="toc-item toc-acknowledgement"><div class="toc-title-box"><a href="acknowledgement.html" class="internal"><span class="title">Thanks</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="apex-preface.html" class="internal"><span class="title">Preface</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="preface-history.html" class="internal"><span class="title">A Brief History of Calculus</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-part">
+<div class="toc-title-box"><a href="part-calculus-I.html" class="internal"><span class="codenumber">I</span> <span class="title">Calculus I</span></a></div>
+<ul id="ptx-toc-group-part-calculus-I" class="structural toc-item-list">
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_limits.html" class="internal"><span class="codenumber">1</span> <span class="title">Limits</span></a></div>
+<ul id="ptx-toc-group-chapter_limits" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_limits-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_limit_intro.html" class="internal"><span class="codenumber">1.1</span> <span class="title">An Introduction To Limits</span></a></div>
+<ul id="ptx-toc-group-sec_limit_intro" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_limit_intro.html#sec_limit_intro-28" class="internal"><span class="codenumber">1.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_limit_def.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Epsilon-Delta Definition of a Limit</span></a></div>
+<ul id="ptx-toc-group-sec_limit_def" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_limit_def.html#sec_limit_def-36" class="internal"><span class="codenumber">1.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_limit_analytically.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Finding Limits Analytically</span></a></div>
+<ul id="ptx-toc-group-sec_limit_analytically" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_limit_analytically.html#sec_limit_analytically-47" class="internal"><span class="codenumber">1.3</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_limits_one_sided.html" class="internal"><span class="codenumber">1.4</span> <span class="title">One-Sided Limits</span></a></div>
+<ul id="ptx-toc-group-sec_limits_one_sided" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_limits_one_sided.html#sec_limits_one_sided-24" class="internal"><span class="codenumber">1.4</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_continuity.html" class="internal"><span class="codenumber">1.5</span> <span class="title">Continuity</span></a></div>
+<ul id="ptx-toc-group-sec_continuity" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_continuity.html#sec_continuity-32" class="internal"><span class="codenumber">1.5</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_limits_infty.html" class="internal"><span class="codenumber">1.6</span> <span class="title">Limits Involving Infinity</span></a></div>
+<ul id="ptx-toc-group-sec_limits_infty" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_limits_infty.html#subsec-limit-infinite" class="internal"><span class="codenumber">1.6.1</span> <span class="title">Infinite limits</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_limits_infty.html#sec_limits_infty-4" class="internal"><span class="codenumber">1.6.2</span> <span class="title">Vertical asymptotes</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_limits_infty.html#sec_limits_infty-5" class="internal"><span class="codenumber">1.6.3</span> <span class="title">Indeterminate Forms</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_limits_infty.html#sec_limits_infty-6" class="internal"><span class="codenumber">1.6.4</span> <span class="title">Limits at Infinity and Horizontal Asymptotes</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_limits_infty.html#sec_limits_infty-7" class="internal"><span class="codenumber">1.6.5</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-conclusion"><div class="toc-title-box"><a href="chapter_limits-9.html" class="internal"><span class="title">Conclusion</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_derivatives.html" class="internal"><span class="codenumber">2</span> <span class="title">Derivatives</span></a></div>
+<ul id="ptx-toc-group-chapter_derivatives" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_derivatives-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_derivative.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Instantaneous Rates of Change: The Derivative</span></a></div>
+<ul id="ptx-toc-group-sec_derivative" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_derivative.html#sec-deriv-intro" class="internal"><span class="codenumber">2.1.1</span> <span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_derivative.html#sec_derivative-3" class="internal"><span class="codenumber">2.1.2</span> <span class="title">Differentiability on Closed Intervals</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_derivative.html#sec_derivative-4" class="internal"><span class="codenumber">2.1.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_interp_deriv.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Interpretations of the Derivative</span></a></div>
+<ul id="ptx-toc-group-sec_interp_deriv" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_interp_deriv.html#sec_interp_deriv-3" class="internal"><span class="codenumber">2.2.1</span> <span class="title">Interpretation of the Derivative as Instantaneous Rate of Change</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_interp_deriv.html#sec_interp_deriv-4" class="internal"><span class="codenumber">2.2.2</span> <span class="title">Units of the Derivative</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_interp_deriv.html#subsec-derivative-motion" class="internal"><span class="codenumber">2.2.3</span> <span class="title">The Derivative and Motion</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_interp_deriv.html#sec_interp_deriv-6" class="internal"><span class="codenumber">2.2.4</span> <span class="title">Interpretation of the Derivative as the Slope of the Tangent Line</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_interp_deriv.html#sec_interp_deriv-7" class="internal"><span class="codenumber">2.2.5</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_basic_diff_rules.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Basic Differentiation Rules</span></a></div>
+<ul id="ptx-toc-group-sec_basic_diff_rules" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_basic_diff_rules.html#sec_basic_diff_rules-24" class="internal"><span class="codenumber">2.3</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_prod_quot_rules.html" class="internal"><span class="codenumber">2.4</span> <span class="title">The Product and Quotient Rules</span></a></div>
+<ul id="ptx-toc-group-sec_prod_quot_rules" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_prod_quot_rules.html#sec_prod_quot_rules-37" class="internal"><span class="codenumber">2.4</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_chainrule.html" class="internal"><span class="codenumber">2.5</span> <span class="title">The Chain Rule</span></a></div>
+<ul id="ptx-toc-group-sec_chainrule" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_chainrule.html#sec_chainrule-44" class="internal"><span class="codenumber">2.5</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_imp_deriv.html" class="internal"><span class="codenumber">2.6</span> <span class="title">Implicit Differentiation</span></a></div>
+<ul id="ptx-toc-group-sec_imp_deriv" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_imp_deriv.html#sec_imp_deriv-3" class="internal"><span class="codenumber">2.6.1</span> <span class="title">The method of implicit differentiation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_imp_deriv.html#sec_imp_deriv-4" class="internal"><span class="codenumber">2.6.2</span> <span class="title">Implicit Differentiation and the Second Derivative</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_imp_deriv.html#sec_imp_deriv-5" class="internal"><span class="codenumber">2.6.3</span> <span class="title">Logarithmic Differentiation</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_imp_deriv.html#sec_imp_deriv-6" class="internal"><span class="codenumber">2.6.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_deriv_inverse_function.html" class="internal"><span class="codenumber">2.7</span> <span class="title">Derivatives of Inverse Functions</span></a></div>
+<ul id="ptx-toc-group-sec_deriv_inverse_function" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_deriv_inverse_function.html#sec_deriv_inverse_function-34" class="internal"><span class="codenumber">2.7</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_graphbehavior.html" class="internal"><span class="codenumber">3</span> <span class="title">The Graphical Behavior of Functions</span></a></div>
+<ul id="ptx-toc-group-chapter_graphbehavior" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_graphbehavior-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_extreme_values.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Extreme Values</span></a></div>
+<ul id="ptx-toc-group-sec_extreme_values" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_extreme_values.html#sec_extreme_values-39" class="internal"><span class="codenumber">3.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_mvt.html" class="internal"><span class="codenumber">3.2</span> <span class="title">The Mean Value Theorem</span></a></div>
+<ul id="ptx-toc-group-sec_mvt" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_mvt.html#sec_mvt-32" class="internal"><span class="codenumber">3.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_incr_decr.html" class="internal"><span class="codenumber">3.3</span> <span class="title">Increasing and Decreasing Functions</span></a></div>
+<ul id="ptx-toc-group-sec_incr_decr" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_incr_decr.html#sec_incr_decr-36" class="internal"><span class="codenumber">3.3</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_concavity.html" class="internal"><span class="codenumber">3.4</span> <span class="title">Concavity and the Second Derivative</span></a></div>
+<ul id="ptx-toc-group-sec_concavity" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_concavity.html#sec_concavity-3" class="internal"><span class="codenumber">3.4.1</span> <span class="title">Concavity</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_concavity.html#sec_concavity-4" class="internal"><span class="codenumber">3.4.2</span> <span class="title">The Second Derivative Test</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_concavity.html#sec_concavity-5" class="internal"><span class="codenumber">3.4.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_sketch.html" class="internal"><span class="codenumber">3.5</span> <span class="title">Curve Sketching</span></a></div>
+<ul id="ptx-toc-group-sec_sketch" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_sketch.html#sec_sketch-21" class="internal"><span class="codenumber">3.5</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_deriv_apps.html" class="internal"><span class="codenumber">4</span> <span class="title">Applications of the Derivative</span></a></div>
+<ul id="ptx-toc-group-chapter_deriv_apps" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_deriv_apps-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_newton.html" class="internal"><span class="codenumber">4.1</span> <span class="title">Newton’s Method</span></a></div>
+<ul id="ptx-toc-group-sec_newton" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_newton.html#TaC-newtons-method" class="internal"><span class="codenumber">4.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_related_rates.html" class="internal"><span class="codenumber">4.2</span> <span class="title">Related Rates</span></a></div>
+<ul id="ptx-toc-group-sec_related_rates" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_related_rates.html#sec_related_rates-20" class="internal"><span class="codenumber">4.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_optimization.html" class="internal"><span class="codenumber">4.3</span> <span class="title">Optimization</span></a></div>
+<ul id="ptx-toc-group-sec_optimization" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_optimization.html#sec_optimization-18" class="internal"><span class="codenumber">4.3</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_differentials.html" class="internal"><span class="codenumber">4.4</span> <span class="title">Differentials</span></a></div>
+<ul id="ptx-toc-group-sec_differentials" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_differentials.html#sec_differentials-43" class="internal"><span class="codenumber">4.4</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-conclusion"><div class="toc-title-box"><a href="chapter_deriv_apps-7.html" class="internal"><span class="title">Conclusion</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-part contains-active">
+<div class="toc-title-box"><a href="part-calculus-II.html" class="internal"><span class="codenumber">II</span> <span class="title">Calculus II</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-part-calculus-II">
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_integration.html" class="internal"><span class="codenumber">5</span> <span class="title">Integration</span></a></div>
+<ul id="ptx-toc-group-chapter_integration" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_integration-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_antider.html" class="internal"><span class="codenumber">5.1</span> <span class="title">Antiderivatives and Indefinite Integration</span></a></div>
+<ul id="ptx-toc-group-sec_antider" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_antider.html#sec_antider-37" class="internal"><span class="codenumber">5.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_def_int.html" class="internal"><span class="codenumber">5.2</span> <span class="title">The Definite Integral</span></a></div>
+<ul id="ptx-toc-group-sec_def_int" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_def_int.html#sec_def_int-36" class="internal"><span class="codenumber">5.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_riemann.html" class="internal"><span class="codenumber">5.3</span> <span class="title">Riemann Sums</span></a></div>
+<ul id="ptx-toc-group-sec_riemann" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_riemann.html#subsec-rectangle-approximation" class="internal"><span class="codenumber">5.3.1</span> <span class="title">Approximating area with rectangles</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_riemann.html#fig_rie_notation" class="internal"><span class="codenumber">5.3.2</span> <span class="title">Summation Notation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_riemann.html#sec_riemann-5" class="internal"><span class="codenumber">5.3.3</span> <span class="title">Riemann Sums</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_riemann.html#sec_riemann-6" class="internal"><span class="codenumber">5.3.4</span> <span class="title">Limits of Riemann Sums</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_riemann.html#sec_riemann-7" class="internal"><span class="codenumber">5.3.5</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_FTC.html" class="internal"><span class="codenumber">5.4</span> <span class="title">The Fundamental Theorem of Calculus</span></a></div>
+<ul id="ptx-toc-group-sec_FTC" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_FTC.html#sec_FTC-3" class="internal"><span class="codenumber">5.4.1</span> <span class="title">Fundamental Theorem of Calculus, Parts 1 and 2</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_FTC.html#sec_FTC-4" class="internal"><span class="codenumber">5.4.2</span> <span class="title">Understanding Motion with the Fundamental Theorem of Calculus</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_FTC.html#sec-FTC-chain" class="internal"><span class="codenumber">5.4.3</span> <span class="title">The Fundamental Theorem of Calculus and the Chain Rule</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_FTC.html#sec-FTC-ABC" class="internal"><span class="codenumber">5.4.4</span> <span class="title">Area Between Curves</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_FTC.html#sec_FTC-7" class="internal"><span class="codenumber">5.4.5</span> <span class="title">The Mean Value Theorem and Average Value</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_FTC.html#sec_FTC-8" class="internal"><span class="codenumber">5.4.6</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_numerical_integration.html" class="internal"><span class="codenumber">5.5</span> <span class="title">Numerical Integration</span></a></div>
+<ul id="ptx-toc-group-sec_numerical_integration" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-3" class="internal"><span class="codenumber">5.5.1</span> <span class="title">The Left and Right Hand Rule Methods</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-4" class="internal"><span class="codenumber">5.5.2</span> <span class="title">The Trapezoidal Rule</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-5" class="internal"><span class="codenumber">5.5.3</span> <span class="title">The Midpoint Rule</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-6" class="internal"><span class="codenumber">5.5.4</span> <span class="title">Simpson’s Rule</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-7" class="internal"><span class="codenumber">5.5.5</span> <span class="title">Summary and Error Analysis</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_numerical_integration.html#sec_numerical_integration-8" class="internal"><span class="codenumber">5.5.6</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-conclusion"><div class="toc-title-box"><a href="chapter_integration-8.html" class="internal"><span class="title">Conclusion</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_anti_tech.html" class="internal"><span class="codenumber">6</span> <span class="title">Techniques of Antidifferentiation</span></a></div>
+<ul id="ptx-toc-group-chapter_anti_tech" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_anti_tech-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_substitution.html" class="internal"><span class="codenumber">6.1</span> <span class="title">Substitution</span></a></div>
+<ul id="ptx-toc-group-sec_substitution" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_substitution.html#subsec-substitution-indefinite" class="internal"><span class="codenumber">6.1.1</span> <span class="title">Substitution for indefinite integrals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_substitution.html#sec_substitution-4" class="internal"><span class="codenumber">6.1.2</span> <span class="title">Integrals Involving Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_substitution.html#sec_substitution-5" class="internal"><span class="codenumber">6.1.3</span> <span class="title">Simplifying the Integrand</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_substitution.html#sec_substitution-6" class="internal"><span class="codenumber">6.1.4</span> <span class="title">Substitution and Inverse Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_substitution.html#sec-sub-def-int" class="internal"><span class="codenumber">6.1.5</span> <span class="title">Substitution and Definite Integration</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_substitution.html#sec_substitution-8" class="internal"><span class="codenumber">6.1.6</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_IBP.html" class="internal"><span class="codenumber">6.2</span> <span class="title">Integration by Parts</span></a></div>
+<ul id="ptx-toc-group-sec_IBP" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_IBP.html#sec_IBP-30" class="internal"><span class="codenumber">6.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_trigint.html" class="internal"><span class="codenumber">6.3</span> <span class="title">Trigonometric Integrals</span></a></div>
+<ul id="ptx-toc-group-sec_trigint" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_trigint.html#sec_trigint-3" class="internal"><span class="codenumber">6.3.1</span> <span class="title">Integrals of the form <span class="process-math">\(\int \sin^m(x) \cos^n(x) \, dx\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_trigint.html#sec_trigint-4" class="internal"><span class="codenumber">6.3.2</span> <span class="title">Integrals of the form <span class="process-math">\(\int\sin(mx)\sin(nx)\, dx\text{,}\)</span> <span class="process-math">\(\int \cos(mx)\cos(nx)\, dx\text{,}\)</span> and <span class="process-math">\(\int \sin(mx)\cos(nx)\, dx\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_trigint.html#sec_trigint-5" class="internal"><span class="codenumber">6.3.3</span> <span class="title">Integrals of the form <span class="process-math">\(\int\tan^m(x) \sec^n(x) \, dx\)</span></span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_trigint.html#sec_trigint-6" class="internal"><span class="codenumber">6.3.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_trig_sub.html" class="internal"><span class="codenumber">6.4</span> <span class="title">Trigonometric Substitution</span></a></div>
+<ul id="ptx-toc-group-sec_trig_sub" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_trig_sub.html#sec_trig_sub-22" class="internal"><span class="codenumber">6.4</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_partial_fraction.html" class="internal"><span class="codenumber">6.5</span> <span class="title">Partial Fraction Decomposition</span></a></div>
+<ul id="ptx-toc-group-sec_partial_fraction" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_partial_fraction.html#sec_partial_fraction-21" class="internal"><span class="codenumber">6.5</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_hyperbolic.html" class="internal"><span class="codenumber">6.6</span> <span class="title">Hyperbolic Functions</span></a></div>
+<ul id="ptx-toc-group-sec_hyperbolic" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_hyperbolic.html#sec-hyp-def" class="internal"><span class="codenumber">6.6.1</span> <span class="title">The Hyperbolic Functions and their Properties</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_hyperbolic.html#sec_hyperbolic-4" class="internal"><span class="codenumber">6.6.2</span> <span class="title">Inverse Hyperbolic Functions</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_hyperbolic.html#sec_hyperbolic-5" class="internal"><span class="codenumber">6.6.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_lhopitals_rule.html" class="internal"><span class="codenumber">6.7</span> <span class="title">L’Hospital’s Rule</span></a></div>
+<ul id="ptx-toc-group-sec_lhopitals_rule" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_lhopitals_rule.html#sec_lhopital_statement" class="internal"><span class="codenumber">6.7.1</span> <span class="title">L’Hospital’s Rule with Indeterminate Forms <span class="process-math">\(0/0\)</span> and <span class="process-math">\(\infty/\infty\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_lhopitals_rule.html#sec_lhopitals_rule-4" class="internal"><span class="codenumber">6.7.2</span> <span class="title">Indeterminate Forms <span class="process-math">\(0\cdot\infty\)</span> and <span class="process-math">\(\infty-\infty\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_lhopitals_rule.html#sec_lhopitals_rule-5" class="internal"><span class="codenumber">6.7.3</span> <span class="title">Indeterminate Forms  <span class="process-math">\(0^0\text{,}\)</span> <span class="process-math">\(1^\infty\)</span> and <span class="process-math">\(\infty^0\)</span></span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_lhopitals_rule.html#sec_lhopitals_rule-6" class="internal"><span class="codenumber">6.7.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_improper_integration.html" class="internal"><span class="codenumber">6.8</span> <span class="title">Improper Integration</span></a></div>
+<ul id="ptx-toc-group-sec_improper_integration" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_improper_integration.html#sec_improper_integration-3" class="internal"><span class="codenumber">6.8.1</span> <span class="title">Improper Integrals with Infinite Bounds</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_improper_integration.html#sec_improper_integration-4" class="internal"><span class="codenumber">6.8.2</span> <span class="title">Improper Integrals with Infinite Range</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_improper_integration.html#sec_improper_integration-5" class="internal"><span class="codenumber">6.8.3</span> <span class="title">Understanding Convergence and Divergence</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_improper_integration.html#sec_improper_integration-6" class="internal"><span class="codenumber">6.8.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="chapter_app_of_int.html" class="internal"><span class="codenumber">7</span> <span class="title">Applications of Integration</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-chapter_app_of_int">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_app_of_int-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_ABC.html" class="internal"><span class="codenumber">7.1</span> <span class="title">Area Between Curves</span></a></div>
+<ul id="ptx-toc-group-sec_ABC" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_ABC.html#sec_ABC-22" class="internal"><span class="codenumber">7.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_disk.html" class="internal"><span class="codenumber">7.2</span> <span class="title">Volume by Cross-Sectional Area; Disk and Washer Methods</span></a></div>
+<ul id="ptx-toc-group-sec_disk" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_disk.html#sec_disk-37" class="internal"><span class="codenumber">7.2</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_shell_method.html" class="internal"><span class="codenumber">7.3</span> <span class="title">The Shell Method</span></a></div>
+<ul id="ptx-toc-group-sec_shell_method" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_shell_method.html#sec_shell_method-31" class="internal"><span class="codenumber">7.3</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_arc_length.html" class="internal"><span class="codenumber">7.4</span> <span class="title">Arc Length and Surface Area</span></a></div>
+<ul id="ptx-toc-group-sec_arc_length" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_arc_length.html#subsec-arc-length" class="internal"><span class="codenumber">7.4.1</span> <span class="title">Arc Length</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_arc_length.html#sec_surface_area_revolution" class="internal"><span class="codenumber">7.4.2</span> <span class="title">Surface Area of Solids of Revolution</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_arc_length.html#sec_arc_length-5" class="internal"><span class="codenumber">7.4.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_work.html" class="internal"><span class="codenumber">7.5</span> <span class="title">Work</span></a></div>
+<ul id="ptx-toc-group-sec_work" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_work.html#sec_work_variable_force" class="internal"><span class="codenumber">7.5.1</span> <span class="title">Work Done by a Variable Force</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_work.html#sec_work-4" class="internal"><span class="codenumber">7.5.2</span> <span class="title">Hooke’s Law and Springs</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_work.html#sec_work-5" class="internal"><span class="codenumber">7.5.3</span> <span class="title">Pumping Fluids</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_work.html#sec_work-6" class="internal"><span class="codenumber">7.5.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec_fluid_force.html" class="internal"><span class="codenumber">7.6</span> <span class="title">Fluid Forces</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sec_fluid_force"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_fluid_force.html#sec_fluid_force-24" class="internal"><span class="codenumber">7.6</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_differential_equations.html" class="internal"><span class="codenumber">8</span> <span class="title">Differential Equations</span></a></div>
+<ul id="ptx-toc-group-chapter_differential_equations" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_differential_equations-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_Graphical_Numerical.html" class="internal"><span class="codenumber">8.1</span> <span class="title">Graphical and Numerical Solutions to Differential Equations</span></a></div>
+<ul id="ptx-toc-group-sec_Graphical_Numerical" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Graphical_Numerical.html#sec_Graphical_Numerical-3" class="internal"><span class="codenumber">8.1.1</span> <span class="title">Introduction and Terminology</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Graphical_Numerical.html#sec_Graphical_Numerical-4" class="internal"><span class="codenumber">8.1.2</span> <span class="title">Graphical Solutions to Differential Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Graphical_Numerical.html#sec_Graphical_Numerical-5" class="internal"><span class="codenumber">8.1.3</span> <span class="title">Numerical Solutions to Differential Equations: Euler’s Method</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_Graphical_Numerical.html#sec_Graphical_Numerical-6" class="internal"><span class="codenumber">8.1.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_Separable.html" class="internal"><span class="codenumber">8.2</span> <span class="title">Separable Differential Equations</span></a></div>
+<ul id="ptx-toc-group-sec_Separable" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Separable.html#sec_Separable-3" class="internal"><span class="codenumber">8.2.1</span> <span class="title">Separation of Variables</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_Separable.html#sec_Separable-4" class="internal"><span class="codenumber">8.2.2</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_Linear.html" class="internal"><span class="codenumber">8.3</span> <span class="title">First Order Linear Differential Equations</span></a></div>
+<ul id="ptx-toc-group-sec_Linear" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Linear.html#sec_Linear-3" class="internal"><span class="codenumber">8.3.1</span> <span class="title">Solving First Order Linear Equations</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_Linear.html#sec_Linear-4" class="internal"><span class="codenumber">8.3.2</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_Modeling.html" class="internal"><span class="codenumber">8.4</span> <span class="title">Modeling with Differential Equations</span></a></div>
+<ul id="ptx-toc-group-sec_Modeling" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Modeling.html#sec_Modeling-3" class="internal"><span class="codenumber">8.4.1</span> <span class="title">Models Involving Proportional Change</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_Modeling.html#sec_Modeling-4" class="internal"><span class="codenumber">8.4.2</span> <span class="title">Rate-in Rate-out Problems</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_Modeling.html#sec_Modeling-5" class="internal"><span class="codenumber">8.4.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="chapter_sequences_series.html" class="internal"><span class="codenumber">9</span> <span class="title">Sequences and Series</span></a></div>
+<ul id="ptx-toc-group-chapter_sequences_series" class="structural toc-item-list">
+<li class="toc-item toc-introduction"><div class="toc-title-box"><a href="chapter_sequences_series-2.html" class="internal"><span class="title">Introduction</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_sequences.html" class="internal"><span class="codenumber">9.1</span> <span class="title">Sequences</span></a></div>
+<ul id="ptx-toc-group-sec_sequences" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_sequences.html#sec_sequences-48" class="internal"><span class="codenumber">9.1</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_series.html" class="internal"><span class="codenumber">9.2</span> <span class="title">Infinite Series</span></a></div>
+<ul id="ptx-toc-group-sec_series" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_series.html#subsec-series-convergence" class="internal"><span class="codenumber">9.2.1</span> <span class="title">Convergence of series</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_series.html#sec_series-4" class="internal"><span class="codenumber">9.2.2</span> <span class="title">Geometric Series</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_series.html#subsec-series" class="internal"><span class="codenumber">9.2.3</span> <span class="title"><span class="process-math">\(p\)</span>-Series</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_series.html#sec_series-6" class="internal"><span class="codenumber">9.2.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_int_comp_tests.html" class="internal"><span class="codenumber">9.3</span> <span class="title">Integral and Comparison Tests</span></a></div>
+<ul id="ptx-toc-group-sec_int_comp_tests" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_int_comp_tests.html#sec_int_comp_tests-3" class="internal"><span class="codenumber">9.3.1</span> <span class="title">Integral Test</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_int_comp_tests.html#sec_int_comp_tests-4" class="internal"><span class="codenumber">9.3.2</span> <span class="title">Direct Comparison Test</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_int_comp_tests.html#sec_int_comp_tests-5" class="internal"><span class="codenumber">9.3.3</span> <span class="title">Limit Comparison Test</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_int_comp_tests.html#sec_int_comp_tests-6" class="internal"><span class="codenumber">9.3.4</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_ratio_root_tests.html" class="internal"><span class="codenumber">9.4</span> <span class="title">Ratio and Root Tests</span></a></div>
+<ul id="ptx-toc-group-sec_ratio_root_tests" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_ratio_root_tests.html#sec_ratio_root_tests-3" class="internal"><span class="codenumber">9.4.1</span> <span class="title">Ratio Test</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec_ratio_root_tests.html#sec_ratio_root_tests-4" class="internal"><span class="codenumber">9.4.2</span> <span class="title">Root Test</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_ratio_root_tests.html#sec_ratio_root_tests-5" class="internal"><span class="codenumber">9.4.3</span> <span class="title">Exercises</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_alt_series.html" class="internal"><span class="codenumber">9.5</span> <span class="title">Alternating Series and Absolute Convergence</span></a></div>
+<ul id="ptx-toc-group-sec_alt_series" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_alt_series.html#sec_alt_series-46" class="internal"><span class="codenumber">9.5</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_power_series.html" class="internal"><span class="codenumber">9.6</span> <span class="title">Power Series</span></a></div>
+<ul id="ptx-toc-group-sec_power_series" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_power_series.html#sec_power_series-38" class="internal"><span class="codenumber">9.6</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_taylor_poly.html" class="internal"><span class="codenumber">9.7</span> <span class="title">Taylor Polynomials</span></a></div>
+<ul id="ptx-toc-group-sec_taylor_poly" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_taylor_poly.html#sec_taylor_poly-38" class="internal"><span class="codenumber">9.7</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec_taylor_series.html" class="internal"><span class="codenumber">9.8</span> <span class="title">Taylor Series</span></a></div>
+<ul id="ptx-toc-group-sec_taylor_series" class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="sec_taylor_series.html#sec_taylor_series-45" class="internal"><span class="codenumber">9.8</span> <span class="title">Exercises</span></a></div></li></ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-backmatter">
+<div class="toc-title-box"><a href="backmatter.html" class="internal"><span class="title">Back Matter</span></a></div>
+<ul id="ptx-toc-group-backmatter" class="structural toc-item-list">
+<li class="toc-item toc-appendix"><div class="toc-title-box"><a href="appendix-proteus-exercises.html" class="internal"><span class="codenumber">A.</span> <span class="title">List of PROTEUS exercises</span></a></div></li>
+<li class="toc-item toc-solutions"><div class="toc-title-box"><a href="selected-answers.html" class="internal"><span class="codenumber">B.</span> <span class="title">Answers to Selected Exercises</span></a></div></li>
+<li class="toc-item toc-appendix">
+<div class="toc-title-box"><a href="appendix-reference.html" class="internal"><span class="codenumber">C.</span> <span class="title">Quick Reference</span></a></div>
+<ul id="ptx-toc-group-appendix-reference" class="structural toc-item-list">
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-derivatives.html" class="internal"><span class="codenumber">C.1</span> <span class="title">Differentiation Formulas</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-integration.html" class="internal"><span class="codenumber">C.2</span> <span class="title">Integration Formulas</span></a></div></li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="reference-trigonometry.html" class="internal"><span class="codenumber">C.3</span> <span class="title">Trigonometry Reference</span></a></div>
+<ul id="ptx-toc-group-reference-trigonometry" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="reference-trigonometry.html#reference-trig-definitions" class="internal"><span class="codenumber">C.3.1</span> <span class="title">Definitions of the Trigonometric Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="reference-trigonometry.html#reference-trig-identities" class="internal"><span class="codenumber">C.3.2</span> <span class="title">Common Trigonometric Identities</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-area-volume.html" class="internal"><span class="codenumber">C.4</span> <span class="title">Areas and Volumes</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-algebra.html" class="internal"><span class="codenumber">C.5</span> <span class="title">Algebra</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-formulas.html" class="internal"><span class="codenumber">C.6</span> <span class="title">Additional Formulas</span></a></div></li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="reference-series-tests.html" class="internal"><span class="codenumber">C.7</span> <span class="title">Summary of Tests for Series</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-index"><div class="toc-title-box"><a href="terminology-index.html" class="internal"><span class="title">Index</span></a></div></li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<section class="section" id="sec_fluid_force">
+<h1 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Fluid Forces</span>
+</h1>
+<div class="para" id="sec_fluid_force-2">In the unfortunate situation of a car driving into a body of water, the conventional wisdom is that the water pressure on the doors will quickly be so great that they will be effectively unopenable. (Survival techniques suggest immediately opening the door, rolling down or breaking the window, or waiting until the water fills up the interior at which point the pressure is equalized and the door will open. See Mythbusters episode #72 to watch Adam Savage test these options.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-3">How can this be true? How much force does it take to open the door of a submerged car? In this section we will find the answer to this question by examining the forces exerted by fluids.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="sec_fluid_force-4">
+<div class="para">We start with <em class="emphasis">pressure</em>, which is related to <em class="emphasis">force</em> by the following equations:</div>
+<div class="displaymath process-math" id="sec_fluid_force-4-3">
+\begin{equation*}
+\text{Pressure}\,  = \,\frac{\text{Force}}{\text{Area}}\,  \Leftrightarrow\, \text{Force}\,  = \, \text{Pressure} \times\text{Area}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-5">In the context of fluids, we have the following definition.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="definition definition-like" id="def_fluid_pressure"><h2 class="heading">
+<span class="type">Definition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Fluid Pressure.</span>
+</h2>
+<div class="para" id="def_fluid_pressure-2-1">Let <span class="process-math">\(w\)</span> be the weight-density of a fluid. The <dfn class="terminology">pressure</dfn> <span class="process-math">\(p\)</span> exerted on an object at depth <span class="process-math">\(d\)</span> in the fluid is <span class="process-math">\(p = w\cdot d\text{.}\)</span> <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#def_fluid_pressure-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Definition 7.6.1: Fluid Pressure"><a tabindex="-1" href="#def_fluid_pressure" title="Copy heading and permalink for Definition 7.6.1: Fluid Pressure" aria-label="Copy heading and permalink for Definition 7.6.1: Fluid Pressure">🔗</a></div>
+</article>
+<div class="para" id="sec_fluid_force-7">We use this definition to find the <em class="emphasis">force</em> exerted on a horizontal sheet by considering the sheet’s area.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="example example-like" id="ex_fluid1"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Computing fluid force.</span>
+</h2>
+<div class="para logical" id="ex_fluid1-2-1">
+<ol class="decimal" id="ex_fluid1-2-1-1">
+<li id="ex_fluid1-2-1-1-1">
+<div class="para" id="ex_fluid1-2-1-1-1-1">A cylindrical storage tank has a radius of <span class="quantity">2 ft</span> and holds <span class="quantity">10 ft</span> of a fluid with a weight-density of <span class="quantity">50 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>. (See <a href="sec_fluid_force.html#fig_fluid1a" class="xref" data-knowl="./knowl/xref/fig_fluid1a.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.3">Figure 7.6.3</a>.) What is the force exerted on the base of the cylinder by the fluid?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid1a"><div class="image-box" style="width: 33%; margin-left: 33.5%; margin-right: 33.5%;">
+<img src="generated/latex-image/img_fluid1a.svg" role="img" class="contained" alt="Illustration of the cylindrical tank from the example."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid1a-2-description" style="width: 242.42%; margin-left: -71.21%;">
+<div class="para" id="fig_fluid1a-2-1-1">Illustration of a cylindrical storage tank with a radius of <span class="quantity">2 ft</span>. The cylindrical storage tank is then filled with water up to a marked level of <span class="quantity">10 ft</span> from the base of the tank. The tank extends slightly above the <span class="quantity">10 ft</span> water level, but this region of the tank contains no water.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid1a-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A cylindrical tank in <a href="sec_fluid_force.html#ex_fluid1" class="xref" data-knowl="./knowl/xref/ex_fluid1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.2: Computing fluid force">Example 7.6.2</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.3"><a tabindex="-1" href="#fig_fluid1a" title="Copy heading and permalink for Figure 7.6.3" aria-label="Copy heading and permalink for Figure 7.6.3">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_fluid1-2-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="ex_fluid1-2-1-1-2">
+<div class="para" id="ex_fluid1-2-1-1-2-1">A rectangular tank whose base is a <span class="quantity">5 ft</span> square has a circular hatch at the bottom with a radius of <span class="quantity">2 ft</span>. The tank holds <span class="quantity">10 ft</span> of a fluid with a weight-density of <span class="quantity">50 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>. (See <a href="sec_fluid_force.html#fig_fluid1b" class="xref" data-knowl="./knowl/xref/fig_fluid1b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.4">Figure 7.6.4</a>.) What is the force exerted on the hatch by the fluid?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid1b"><div class="image-box" style="width: 37%; margin-left: 31.5%; margin-right: 31.5%;">
+<img src="generated/latex-image/img_fluid1b.svg" role="img" class="contained" alt="Illustration of the rectangular storage tank with a circular hatch at the bottom."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid1b-2-description" style="width: 216.22%; margin-left: -58.11%;">
+<div class="para" id="fig_fluid1b-2-1-1">Illustration of a rectangular storage tank with a square base. The square base has a side length of <span class="quantity">5 ft</span>. The height of the storage tank extends slightly above the <span class="quantity">10 ft</span> mark, which is the amount of water contained in the tank. On the square base of the tank is a centered circular hatch, having a radius of <span class="quantity">2 ft</span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid1b-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A rectangular tank in <a href="sec_fluid_force.html#ex_fluid1" class="xref" data-knowl="./knowl/xref/ex_fluid1.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.2: Computing fluid force">Example 7.6.2</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.4"><a tabindex="-1" href="#fig_fluid1b" title="Copy heading and permalink for Figure 7.6.4" aria-label="Copy heading and permalink for Figure 7.6.4">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_fluid1-2-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex_fluid1-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex_fluid1-3-1">
+<ol class="decimal" id="ex_fluid1-3-1-1">
+<li id="ex_fluid1-3-1-1-1">
+<div class="para logical" id="ex_fluid1-3-1-1-1-1">
+<div class="para">Using <a href="sec_fluid_force.html#def_fluid_pressure" class="xref" data-knowl="./knowl/xref/def_fluid_pressure.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 7.6.1: Fluid Pressure">Definition 7.6.1</a>, we calculate that the pressure exerted on the cylinder’s base is <span class="process-math">\(w\cdot d = \)</span><span class="quantity">50 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span> <span class="times-sign">×</span><span class="quantity">10 ft</span><span class="process-math">\(=\)</span><span class="quantity">500 <sup>lb</sup>⁄<sub>ft<sup>2</sup></sub></span>. The area of the base is <span class="process-math">\(\pi\cdot 2^2 = 4\pi\)</span> <span class="quantity">ft<sup>2</sup></span>. So the force exerted by the fluid is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/def_fluid_pressure.html" id="ex_fluid1-3-1-1-1-1-10">
+\begin{equation*}
+F = 500\times 4\pi = 6283\,\text{lb}\text{.}
+\end{equation*}
+</div>
+<div class="para">Note that we effectively just computed the <em class="emphasis">weight</em> of the fluid in the tank.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_fluid1-3-1-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="ex_fluid1-3-1-1-2">
+<div class="para" id="ex_fluid1-3-1-1-2-1">The dimensions of the tank in this problem are irrelevant. All we are concerned with are the dimensions of the hatch and the depth of the fluid. Since the dimensions of the hatch are the same as the base of the tank in the previous part of this example, as is the depth, we see that the fluid force is the same. That is, <span class="process-math">\(F = 6283\)</span> <span class="quantity">lb</span>. A key concept to understand here is that we are effectively measuring the weight of a <span class="quantity">10 ft</span> column of water above the hatch. The size of the tank holding the fluid does not matter.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-3-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_fluid1-3-1-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.6.2.1"><a tabindex="-1" href="#ex_fluid1-3" title="Copy heading and permalink for Solution 7.6.2.1" aria-label="Copy heading and permalink for Solution 7.6.2.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.6.2: Computing fluid force"><a tabindex="-1" href="#ex_fluid1" title="Copy heading and permalink for Example 7.6.2: Computing fluid force" aria-label="Copy heading and permalink for Example 7.6.2: Computing fluid force">🔗</a></div>
+</article>
+<div class="para" id="sec_fluid_force-9">The previous example demonstrates that computing the force exerted on a horizontally oriented plate is relatively easy to compute. What about a vertically oriented plate? For instance, suppose we have a circular porthole located on the side of a submarine. How do we compute the fluid force exerted on it?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-10">Pascal’s Principle states that the pressure exerted by a fluid at a depth is equal in all directions. Thus the pressure on any portion of a plate that is <span class="quantity">1 ft</span> below the surface of water is the same no matter how the plate is oriented. (Thus a hollow cube submerged at a great depth will not simply be “crushed” from above, but the sides will also crumple in. The fluid will exert force on <em class="emphasis">all</em> sides of the cube.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-11">So consider a vertically oriented plate as shown in <a href="sec_fluid_force.html#fig_fluid_intro1" class="xref" data-knowl="./knowl/xref/fig_fluid_intro1.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.5">Figure 7.6.5</a> submerged in a fluid with weight-density <span class="process-math">\(w\text{.}\)</span> What is the total fluid force exerted on this plate? We find this force by first approximating the force on small horizontal strips.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid_intro1"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_fluid_intro1.svg" role="img" class="contained" alt="Illustration of a thin, vertically oriented plate submerged in a fluid."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid_intro1-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_fluid_intro1-2-1-1">Illustration of a thin, vertically oriented plate fully submerged in a fluid with weight-density <span class="process-math">\(w\text{.}\)</span> The plate is in the shape of an acute trapezoid. On the plate, the image contains an arbitrarily placed small horizontal strip which stretches horizontally between the two edges of the submerged plate. The small strip has a horizontal length measurement of <span class="process-math">\(\ell(c_i)\text{,}\)</span> and a vertical height measurement of <span class="process-math">\(\Delta y_i\text{.}\)</span> The vertical distance between the water level and the center of the small horizontal strip is given as <span class="process-math">\(d_i\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid_intro1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A thin, vertically oriented plate submerged in a fluid with weight-density <span class="process-math">\(w\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.5"><a tabindex="-1" href="#fig_fluid_intro1" title="Copy heading and permalink for Figure 7.6.5" aria-label="Copy heading and permalink for Figure 7.6.5">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="sec_fluid_force-13">
+<div class="para">Let the top of the plate be at depth <span class="process-math">\(b\)</span> and let the bottom be at depth <span class="process-math">\(a\text{.}\)</span> (For now we assume that surface of the fluid is at depth 0, so if the bottom of the plate is <span class="quantity">3 ft</span> under the surface, we have <span class="process-math">\(a=-3\text{.}\)</span> We will come back to this later.) We partition the interval <span class="process-math">\([a,b]\)</span> into <span class="process-math">\(n\)</span> subintervals</div>
+<div class="displaymath process-math" id="sec_fluid_force-13-7">
+\begin{equation*}
+a = y_0 \lt  y_1 \lt  \cdots \lt y_{n} = b\text{,}
+\end{equation*}
+</div>
+<div class="para">with the <span class="process-math">\(i\)</span>th subinterval having length <span class="process-math">\(\Delta y_i\text{.}\)</span> The force <span class="process-math">\(F_i\)</span> exerted on the plate in the <span class="process-math">\(i\)</span>th subinterval is <span class="process-math">\(F_i = \text{Pressure} \times \text{Area}\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-13" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-14">The pressure is depth times the weight density <span class="process-math">\(w\text{.}\)</span> We approximate the depth of this thin strip by choosing any value <span class="process-math">\(d_i\)</span> in <span class="process-math">\([y_{i-1},y_{i}]\text{;}\)</span> the depth is approximately <span class="process-math">\(-d_i\text{.}\)</span> (Our convention has <span class="process-math">\(d_i\)</span> being a negative number, so <span class="process-math">\(-d_i\)</span> is positive.) For convenience, we let <span class="process-math">\(d_i\)</span> be an endpoint of the subinterval; we let <span class="process-math">\(d_i = y_i\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-14" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="sec_fluid_force-15">
+<div class="para">The area of the thin strip is approximately length <span class="times-sign">×</span> width. The width is <span class="process-math">\(\Delta y_i\text{.}\)</span> The length is a function of some <span class="process-math">\(y\)</span>-value <span class="process-math">\(c_i\)</span> in the <span class="process-math">\(i\)</span>th subinterval. We state the length is <span class="process-math">\(\ell(c_i)\text{.}\)</span> Thus</div>
+<div class="displaymath process-math" id="sec_fluid_force-15-8">
+\begin{align*}
+F_i  \amp = \text{Pressure}  \times \text{Area}\\
+\amp =  -y_i\cdot w \times \ell(c_i)\cdot\Delta y_i\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="sec_fluid_force-16">
+<div class="para">To approximate the total force, we add up the approximate forces on each of the <span class="process-math">\(n\)</span> thin strips:</div>
+<div class="displaymath process-math" id="sec_fluid_force-16-2">
+\begin{equation*}
+F = \sum_{i=1}^n F_i \approx \sum_{i=1}^n -w\cdot y_i\cdot\ell(c_i)\cdot\Delta y_i\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-16" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-17">This is, of course, another Riemann Sum. We can find the exact force by taking a limit as the subinterval lengths go to <span class="process-math">\(0\text{;}\)</span> we evaluate this limit with a definite integral.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="insight remark-like" id="idea_fluid_force"><h2 class="heading">
+<span class="type">Key Idea</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Fluid Force on a Vertically Oriented Plate.</span>
+</h2>
+<div class="para logical" id="idea_fluid_force-2">
+<div class="para">Let a vertically oriented plate be submerged in a fluid with weight-density <span class="process-math">\(w\text{,}\)</span> where the top of the plate is at <span class="process-math">\(y=b\)</span> and the bottom is at <span class="process-math">\(y=a\text{.}\)</span> Let <span class="process-math">\(\ell(y)\)</span> be the length of the plate at <span class="process-math">\(y\text{.}\)</span> </div>
+<ol class="decimal" id="idea_fluid_force-2-8">
+<li id="idea_fluid_force-2-8-1">
+<div class="para logical" id="idea_fluid_force-2-8-1-1">
+<div class="para">If <span class="process-math">\(y=0\)</span> corresponds to the surface of the fluid, then the force exerted on the plate by the fluid is</div>
+<div class="displaymath process-math" id="idea_fluid_force-2-8-1-1-2">
+\begin{equation*}
+F=\int_a^b w\cdot(-y)\cdot\ell(y)\, dy\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_fluid_force-2-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#idea_fluid_force-2-8-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="idea_fluid_force-2-8-2">
+<div class="para logical" id="idea_fluid_force-2-8-2-1">
+<div class="para">In general, let <span class="process-math">\(d(y)\)</span> represent the distance between the surface of the fluid and the plate at <span class="process-math">\(y\text{.}\)</span> Then the force exerted on the plate by the fluid is</div>
+<div class="displaymath process-math" id="idea_fluid_force-2-8-2-1-3">
+\begin{equation*}
+F=\int_a^b w\cdot d(y)\cdot\ell(y)\, dy\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_fluid_force-2-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#idea_fluid_force-2-8-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_fluid_force-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Key Idea 7.6.6: Fluid Force on a Vertically Oriented Plate"><a tabindex="-1" href="#idea_fluid_force" title="Copy heading and permalink for Key Idea 7.6.6: Fluid Force on a Vertically Oriented Plate" aria-label="Copy heading and permalink for Key Idea 7.6.6: Fluid Force on a Vertically Oriented Plate">🔗</a></div>
+</article>
+<article class="example example-like" id="ex_fluid2"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding fluid force.</span>
+</h2>
+<div class="para" id="ex_fluid2-2-1">Consider a thin plate in the shape of an isosceles triangle as shown in <a href="sec_fluid_force.html#fig_fluid2a" class="xref" data-knowl="./knowl/xref/fig_fluid2a.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.8">Figure 7.6.8</a>, submerged in water with a weight-density of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>. If the bottom of the plate is <span class="quantity">10 ft</span> below the surface of the water, what is the total fluid force exerted on this plate?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="fig_fluid2a"><div class="image-box" style="width: 25%; margin-left: 37.5%; margin-right: 37.5%;">
+<img src="generated/latex-image/img_fluid2a.svg" role="img" class="contained" alt="Illustration of a thin plate in the shape of an isosceles triangle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid2a-2-description" style="width: 320%; margin-left: -110%;">
+<div class="para" id="fig_fluid2a-2-1-1">Illustration of a thin plate in the shape of an isosceles triangle. The triangle has one side having a length of <span class="quantity">4 ft</span>. The height of the triangle is also <span class="quantity">4 ft</span>. The length of the two remaining sides is equal but is not given in the image. The triangle is oriented such that the side having a length of <span class="quantity">4 ft</span> is the top of the plate and lies parallel to the water level. The distance between the top of the plate and the vertex lying across from the top plate is the height of the triangle, which is <span class="quantity">4 ft</span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid2a-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A thin plate in the shape of an isosceles triangle in <a href="sec_fluid_force.html#ex_fluid2" class="xref" data-knowl="./knowl/xref/ex_fluid2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.7: Finding fluid force">Example 7.6.7</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.8"><a tabindex="-1" href="#fig_fluid2a" title="Copy heading and permalink for Figure 7.6.8" aria-label="Copy heading and permalink for Figure 7.6.8">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details id="ex_fluid2-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex_fluid2-3-1">We approach this problem in two different ways to illustrate the different ways <a href="sec_fluid_force.html#idea_fluid_force" class="xref" data-knowl="./knowl/xref/idea_fluid_force.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 7.6.6: Fluid Force on a Vertically Oriented Plate">Key Idea 7.6.6</a> can be implemented. First we will let <span class="process-math">\(y=0\)</span> represent the surface of the water, then we will consider an alternate convention.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="ex_fluid2-3-2">
+<ol class="decimal" id="ex_fluid2-3-2-1">
+<li id="ex_fluid2-3-2-1-1">
+<div class="para" id="ex_fluid2-3-2-1-1-1">We let <span class="process-math">\(y=0\)</span> represent the surface of the water; therefore the bottom of the plate is at <span class="process-math">\(y=-10\text{.}\)</span> We center the triangle on the <span class="process-math">\(y\)</span>-axis as shown in <a href="sec_fluid_force.html#fig_fluid2b" class="xref" data-knowl="./knowl/xref/fig_fluid2b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.9">Figure 7.6.9</a>. The depth of the plate at <span class="process-math">\(y\)</span> is <span class="process-math">\(-y\)</span> as indicated by the Key Idea. We now consider the length of the plate at <span class="process-math">\(y\text{.}\)</span> We need to find equations of the left and right edges of the plate. The right hand side is a line that connects the points <span class="process-math">\((0,-10)\)</span> and <span class="process-math">\((2,-6)\text{:}\)</span> that line has equation <span class="process-math">\(x=1/2(y+10)\text{.}\)</span> (Find the equation in the familiar <span class="process-math">\(y=mx+b\)</span> format and solve for <span class="process-math">\(x\text{.}\)</span>) Likewise, the left hand side is described by the line <span class="process-math">\(x=-1/2(y+10)\text{.}\)</span> The total length is the distance between these two lines: <span class="process-math">\(\ell(y)=1/2(y+10) - (-1/2(y+10)) = y+10\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid2b"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_fluid2b.svg" role="img" class="contained" alt="Graph of a thin plate in the shape of an isosceles triangle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid2b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_fluid2b-2-1-1">Graph of the thin plate in the shape of an isosceles triangle with the convention that the water level is at <span class="process-math">\(y=0\text{.}\)</span> The triangle is oriented in the same way as described previously, with the top of the plate being the side having a length of <span class="quantity">4 ft</span> running parallel to the water level. The graph contains the two coordinate axes. The bottom of the plate, which is the vertex of the triangle lies <span class="quantity">10 ft</span> below the water level, which is marked as the point <span class="process-math">\((0,-10)\text{.}\)</span> The remaining two vertices of the triangle are the points <span class="process-math">\((-2,-6)\)</span> and <span class="process-math">\((2,-6)\text{,}\)</span> with the line joining these two vertices making up the top of the plate. The graph also contains an arbitrarily chosen thin slice of the plate, which spans the horizontal length of the triangular plate. The red coloured thin slice occurs at the level <span class="process-math">\(y\text{,}\)</span> which is an arbitrarily chosen value between <span class="process-math">\(y = -6\)</span> which marks the top of the plate and <span class="process-math">\(y = -10\)</span> which marks the bottom of the plate. The distance between the water level and the thin horizontal slice is also given as <span class="process-math">\(d(y)=-y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid2b-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Sketching the triangular plate in <a href="sec_fluid_force.html#ex_fluid2" class="xref" data-knowl="./knowl/xref/ex_fluid2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.7: Finding fluid force">Example 7.6.7</a> with the convention that the water level is at <span class="process-math">\(y=0\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.9"><a tabindex="-1" href="#fig_fluid2b" title="Copy heading and permalink for Figure 7.6.9" aria-label="Copy heading and permalink for Figure 7.6.9">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="ex_fluid2-3-2-1-1-3">
+<div class="para">The total fluid force is then:</div>
+<div class="displaymath process-math" id="ex_fluid2-3-2-1-1-3-1">
+\begin{align*}
+F   \amp =  \int_{-10}^{-6} 62.4(-y)(y+10)\, dy\\
+\amp =  62.4\cdot \frac{176}{3} \approx  3660.8\,\text{lb} \text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-2-1-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_fluid2-3-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="ex_fluid2-3-2-1-2">
+<div class="para" id="ex_fluid2-3-2-1-2-1">Sometimes it seems easier to orient the thin plate nearer the origin. For instance, consider the convention that the bottom of the triangular plate is at <span class="process-math">\((0,0)\text{,}\)</span> as shown in <a href="sec_fluid_force.html#fig_fluid2c" class="xref" data-knowl="./knowl/xref/fig_fluid2c.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.10">Figure 7.6.10</a>. The equations of the left and right hand sides are easy to find. They are <span class="process-math">\(y=2x\)</span> and <span class="process-math">\(y=-2x\text{,}\)</span> respectively, which we rewrite as <span class="process-math">\(x= 1/2y\)</span> and <span class="process-math">\(x=-1/2y\text{.}\)</span> Thus the length function is <span class="process-math">\(\ell(y) = 1/2y-(-1/2y) = y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid2c"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_fluid2c.svg" role="img" class="contained" alt="Graph of a thin plate in the shape of an isosceles triangle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid2c-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_fluid2c-2-1-1">Graph of the thin plate in the shape of an isosceles triangle with the convention that the water level is at <span class="process-math">\(y=10\text{.}\)</span> The triangle is oriented in the same way as described previously, with the top of the plate being the side having a length of <span class="quantity">4 ft</span> running parallel to the water level. The graph contains two the coordinate axes. The bottom of the plate, which is the vertex of the triangle lies <span class="quantity">10 ft</span> below the water level, which is marked as the point <span class="process-math">\((0,0)\text{.}\)</span> The remaining two vertices of the triangle are the points <span class="process-math">\((-2,4)\)</span> and <span class="process-math">\((2,4)\text{,}\)</span> with the line joining these two vertices making up the top of the plate. The graph also contains an arbitrarily chosen thin slice of the plate, which spans the horizontal length of the triangular plate. The red coloured thin slice occurs at the level <span class="process-math">\(y\text{,}\)</span> which is an arbitrarily chosen value between <span class="process-math">\(y = 0\)</span> which marks the bottom of the plate and <span class="process-math">\(y = 4\)</span> which marks the top of the plate. The distance between the water level and the thin horizontal slice is also given as <span class="process-math">\(d(y)=10-y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid2c-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Sketching the triangular plate in <a href="sec_fluid_force.html#ex_fluid2" class="xref" data-knowl="./knowl/xref/ex_fluid2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.7: Finding fluid force">Example 7.6.7</a> with the convention that the base of the triangle is at <span class="process-math">\((0,0)\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.10"><a tabindex="-1" href="#fig_fluid2c" title="Copy heading and permalink for Figure 7.6.10" aria-label="Copy heading and permalink for Figure 7.6.10">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="ex_fluid2-3-2-1-2-3">
+<div class="para">As the surface of the water is <span class="quantity">10 ft</span> above the base of the plate, we have that the surface of the water is at <span class="process-math">\(y=10\text{.}\)</span> Thus the depth function is the distance between <span class="process-math">\(y=10\)</span> and <span class="process-math">\(y\text{;}\)</span> <span class="process-math">\(d(y) = 10-y\text{.}\)</span> We compute the total fluid force as:</div>
+<div class="displaymath process-math" id="ex_fluid2-3-2-1-2-3-6">
+\begin{align*}
+F  \amp =\int_0^4 62.4(10-y)(y)\, dy\\
+\amp \approx 3660.8\,\text{lb}\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-2-1-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_fluid2-3-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex_fluid2-3-3">The correct answer is, of course, independent of the placement of the plate in the coordinate plane as long as we are consistent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.6.7.1"><a tabindex="-1" href="#ex_fluid2-3" title="Copy heading and permalink for Solution 7.6.7.1" aria-label="Copy heading and permalink for Solution 7.6.7.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.6.7: Finding fluid force"><a tabindex="-1" href="#ex_fluid2" title="Copy heading and permalink for Example 7.6.7: Finding fluid force" aria-label="Copy heading and permalink for Example 7.6.7: Finding fluid force">🔗</a></div>
+</article>
+<article class="example example-like" id="ex_fluid3"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.11</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding fluid force.</span>
+</h2>
+<div class="para" id="ex_fluid3-2-1">Find the total fluid force on a car door submerged up to the bottom of its window in water, where the car door is a rectangle <span class="quantity">40 in</span> long and <span class="quantity">27 in</span> high (based on the dimensions of a 2005 Fiat Grande Punto.)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex_fluid3-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex_fluid3-3-1">
+<div class="para">The car door, as a rectangle, is drawn in <a href="sec_fluid_force.html#fig_fluid3" class="xref" data-knowl="./knowl/xref/fig_fluid3.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.12">Figure 7.6.12</a>. Its length is <span class="process-math">\(10/3\)</span> ft and its height is <span class="quantity">2.25 ft</span>. We adopt the convention that the top of the door is at the surface of the water, both of which are at <span class="process-math">\(y=0\text{.}\)</span> Using the weight-density of water of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>, we have the total force as</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_fluid3.html" id="ex_fluid3-3-1-6">
+\begin{align*}
+F \amp =  \int_{-2.25}^0 62.4(-y)10/3\, dy\\
+\amp =   \int_{-2.25}^0 -208y\, dy\\
+\amp = -104y^2\Big|_{-2.25}^0\\
+\amp =  526.5 \,\text{lb}\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex_fluid3-3-2">Most adults would find it very difficult to apply over <span class="quantity">500 lb</span> of force to a car door while seated inside, making the door effectively impossible to open. This is counter-intuitive as most assume that the door would be relatively easy to open. The truth is that it is not, hence the survival tips mentioned at the beginning of this section.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid3-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig_fluid3"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_fluid3.svg" role="img" class="contained" alt="Graph of a perfectly rectangular car door submerged in water."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid3-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_fluid3-2-1-1">Graph of a perfectly rectangular car door submerged in water with the convention that the water level is at <span class="process-math">\(y=0\text{.}\)</span> The coordinate axes are labeled in terms of feet. The top of the rectangular door is <span class="process-math">\(40\)</span> inches or <span class="process-math">\(3.\overline{3}\)</span> feet long and perfectly coincides with the water level at <span class="process-math">\(y=0\text{.}\)</span> The leftmost upper corner of the rectangular door is labeled to be the point <span class="process-math">\((0,0)\text{,}\)</span> while the upper right corner is labeled by the point <span class="process-math">\((3.\overline{3},0)\text{.}\)</span> The leftmost bottom corner of the rectangular door is labeled to be the point <span class="process-math">\((0,-2.25)\text{,}\)</span> while the upper right corner is labeled by the point <span class="process-math">\((3.\overline{3},-2.25)\text{.}\)</span> The graph also contains an arbitrarily chosen thin slice of the door, which spans the horizontal length of the rectangular door. The red coloured thin slice occurs at the level <span class="process-math">\(y\text{,}\)</span> which is an arbitrarily chosen value between <span class="process-math">\(y = -2.25\)</span> which marks the distance from the water level and the bottom of the door and <span class="process-math">\(y = 0\)</span> which marks the top of the door. The distance between the water level and the thin horizontal slice will be given by <span class="process-math">\(d(y)=-y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid3-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Sketching a submerged car door in <a href="sec_fluid_force.html#ex_fluid3" class="xref" data-knowl="./knowl/xref/ex_fluid3.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.11: Finding fluid force">Example 7.6.11</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.12"><a tabindex="-1" href="#fig_fluid3" title="Copy heading and permalink for Figure 7.6.12" aria-label="Copy heading and permalink for Figure 7.6.12">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 7.6.11.1"><a tabindex="-1" href="#ex_fluid3-3" title="Copy heading and permalink for Solution 7.6.11.1" aria-label="Copy heading and permalink for Solution 7.6.11.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.6.11: Finding fluid force"><a tabindex="-1" href="#ex_fluid3" title="Copy heading and permalink for Example 7.6.11: Finding fluid force" aria-label="Copy heading and permalink for Example 7.6.11: Finding fluid force">🔗</a></div>
+</article>
+<article class="example example-like" id="ex_fluid4"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.13</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding fluid force.</span>
+</h2>
+<div class="para" id="ex_fluid4-2-1">An underwater observation tower is being built with circular viewing portholes enabling visitors to see underwater life. Each vertically oriented porthole is to have a <span class="quantity">3 ft</span> diameter whose center is to be located <span class="quantity">50 ft</span> underwater. Find the total fluid force exerted on each porthole. Also, compute the fluid force on a horizontally oriented porthole that is under <span class="quantity">50 ft</span> of water.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="fig_fluid4"><div class="image-box" style="width: 40%; margin-left: 30%; margin-right: 30%;">
+<img src="generated/latex-image/img_fluid4.svg" role="img" class="contained" alt="Graph of a circular underwater porthole."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid4-2-description" style="width: 200%; margin-left: -50%;">
+<div class="para" id="fig_fluid4-2-1-1">Graph of an underwater circular porthole with the convention that the water level is at <span class="process-math">\(y=50\text{.}\)</span> The circular porthole having a diameter of <span class="quantity">3 ft</span> is centered at the origin. The top of the circular porthole is at the point <span class="process-math">\((0,1.5)\text{,}\)</span> while the bottom is at the point <span class="process-math">\((0,-1.5)\text{.}\)</span> The leftmost point of the circle occurs at the point <span class="process-math">\((-1.5,0)\text{,}\)</span> whilet the rightmost point of the circle occurs at the point <span class="process-math">\((-1.5,0)\text{.}\)</span> The graph also contains an arbitrarily chosen thin slice of the circular porthole, which spans the horizontal length of the circle. The red-coloured thin slice occurs at the level <span class="process-math">\(y\text{,}\)</span> which is an arbitrarily chosen value between <span class="process-math">\(y = -1.5\)</span> which marks the bottom of the porthole and <span class="process-math">\(y = 1.5\)</span> which marks the top of the porthole. The distance between the water level and the thin horizontal slice is given by <span class="process-math">\(d(y)=50-y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid4-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Measuring the fluid force on an underwater porthole in <a href="sec_fluid_force.html#ex_fluid4" class="xref" data-knowl="./knowl/xref/ex_fluid4.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.13: Finding fluid force">Example 7.6.13</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.14"><a tabindex="-1" href="#fig_fluid4" title="Copy heading and permalink for Figure 7.6.14" aria-label="Copy heading and permalink for Figure 7.6.14">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details id="ex_fluid4-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex_fluid4-3-1">We place the center of the porthole at the origin, meaning the surface of the water is at <span class="process-math">\(y=50\)</span> and the depth function will be <span class="process-math">\(d(y)=50-y\text{;}\)</span> see <a href="sec_fluid_force.html#fig_fluid4" class="xref" data-knowl="./knowl/xref/fig_fluid4.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.14">Figure 7.6.14</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="ex_fluid4-3-2">
+<div class="para">The equation of a circle with a radius of 1.5 is <span class="process-math">\(x^2+y^2=2.25\text{;}\)</span> solving for <span class="process-math">\(x\)</span> we have <span class="process-math">\(x=\pm \sqrt{2.25-y^2}\text{,}\)</span> where the positive square root corresponds to the right side of the circle and the negative square root corresponds to the left side of the circle. Thus the length function at depth <span class="process-math">\(y\)</span> is <span class="process-math">\(\ell(y) = 2\sqrt{2.25-y^2}\text{.}\)</span> Integrating on <span class="process-math">\([-1.5,1.5]\)</span> we have:</div>
+<div class="displaymath process-math" id="ex_fluid4-3-2-7">
+\begin{align*}
+F     \amp = 62.4\int_{-1.5}^{1.5} 2(50-y)\sqrt{2.25-y^2}\, dy\\
+\amp = 62.4\int_{-1.5}^{1.5} \big(100\sqrt{2.25-y^2} - 2y\sqrt{2.25-y^2}\big)\, dy\\
+\amp = 6240\int_{-1.5}^{1.5} \big(\sqrt{2.25-y^2}\big)\, dy - 62.4\int_{-1.5}^{1.5} \big(2y\sqrt{2.25-y^2}\big)\, dy\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex_fluid4-3-3">The second integral above can be evaluated using substitution. Let <span class="process-math">\(u=2.25-y^2\)</span> with <span class="process-math">\(du = -2y\,dy\text{.}\)</span> The new bounds are: <span class="process-math">\(u(-1.5)=0\)</span> and <span class="process-math">\(u(1.5)=0\text{;}\)</span> the new integral will integrate from <span class="process-math">\(u=0\)</span> to <span class="process-math">\(u=0\text{,}\)</span> hence the integral is 0.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex_fluid4-3-4">The first integral above finds the area of half a circle of radius 1.5, thus the first integral evaluates to <span class="process-math">\(6240\cdot\pi\cdot1.5^2/2 = 22,054\text{.}\)</span> Thus the total fluid force on a vertically oriented porthole is <span class="quantity">22,054 lb</span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="ex_fluid4-3-5">
+<div class="para">Finding the force on a horizontally oriented porthole is more straightforward:</div>
+<div class="displaymath process-math" id="ex_fluid4-3-5-1">
+\begin{equation*}
+F = \text{Pressure} \times\text{Area}  = 62.4\cdot50\times \pi\cdot1.5^2 = 22,054\, \text{lb}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex_fluid4-3-6">That these two forces are equal is not coincidental; it turns out that the fluid force applied to a vertically oriented circle whose center is at depth <span class="process-math">\(d\)</span> is the same as force applied to a horizontally oriented circle at depth <span class="process-math">\(d\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.6.13.1"><a tabindex="-1" href="#ex_fluid4-3" title="Copy heading and permalink for Solution 7.6.13.1" aria-label="Copy heading and permalink for Solution 7.6.13.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.6.13: Finding fluid force"><a tabindex="-1" href="#ex_fluid4" title="Copy heading and permalink for Example 7.6.13: Finding fluid force" aria-label="Copy heading and permalink for Example 7.6.13: Finding fluid force">🔗</a></div>
+</article>
+<div class="para" id="sec_fluid_force-22">We end this chapter with a reminder of the true skills meant to be developed here. We are not truly concerned with an ability to find fluid forces or the volumes of solids of revolution. Work done by a variable force is important, though measuring the work done in pulling a rope up a cliff is probably not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-22" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="sec_fluid_force-23">What we are actually concerned with is the ability to solve certain problems by first approximating the solution, then refining the approximation, then recognizing if/when this refining process results in a definite integral through a limit. Knowing the formulas found inside the special boxes within this chapter is beneficial as it helps solve problems found in the exercises, and other mathematical skills are strengthened by properly applying these formulas. However, more importantly, understand how each of these formulas was constructed. Each is the result of a summation of approximations; each summation was a Riemann sum, allowing us to take a limit and find the exact answer through a definite integral.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec_fluid_force-23" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<section class="exercises" id="sec_fluid_force-24">
+<h2 class="heading hide-type">
+<span class="type">Exercises</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Exercises</span>
+</h2>
+<article class="subexercises" id="TaC-fluid-force"><h3 class="heading"><span class="title">Terms and Concepts</span></h3>
+<article class="exercise exercise-like" id="TaC-fluid-force-1"><h4 class="heading"><span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="para" id="TaC-fluid-force-1-1-1">State in your own words Pascal’s Principle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#TaC-fluid-force-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.1"><a tabindex="-1" href="#TaC-fluid-force-1" title="Copy heading and permalink for Exercise 7.6.1" aria-label="Copy heading and permalink for Exercise 7.6.1">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="TaC-fluid-force-2"><h4 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="para" id="TaC-fluid-force-2-1-1">State in your own words how pressure is different from force.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#TaC-fluid-force-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.2"><a tabindex="-1" href="#TaC-fluid-force-2" title="Copy heading and permalink for Exercise 7.6.2" aria-label="Copy heading and permalink for Exercise 7.6.2">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subexercises: Terms and Concepts"><a tabindex="-1" href="#TaC-fluid-force" title="Copy heading and permalink for Subexercises: Terms and Concepts" aria-label="Copy heading and permalink for Subexercises: Terms and Concepts">🔗</a></div>
+</article>
+<article class="subexercises" id="sec_fluid_force-24-2"><h3 class="heading"><span class="title">Problems</span></h3>
+<div class="exercisegroup" id="exset-fluid-force-plate">
+<h4 class="heading"><span class="title">Exercise Group.</span></h4>
+<div class="introduction" id="exset-fluid-force-plate-1">
+<div class="para" id="exset-fluid-force-plate-1-1">Find the fluid force exerted on the given plate, submerged in water with a weight density of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#exset-fluid-force-plate-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="exercisegroup-exercises cols2 multicolumn">
+<article class="exercise exercise-like" id="ex-fluid-force-plate-1"><h5 class="heading"><span class="codenumber">3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X.svg" role="img" class="contained" alt="Illustration of a submerged square plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-1-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-1-1-1-1-1">Image of a submerged square plate having a side length of <span class="quantity">2 ft</span>. The top side of the square is parallel to the water level and lies <span class="quantity">1 ft</span> below the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.3"><a tabindex="-1" href="#ex-fluid-force-plate-1" title="Copy heading and permalink for Exercise 7.6.3" aria-label="Copy heading and permalink for Exercise 7.6.3">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-2"><h5 class="heading"><span class="codenumber">4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X1.svg" role="img" class="contained" alt="Illustration of a submerged rectangular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-2-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-2-1-1-1-1">Image of a submerged rectangular plate. The rectangle has a horizontal length of <span class="quantity">1 ft</span> and a veritcal length of <span class="quantity">2 ft</span>. The shorter side of the rectangle is the top of the plate and is parallel to the water level and lies <span class="quantity">1 ft</span> below the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.4"><a tabindex="-1" href="#ex-fluid-force-plate-2" title="Copy heading and permalink for Exercise 7.6.4" aria-label="Copy heading and permalink for Exercise 7.6.4">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-3"><h5 class="heading"><span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X2.svg" role="img" class="contained" alt="Illustration of a submerged triangular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-3-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-3-1-1-1-1">Image of a submerged plate in the shape of an isosceles triangle. The bottom of the triangle has a horizontal length of <span class="quantity">4 ft</span>. The distance from the bottom of the triangle to the vertex which is the nearest point on the plate to the water level is <span class="quantity">6 ft</span>, which is the height of the triangle. This vertex is the top of the plate and lies <span class="quantity">5 ft</span> below the water level. The remaining two sides of the triangle have equal but unmarked lengths and connect the vertex to the base of the triangular plate.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.5"><a tabindex="-1" href="#ex-fluid-force-plate-3" title="Copy heading and permalink for Exercise 7.6.5" aria-label="Copy heading and permalink for Exercise 7.6.5">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-4"><h5 class="heading"><span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X3.svg" role="img" class="contained" alt="Illustration of a submerged triangular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-4-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-4-1-1-1-1">Image of a submerged plate in the shape of an isosceles triangle. The top of the triangle has a horizontal length of <span class="quantity">4 ft</span>. The distance from the top of the triangle to the vertex which is the lowest point below the water level on the plate is <span class="quantity">6 ft</span>, which is the height of the triangle. This top side of the plate having a horizontal length of <span class="quantity">4 ft</span> lies <span class="quantity">5 ft</span> below the water level. The remaining two sides of the triangle have equal but unmarked lengths and connect the vertex to the top of the triangular plate.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-4-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.6"><a tabindex="-1" href="#ex-fluid-force-plate-4" title="Copy heading and permalink for Exercise 7.6.6" aria-label="Copy heading and permalink for Exercise 7.6.6">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-5"><h5 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X4.svg" role="img" class="contained" alt="Illustration of a submerged circular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-5-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-5-1-1-1-1">Image of a submerged circular plate with a radius of <span class="quantity">2 ft</span>. The center of the circular plate lies <span class="quantity">5 ft</span> below the water level. The uppermost part of the circular plate lies <span class="quantity">3 ft</span> below the water level, and the lowest part lies <span class="quantity">7 ft</span> below the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-5-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.7"><a tabindex="-1" href="#ex-fluid-force-plate-5" title="Copy heading and permalink for Exercise 7.6.7" aria-label="Copy heading and permalink for Exercise 7.6.7">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-6"><h5 class="heading"><span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X5.svg" role="img" class="contained" alt="Illustration of a submerged circular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-6-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-6-1-1-1-1">Image of a submerged circular plate with a radius of <span class="quantity">4 ft</span>. The center of the circular plate lies <span class="quantity">5 ft</span> below the water level. The uppermost part of the circular plate lies <span class="quantity">1 ft</span> below the water level, and the lowest part lies <span class="quantity">9 ft</span> below the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-6-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.8"><a tabindex="-1" href="#ex-fluid-force-plate-6" title="Copy heading and permalink for Exercise 7.6.8" aria-label="Copy heading and permalink for Exercise 7.6.8">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-7"><h5 class="heading"><span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X6.svg" role="img" class="contained" alt="Illustration of a submerged rectangular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-7-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-7-1-1-1-1">Image of a submerged rectangular plate with a horizontal length of <span class="quantity">4 ft</span> and a height of <span class="quantity">2 ft</span>. The horizontal line through the middle of the plate lies <span class="quantity">5 ft</span> below the water level. The uppermost edge of the rectangular plate having a length of <span class="quantity">4 ft</span> lies <span class="quantity">4 ft</span> below the water level, and the lowest edge lies <span class="quantity">6 ft</span> below the water level. Both the top and bottom edges lie parallel to the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-7-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.9"><a tabindex="-1" href="#ex-fluid-force-plate-7" title="Copy heading and permalink for Exercise 7.6.9" aria-label="Copy heading and permalink for Exercise 7.6.9">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-8"><h5 class="heading"><span class="codenumber">10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X7.svg" role="img" class="contained" alt="Illustration of a submerged rectangular plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-8-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-8-1-1-1-1">Image of a submerged rectangular plate with a horizontal length of <span class="quantity">2 ft</span> and a height of <span class="quantity">4 ft</span>. The horizontal line through the middle of the plate lies <span class="quantity">5 ft</span> below the water level. The uppermost edge of the rectangular plate having a length of <span class="quantity">2 ft</span> lies <span class="quantity">3 ft</span> below the water level, and the lowest edge lies <span class="quantity">7 ft</span> below the water level. Both the top and bottom edges lie parallel to the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-8-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.10"><a tabindex="-1" href="#ex-fluid-force-plate-8" title="Copy heading and permalink for Exercise 7.6.10" aria-label="Copy heading and permalink for Exercise 7.6.10">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-9"><h5 class="heading"><span class="codenumber">11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X8.svg" role="img" class="contained" alt="Illustration of a submerged rotated square plate."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-9-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-9-1-1-1-1">Image of a submerged rotated square plate with a side length of <span class="quantity">2 ft</span>. The square is rotated such that one of its vertices is the uppermost point of the plate, while the opposite vertex lying directly below the uppermost vertex is the lowest point of the plate. The uppermost vertex of the square plate lies <span class="quantity">1 ft</span> below the water level.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-9-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.11"><a tabindex="-1" href="#ex-fluid-force-plate-9" title="Copy heading and permalink for Exercise 7.6.11" aria-label="Copy heading and permalink for Exercise 7.6.11">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-plate-10"><h5 class="heading"><span class="codenumber">12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X9.svg" role="img" class="contained" alt="Illustration of a submerged plate in the shape of an equilateral right triangle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-plate-10-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-plate-10-1-1-1-1">Image of a submerged plate in the shape of an equilateral right triangle. The right angle occurs at the bottom left part of the triangle. The two edges connected to the right angle lie parallel and perpendicular to the water level, and both have a side length of <span class="quantity">2 ft</span>. The edge that is perpendicular to the water level extends up from the right angle for <span class="quantity">2 ft</span>, until reaching the uppermost vertex of the triangle. This uppermost vertex lies <span class="quantity">1 ft</span> below the water level. The edge that is connected to the right angle and parallel to the water level extends to the right of the right angle for a distance of <span class="quantity">2 ft</span>, until reaching the rightmost vertex of the triangle. The rightmost and uppermost vertices are then connected by an edge, which completes the equilateral right triangle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-plate-10-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.12"><a tabindex="-1" href="#ex-fluid-force-plate-10" title="Copy heading and permalink for Exercise 7.6.12" aria-label="Copy heading and permalink for Exercise 7.6.12">🔗</a></div>
+</article>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise Group 3–12"><a tabindex="-1" href="#exset-fluid-force-plate" title="Copy heading and permalink for Exercise Group 3–12" aria-label="Copy heading and permalink for Exercise Group 3–12">🔗</a></div>
+</div>
+<div class="exercisegroup" id="exset-fluid-force-container">
+<h4 class="heading"><span class="title">Exercise Group.</span></h4>
+<div class="introduction" id="exset-fluid-force-container-1">
+<div class="para" id="exset-fluid-force-container-1-1">The side of a container is pictured. Find the fluid force exerted on this plate when the container is full of:<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#exset-fluid-force-container-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="exset-fluid-force-container-1-2">
+<ol class="decimal" id="exset-fluid-force-container-1-2-1">
+<li id="exset-fluid-force-container-1-2-1-1">
+<div class="para" id="exset-fluid-force-container-1-2-1-1-1">water, with a weight density of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>, and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#exset-fluid-force-container-1-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#exset-fluid-force-container-1-2-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="exset-fluid-force-container-1-2-1-2">
+<div class="para" id="exset-fluid-force-container-1-2-1-2-1">concrete, with a weight density of <span class="quantity">150 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#exset-fluid-force-container-1-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#exset-fluid-force-container-1-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#exset-fluid-force-container-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="exercisegroup-exercises cols2 multicolumn">
+<article class="exercise exercise-like" id="ex-fluid-force-container-1"><h5 class="heading"><span class="codenumber">13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X10.svg" role="img" class="contained" alt="Illustration of a rectangular container."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-1-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-1-1-1-1-1">Image of a rectangular container having horizontal length of <span class="quantity">3 ft</span> and a vertical height measurement of <span class="quantity">5 ft</span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.13"><a tabindex="-1" href="#ex-fluid-force-container-1" title="Copy heading and permalink for Exercise 7.6.13" aria-label="Copy heading and permalink for Exercise 7.6.13">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-container-2"><h5 class="heading"><span class="codenumber">14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X11.svg" role="img" class="contained" alt="Illustration of a container made with a parabola and a line."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-2-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-2-1-1-1-1">Image of a container that is the combination of the parabola <span class="process-math">\(y=x^2\)</span> and a horizontal line having a length of <span class="quantity">4 ft</span>. The parabola is drawn such that the two sides of the parabola end when the horizontal distance between them measures <span class="quantity">4 ft</span>, from which they are connected by the horizontal line. The height, measured from the base of the parabola to the horizontal line measures <span class="quantity">4 ft</span>. A horizontal line which stretches from the left side of the container to the right side would lie entirely between the parabola given by <span class="process-math">\(y=x^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.14"><a tabindex="-1" href="#ex-fluid-force-container-2" title="Copy heading and permalink for Exercise 7.6.14" aria-label="Copy heading and permalink for Exercise 7.6.14">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-container-3"><h5 class="heading"><span class="codenumber">15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X12.svg" role="img" class="contained" alt="Illustration of a container made with a parabola and a line."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-3-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-3-1-1-1-1">Image of a container that is the combination of the parabola <span class="process-math">\(y=4-x^2\)</span> and a horizontal line having a length of <span class="quantity">4 ft</span>. The upsidedown parabola is drawn such that two sides of the parabola end when the horizontal distance between them measures <span class="quantity">4 ft</span>, from which they are connected by the horizontal line. The height, measured from the top of the parabola to the horizontal line which makes up the base of the container measures <span class="quantity">4 ft</span>. A horizontal line which stretches from the left side of the container to the right side would lie entirely between the parabola given by <span class="process-math">\(y=4-x^2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-3-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.15"><a tabindex="-1" href="#ex-fluid-force-container-3" title="Copy heading and permalink for Exercise 7.6.15" aria-label="Copy heading and permalink for Exercise 7.6.15">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-container-4"><h5 class="heading"><span class="codenumber">16<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X13.svg" role="img" class="contained" alt="Illustration of a container in the shape of a semicircle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-4-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-4-1-1-1-1">Image of a container in the shape of a semicircle having a radius of <span class="quantity">1 ft</span> that is the combination of the equation <span class="process-math">\(y=-\sqrt{1-x^2}\)</span> and a horizontal line having a length of <span class="quantity">2 ft</span>. The circular arc coming from the equation <span class="process-math">\(y=-\sqrt{1-x^2}\)</span> makes up the base of the container and is plotted for all <span class="process-math">\(x\)</span> in the domain of <span class="process-math">\(y=-\sqrt{1-x^2}\text{.}\)</span> Connecting the two vertices of the circular arc is the horizontal line having a length of <span class="quantity">2 ft</span> which makes up the top of the container. A horizontal line which stretches from the left side of the container to the right side would lie entirely between the circular arc given by <span class="process-math">\(y=-\sqrt{1-x^2}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-4-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.16"><a tabindex="-1" href="#ex-fluid-force-container-4" title="Copy heading and permalink for Exercise 7.6.16" aria-label="Copy heading and permalink for Exercise 7.6.16">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-container-5"><h5 class="heading"><span class="codenumber">17<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X14.svg" role="img" class="contained" alt="Illustration of a container in the shape of a semicircle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-5-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-5-1-1-1-1">Image of a container in the shape of a semicircle having a radius of <span class="quantity">1 ft</span> that is the combination of the equation <span class="process-math">\(y=\sqrt{1-x^2}\)</span> and a horizontal line having a length of <span class="quantity">2 ft</span>. The circular arc coming from the equation <span class="process-math">\(y=\sqrt{1-x^2}\)</span> makes up the top of the container and is plotted for all <span class="process-math">\(x\)</span> in the domain of <span class="process-math">\(y=\sqrt{1-x^2}\text{.}\)</span> Connecting the two vertices of the circular arc is the horizontal line having a length of <span class="quantity">2 ft</span> which makes up the bottom part of the container. A horizontal line which stretches from the left side of the container to the right side would lie entirely between the circular arc given by <span class="process-math">\(y=\sqrt{1-x^2}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-5-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.17"><a tabindex="-1" href="#ex-fluid-force-container-5" title="Copy heading and permalink for Exercise 7.6.17" aria-label="Copy heading and permalink for Exercise 7.6.17">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-container-6"><h5 class="heading"><span class="codenumber">18<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h5>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<img src="generated/latex-image/img_fluid4X15.svg" role="img" class="contained" alt="Illustration of a container in the shape of a semicircle."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="ex-fluid-force-container-6-1-1-description" style="width: 133.33%; margin-left: -16.67%;">
+<div class="para" id="ex-fluid-force-container-6-1-1-1-1">Image of a container in the shape of a semicircle having a radius of <span class="quantity">3 ft</span> that is the combination of the equation <span class="process-math">\(y=-\sqrt{9-x^2}\)</span> and a horizontal line having a length of <span class="quantity">6 ft</span>. The circular arc coming from the equation <span class="process-math">\(y=-\sqrt{9-x^2}\)</span> makes up the top of the container and is plotted for all <span class="process-math">\(x\)</span> in the domain of <span class="process-math">\(y=-\sqrt{9-x^2}\text{.}\)</span> Connecting the two vertices of the circular arc is the horizontal line having a length of <span class="quantity">6 ft</span> which makes up the bottom part of the container. A horizontal line which stretches from the left side of the container to the right side would lie entirely between the circular arc given by <span class="process-math">\(y=-\sqrt{9-x^2}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-container-6-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.18"><a tabindex="-1" href="#ex-fluid-force-container-6" title="Copy heading and permalink for Exercise 7.6.18" aria-label="Copy heading and permalink for Exercise 7.6.18">🔗</a></div>
+</article>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise Group 13–18"><a tabindex="-1" href="#exset-fluid-force-container" title="Copy heading and permalink for Exercise Group 13–18" aria-label="Copy heading and permalink for Exercise Group 13–18">🔗</a></div>
+</div>
+<article class="exercise exercise-like" id="ex-fluid-force-depth-1"><h4 class="heading"><span class="codenumber">19<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="para" id="ex-fluid-force-depth-1-1-1">How deep must the center of a vertically oriented circular plate with a radius of <span class="quantity">1 ft</span> be submerged in water, with a weight density of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>, for the fluid force on the plate to reach <span class="quantity">1,000 lb</span>?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-depth-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.19"><a tabindex="-1" href="#ex-fluid-force-depth-1" title="Copy heading and permalink for Exercise 7.6.19" aria-label="Copy heading and permalink for Exercise 7.6.19">🔗</a></div>
+</article>
+<article class="exercise exercise-like" id="ex-fluid-force-depth-2"><h4 class="heading"><span class="codenumber">20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="para" id="ex-fluid-force-depth-2-1-1">How deep must the center of a vertically oriented square plate with a side length of <span class="quantity">2 ft</span> be submerged in water, with a weight density of <span class="quantity">62.4 <sup>lb</sup>⁄<sub>ft<sup>3</sup></sub></span>, for the fluid force on the plate to reach 1,000 lb?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-fluid-force-depth-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Exercise 7.6.20"><a tabindex="-1" href="#ex-fluid-force-depth-2" title="Copy heading and permalink for Exercise 7.6.20" aria-label="Copy heading and permalink for Exercise 7.6.20">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Subexercises: Problems"><a tabindex="-1" href="#sec_fluid_force-24-2" title="Copy heading and permalink for Subexercises: Problems" aria-label="Copy heading and permalink for Subexercises: Problems">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Exercises 7.6"><a tabindex="-1" href="#sec_fluid_force-24" title="Copy heading and permalink for Exercises 7.6" aria-label="Copy heading and permalink for Exercises 7.6">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 7.6: Fluid Forces"><a tabindex="-1" href="#sec_fluid_force" title="Copy heading and permalink for Section 7.6: Fluid Forces" aria-label="Copy heading and permalink for Section 7.6: Fluid Forces">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="sec_work.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="chapter_differential_equations.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
+</div>
+</body>
+</html>

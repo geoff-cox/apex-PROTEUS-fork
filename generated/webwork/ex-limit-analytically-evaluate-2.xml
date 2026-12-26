@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-analytically-evaluate-2" assembly-id="ex-limit-analytically-evaluate-2">
+  <static seed="36">
+    <statement><p><m>\lim\limits_{x\to\pi}{\left(\frac{x-9}{x-2}\right)^{8}}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left(\frac{\pi -9}{\pi -2}\right)^{8}</m>
+      </p>
+    </answer>
+    <solution><p><me>\begin{aligned}
+\lim\limits_{x\to\pi}{\left(\frac{x-9}{x-2}\right)^{8}}\amp=\left(\lim\limits_{x\to\pi}\frac{x- 9}{x- 2}\right)^{8}\\
+\amp=\left(\frac{\lim\limits_{x\to\pi}(x- 9)}{\lim\limits_{x\to\pi}(x- 2)}\right)^{8}\\
+\amp=\left(\frac{\lim\limits_{x\to\pi}x-\lim\limits_{x\to\pi}9}{\lim\limits_{x\to\pi}x-\lim\limits_{x\to\pi}2}\right)^{8}\\
+\amp={\left(\frac{\pi -9}{\pi -2}\right)^{8}}
+\end{aligned}</me></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_3_20.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+($b,$c) = random_subset(2,-9..-1,1..9);
+$n=random(3,9,1);
+if($envir{problemSeed}==1){$b=3;$c=5;$n=7};
+$f=Formula("((x-$b)/(x-$c))^($n)")->reduce;
+$L=$f->substitute(x=>Formula("pi"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit.
+
+[`\lim\limits_{x\to\pi}[$f]`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*.')@]**
+
+[_]{$L}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+
+[```
+\begin{aligned}
+\lim\limits_{x\to\pi}[$f]\amp=\left(\lim\limits_{x\to\pi}\frac{x- [$b]}{x- [$c]}\right)^{[$n]}\\
+\amp=\left(\frac{\lim\limits_{x\to\pi}(x- [$b])}{\lim\limits_{x\to\pi}(x- [$c])}\right)^{[$n]}\\
+\amp=\left(\frac{\lim\limits_{x\to\pi}x-\lim\limits_{x\to\pi}[$b]}{\lim\limits_{x\to\pi}x-\lim\limits_{x\to\pi}[$c]}\right)^{[$n]}\\
+\amp=[$L]
+\end{aligned}
+```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

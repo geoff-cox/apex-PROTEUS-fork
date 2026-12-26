@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-deriv-basic-7" assembly-id="TaC-deriv-basic-7">
+  <static seed="164">
+    <statement><p>Give an example of a function where <m>\fp(x) \neq 0</m> and <m>\fpp(x) = 0\text{.}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>17x-205</m>
+      </p>
+    </answer>
+    <solution><p>One answer is <m>f(x) = 17x-205\text{.}</m> Any linear function with nonzero slope will do.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_3_7.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$ans=Compute("17x-205");
+$ev=$ans->cmp(checker=>sub{my($correct,$student,$self )=@_;
+  return 0 if ($student->D('x') == Formula("0"));
+  return 0 unless ($student->D('x')->D('x') == Formula("0"));
+  return 1;
+});
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give an example of a function where [`\fp(x) \neq 0`] and [`\fpp(x) = 0\text{.}`]
+
+[@KeyboardInstructions('Enter the formula for the function _without_ the "[`f(x)=`]".')@]**
+
+[_]{$ev}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+One answer is [`f(x) = 17x-205\text{.}`] Any linear function with nonzero slope will do.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

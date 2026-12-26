@@ -1,0 +1,120 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.10)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('pound per foot squared'=>{});
+Context()->strings->add(
+  'pound per square foot' => {alias=>'pound per foot squared'},
+  'pound per foot per foot' => {alias=>'pound per foot squared'},
+  'lb per foot squared' => {alias=>'pound per foot squared'},
+  'lb per square foot' => {alias=>'pound per foot squared'},
+  'lb per foot per foot' => {alias=>'pound per foot squared'},
+  'pound per ft^2' => {alias=>'pound per foot squared'},
+  'pound per ft per ft' => {alias=>'pound per foot squared'},
+  'lb per ft^2' => {alias=>'pound per foot squared'},
+  'lb per ft per ft' => {alias=>'pound per foot squared'},
+  'pound / foot squared' => {alias=>'pound per foot squared'},
+  'pound / square foot' => {alias=>'pound per foot squared'},
+  'pound / foot / foot' => {alias=>'pound per foot squared'},
+  'lb / foot squared' => {alias=>'pound per foot squared'},
+  'lb / square foot' => {alias=>'pound per foot squared'},
+  'lb / foot / foot' => {alias=>'pound per foot squared'},
+  'pound / ft^2' => {alias=>'pound per foot squared'},
+  'pound / ft / ft' => {alias=>'pound per foot squared'},
+  'lb / ft^2' => {alias=>'pound per foot squared'},
+  'lb / ft / ft' => {alias=>'pound per foot squared'},
+  'pound/foot squared' => {alias=>'pound per foot squared'},
+  'pound/square foot' => {alias=>'pound per foot squared'},
+  'pound/foot/foot' => {alias=>'pound per foot squared'},
+  'lb/foot squared' => {alias=>'pound per foot squared'},
+  'lb/square foot' => {alias=>'pound per foot squared'},
+  'lb/foot/foot' => {alias=>'pound per foot squared'},
+  'pound/ft^2' => {alias=>'pound per foot squared'},
+  'pound/ft/ft' => {alias=>'pound per foot squared'},
+  'lb/ft^2' => {alias=>'pound per foot squared'},
+  'lb/ft/ft' => {alias=>'pound per foot squared'},
+  'pounds per square foot' => {alias=>'pound per foot squared'},
+  'pounds per foot per foot' => {alias=>'pound per foot squared'},
+  'pounds per ft^2' => {alias=>'pound per foot squared'},
+  'pounds per ft per ft' => {alias=>'pound per foot squared'},
+  'pounds / foot squared' => {alias=>'pound per foot squared'},
+  'pounds / square foot' => {alias=>'pound per foot squared'},
+  'pounds / foot / foot' => {alias=>'pound per foot squared'},
+  'pounds / ft^2' => {alias=>'pound per foot squared'},
+  'pounds / ft / ft' => {alias=>'pound per foot squared'},
+  'pounds/foot squared' => {alias=>'pound per foot squared'},
+  'pounds/square foot' => {alias=>'pound per foot squared'},
+  'pounds/foot/foot' => {alias=>'pound per foot squared'},
+  'pounds/ft^2' => {alias=>'pound per foot squared'},
+  'pounds/ft/ft' => {alias=>'pound per foot squared'},
+  'lbs per foot squared' => {alias=>'pound per foot squared'},
+  'lbs per square foot' => {alias=>'pound per foot squared'},
+  'lbs per foot per foot' => {alias=>'pound per foot squared'},
+  'lbs per ft^2' => {alias=>'pound per foot squared'},
+  'lbs per ft per ft' => {alias=>'pound per foot squared'},
+  'lbs / foot squared' => {alias=>'pound per foot squared'},
+  'lbs / square foot' => {alias=>'pound per foot squared'},
+  'lbs / foot / foot' => {alias=>'pound per foot squared'},
+  'lbs / ft^2' => {alias=>'pound per foot squared'},
+  'lbs / ft / ft' => {alias=>'pound per foot squared'},
+  'lbs/foot squared' => {alias=>'pound per foot squared'},
+  'lbs/square foot' => {alias=>'pound per foot squared'},
+  'lbs/foot/foot' => {alias=>'pound per foot squared'},
+  'lbs/ft^2' => {alias=>'pound per foot squared'},
+  'lbs/ft/ft' => {alias=>'pound per foot squared'},
+);
+$ans=Compute("pound per foot squared");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Let [`f(x)`] be a function measured in pounds (lb), where [`x`] is measured in feet (ft). What are the units of [`\fpp(x)\text{?}`]
+
+[_]{$ans}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

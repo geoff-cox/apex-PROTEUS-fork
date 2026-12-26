@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-graph-5" assembly-id="ex-area-between-graph-5">
+  <static seed="993">
+    <statement><p>Between <m>y=\sin(4x)</m> and <m>y=\sec^2(x)\text{,}</m> for <m>0\leq x\leq \pi/4\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-area-between-graph-5-image-1" width="100%">
+<shortdescription>Graph of the region enclosed by the two functions between x=0 and x=pi/4.</shortdescription>
+</image>
+</statement>
+    <answer>
+      <p>
+        <m>0.5</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = Compute("0");
+$x1 = Compute("pi/4");
+$f = Formula("sec(x)^2");
+$g = Formula("sin(4x)");
+$F = Formula("tan(x)");
+$G = Formula("-cos(4x)/4");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+xtick=\empty,
+extra x ticks={0.785,0.392},
+extra x tick labels={\(\pi/4\),\(\pi/8\)},
+ytick={-1,1,2,3},
+ymin=-.5,ymax=2.2,
+xmin=-.1,xmax=1
+]
+
+\addplot [name path=A,firstcurvestyle,domain=-.1:.9,samples=60] {sin(deg(4*x))} node [shift={(-65pt,40pt)} ,black] { \(y=\sin(4x) \)};
+\addplot [name path=B,firstcurvestyle,domain=-.1:.9,samples=60] {sec(deg(x))^2} node [shift={(-60pt,-40pt)} ,black] { \(y=\sec^2(x)\)};
+
+\addplot [firstcurvestyle,areastyle] fill between [of=A and B,soft clip={domain=0:pi/4}];
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the shaded region in the given graph.
+
+Between [`y=\sin(4x)`] and [`y=\sec^2(x)\text{,}`] for [`0\leq x\leq \pi/4\text{.}`]
+
+[_]{$area}{10}
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the two functions between x=0 and x=pi/4.")@]*  <<
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,81 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.39)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f = Formula("sin(x) + cos(x)");
+$inflecs = List(Compute("-pi/4"),Compute("3pi/4"));
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-pi,-pi/4]"),Interval("[3pi/4,pi)"));
+$dn = List(Interval("[-pi/4,3pi/4]"));
+$crit = List(Compute("-3pi/4"),Compute("pi/4"));
+$max = List(Compute("pi/4"));
+$min = List(Compute("-3pi/4"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given. Find the critical points of [`f`] and use the Second Derivative Test, when possible, to determine the relative extrema. (Note: these are the same functions as in Exercises[$NBSP]*15[$NDASH]*28.)
+
+[`f(x)=[$f]`] on [`(-\pi,\pi)`]
+
+[@KeyboardInstructions('Enter the critical points, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

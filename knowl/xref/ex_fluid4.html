@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.13</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding fluid force.</span>
+</h2>
+<div class="para">An underwater observation tower is being built with circular viewing portholes enabling visitors to see underwater life. Each vertically oriented porthole is to have a <span class="quantity">3 ft</span> diameter whose center is to be located <span class="quantity">50 ft</span> underwater. Find the total fluid force exerted on each porthole. Also, compute the fluid force on a horizontally oriented porthole that is under <span class="quantity">50 ft</span> of water.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like"><div class="image-box" style="width: 40%; margin-left: 30%; margin-right: 30%;">
+<img src="generated/latex-image/img_fluid4.svg" role="img" class="contained" alt="Graph of a circular underwater porthole."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_fluid4-2-description" style="width: 200%; margin-left: -50%;">
+<div class="para" id="fig_fluid4-2-1-1">Graph of an underwater circular porthole with the convention that the water level is at <span class="process-math">\(y=50\text{.}\)</span> The circular porthole having a diameter of <span class="quantity">3 ft</span> is centered at the origin. The top of the circular porthole is at the point <span class="process-math">\((0,1.5)\text{,}\)</span> while the bottom is at the point <span class="process-math">\((0,-1.5)\text{.}\)</span> The leftmost point of the circle occurs at the point <span class="process-math">\((-1.5,0)\text{,}\)</span> whilet the rightmost point of the circle occurs at the point <span class="process-math">\((-1.5,0)\text{.}\)</span> The graph also contains an arbitrarily chosen thin slice of the circular porthole, which spans the horizontal length of the circle. The red-coloured thin slice occurs at the level <span class="process-math">\(y\text{,}\)</span> which is an arbitrarily chosen value between <span class="process-math">\(y = -1.5\)</span> which marks the bottom of the porthole and <span class="process-math">\(y = 1.5\)</span> which marks the top of the porthole. The distance between the water level and the thin horizontal slice is given by <span class="process-math">\(d(y)=50-y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_fluid4-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.6.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Measuring the fluid force on an underwater porthole in <a href="sec_fluid_force.html#ex_fluid4" class="xref" data-knowl="./knowl/xref/ex_fluid4.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.6.13: Finding fluid force">Example 7.6.13</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.6.14"><a tabindex="-1" href="#fig_fluid4" title="Copy heading and permalink for Figure 7.6.14" aria-label="Copy heading and permalink for Figure 7.6.14">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">We place the center of the porthole at the origin, meaning the surface of the water is at <span class="process-math">\(y=50\)</span> and the depth function will be <span class="process-math">\(d(y)=50-y\text{;}\)</span> see <a href="sec_fluid_force.html#fig_fluid4" class="xref" data-knowl="./knowl/xref/fig_fluid4.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.6.14">Figure 7.6.14</a><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The equation of a circle with a radius of 1.5 is <span class="process-math">\(x^2+y^2=2.25\text{;}\)</span> solving for <span class="process-math">\(x\)</span> we have <span class="process-math">\(x=\pm \sqrt{2.25-y^2}\text{,}\)</span> where the positive square root corresponds to the right side of the circle and the negative square root corresponds to the left side of the circle. Thus the length function at depth <span class="process-math">\(y\)</span> is <span class="process-math">\(\ell(y) = 2\sqrt{2.25-y^2}\text{.}\)</span> Integrating on <span class="process-math">\([-1.5,1.5]\)</span> we have:</div>
+<div class="displaymath process-math">
+\begin{align*}
+F     \amp = 62.4\int_{-1.5}^{1.5} 2(50-y)\sqrt{2.25-y^2}\, dy\\
+\amp = 62.4\int_{-1.5}^{1.5} \big(100\sqrt{2.25-y^2} - 2y\sqrt{2.25-y^2}\big)\, dy\\
+\amp = 6240\int_{-1.5}^{1.5} \big(\sqrt{2.25-y^2}\big)\, dy - 62.4\int_{-1.5}^{1.5} \big(2y\sqrt{2.25-y^2}\big)\, dy\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The second integral above can be evaluated using substitution. Let <span class="process-math">\(u=2.25-y^2\)</span> with <span class="process-math">\(du = -2y\,dy\text{.}\)</span> The new bounds are: <span class="process-math">\(u(-1.5)=0\)</span> and <span class="process-math">\(u(1.5)=0\text{;}\)</span> the new integral will integrate from <span class="process-math">\(u=0\)</span> to <span class="process-math">\(u=0\text{,}\)</span> hence the integral is 0.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The first integral above finds the area of half a circle of radius 1.5, thus the first integral evaluates to <span class="process-math">\(6240\cdot\pi\cdot1.5^2/2 = 22,054\text{.}\)</span> Thus the total fluid force on a vertically oriented porthole is <span class="quantity">22,054 lb</span>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Finding the force on a horizontally oriented porthole is more straightforward:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+F = \text{Pressure} \times\text{Area}  = 62.4\cdot50\times \pi\cdot1.5^2 = 22,054\, \text{lb}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">That these two forces are equal is not coincidental; it turns out that the fluid force applied to a vertically oriented circle whose center is at depth <span class="process-math">\(d\)</span> is the same as force applied to a horizontally oriented circle at depth <span class="process-math">\(d\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_fluid4-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.6.13.1"><a tabindex="-1" href="#ex_fluid4-3" title="Copy heading and permalink for Solution 7.6.13.1" aria-label="Copy heading and permalink for Solution 7.6.13.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.6.13: Finding fluid force"><a tabindex="-1" href="#ex_fluid4" title="Copy heading and permalink for Example 7.6.13: Finding fluid force" aria-label="Copy heading and permalink for Example 7.6.13: Finding fluid force">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_fluid_force.html#ex_fluid4">In Context</a></span>
+</body>
+</html>

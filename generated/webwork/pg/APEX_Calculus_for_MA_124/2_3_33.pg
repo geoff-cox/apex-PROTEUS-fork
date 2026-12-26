@@ -1,0 +1,82 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.33)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=non_zero_random(-3,3,1);
+do {$b=non_zero_random(-9,9,1)} until ($b != -3*$a**2);
+if($envir{problemSeed}==1){$a=1;$b=-1};
+Context("Fraction");
+$f=Formula("x^3+$b x")->reduce;
+$k=$f->eval(x=>$a);
+$fp=$f->D('x');
+$m=$fp->eval(x=>$a);
+Context()->variables->add(y=>'Real');
+parser::Assignment->Allow;
+$t=Formula("y=$m(x-$a)+$k");
+$n=Formula("y=-1/$m(x-$a)+$k");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the equations of the tangent and normal lines to the graph of the function at the given point.
+
+[`f(x)=[$f]`] at [`x=[$a]`]
+
+[@KeyboardInstructions('Enter the equation of the tangent line here.')@]**
+
+[_]{$t}{20}
+
+[@KeyboardInstructions('Enter the equation of the normal line here.')@]**
+
+[_]{$n}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

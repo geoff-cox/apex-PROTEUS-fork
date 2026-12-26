@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-two-ways-5" assembly-id="ex-area-between-two-ways-5">
+  <static seed="1007">
+    <statement><p>Bounded by <m>y=x^{1/3}\text{,}</m> <m>y=\sqrt{x-1/2}\text{,}</m> <m>y=0\text{,}</m> and <m>x=1\text{.}</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-area-between-two-ways-5-image-1" width="100%">
+<shortdescription>Graph of the region enclosed by the two functions and y=0 and x=1.</shortdescription>
+</image>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.514298</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_25.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+  $x0 = Compute("0");
+  $x1 = Compute("1/2");
+  $x2 = Compute("1");
+
+  $f1 = Formula("x^(1/3)");
+  $f2 = Formula("sqrt(x-1/2)");
+  $g = Formula("0");
+  $F1 = Formula("3/4*x^(4/3)");
+  $F2 = Formula("2/3*(x-1/2)^(3/2)");
+  $G = Formula("0");
+  $D1 = Formula("$F1-$G");
+  $area1 = $D1->eval(x=>$x1) - $D1->eval(x=>$x0);
+  $D2 = Formula("$F1-$F2");
+  $area2 = $D2->eval(x=>$x2) - $D2->eval(x=>$x1);
+  $area = $area1 + $area2;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+axis on top,
+ymin=-.1,ymax=1.1,
+xmin=-.1,xmax=1.1
+]
+
+\addplot [firstcurvestyle,areastyle] coordinates { (0,0)(0.01,0.2154)(0.02,0.2714)(0.03,0.3107)(0.04,0.342)(0.05,0.3684)(0.06,0.3915)(0.07,0.4121)(0.08,0.4309)(0.09,0.4481)(0.1,0.4642)(0.12,0.4932)(0.14,0.5192)(0.16,0.5429)(0.18,0.5646)(0.2,0.5848)(0.22,0.6037)(0.24,0.6214)(0.26,0.6383)(0.28,0.6542)(0.3,0.6694)(0.4,0.7368)(0.5,0.7937)(0.6,0.8434)(0.7,0.8879)(0.8,0.9283)(0.9,0.9655)(1.,1.)(1.,0.7071)(0.9,0.6325)(0.8,0.5477)(0.7,0.4472)(0.6,0.3162)(0.59,0.3)(0.58,0.2828)(0.57,0.2646)(0.56,0.2449)(0.55,0.2236)(0.54,0.2)(0.53,0.1732)(0.52,0.1414)(0.51,0.1)(0.5,0)(0,0)};
+
+\addplot [firstcurvestyle,domain=0:1] (x^3,x) node [shift={(-40pt,0pt)},black] { \(y=x^{1/3}\)};
+\addplot [firstcurvestyle,domain=0:.7071] ({(x)^2+.5},x) node [shift={(-20pt,-50pt)},black] { \(y=\sqrt{x-1/2}\)};
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the enclosed region in two ways:
+
+a.  by treating the boundaries as functions of [`x\text{,}`] and
+
+a.  by treating the boundaries as functions of [`y\text{.}`]
+
+Bounded by [`y=x^{1/3}\text{,}`] [`y=\sqrt{x-1/2}\text{,}`] [`y=0\text{,}`] and [`x=1\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the two functions and y=0 and x=1.")@]*  <<
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

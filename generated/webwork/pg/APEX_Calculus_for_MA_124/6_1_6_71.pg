@@ -1,0 +1,75 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.71)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = non_zero_random(-9,9,1);
+$b = list_random(2,3,5,6,7,10,11,13,14,15);
+$c = non_zero_random(1,50,1);
+$k = random(2,20,1);
+if($envir{problemSeed}==1){$a=-5;$b=7;$c=41;$k=15;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$denom = Formula("x^2 + 2*$a x + (($a)^2 + $b)")->reduce;
+$numer = Formula("x^2 + (2*$a+$k) x + (($a)^2 + $b + $k*$a + $c)")->reduce;
+$f = Formula("($numer)/($denom)")->reduce;
+$frac = Fraction($k,2);
+$F = FormulaUpToConstant("x+$c/sqrt($b) atan((x+$a)/sqrt($b)) + $frac ln(abs($denom))")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

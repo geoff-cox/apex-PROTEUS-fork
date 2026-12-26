@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-balloon" assembly-id="ex-related-rates-balloon">
+  <static seed="433">
+    <introduction><p>A spherical balloon is inflated with air flowing at a rate of <m>{12\ {\textstyle\frac{\rm\mathstrut cm^{3}}{\rm\mathstrut s}}}\text{.}</m> How fast is the radius of the balloon increasing when the radius is:</p>
+</introduction>
+    <task>
+      <statement><p><m>{3\ {\rm cm}}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>0.106103\ {\textstyle\frac{\rm\mathstrut cm}{\rm\mathstrut s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>{30\ {\rm cm}}</m></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>0.00106103\ {\textstyle\frac{\rm\mathstrut cm}{\rm\mathstrut s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>{300\ {\rm cm}}</m></p>
+<p><fillin characters="20" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>1.06103\times 10^{-5}\ {\textstyle\frac{\rm\mathstrut cm}{\rm\mathstrut s}}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_4.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.4)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$rate = random(4,12,1);
+$a = random(1,4,1);
+if($envir{problemSeed}==1){$rate=10; $a=1;};
+Context()->flags->set(reduceConstants=>0);
+$rateU = NumberWithUnits("$rate cm^3/s");
+@r=($a,$a*10,$a*100);
+@rU = map{NumberWithUnits("$_ cm")}(@r);
+Context("Fraction");
+@f = map{Fraction($rate,4*$_**2)}(@r);
+@num = map{($_->value)[0]}(@f);
+@den = map{($_->value)[1]}(@f);
+@sU = map{NumberWithUnits("$num[$_]/($den[$_] pi) cm/s")}(0,1,2);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A spherical balloon is inflated with air flowing at a rate of [`[$rateU]\text{.}`] How fast is the radius of the balloon increasing when the radius is:
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$rU[0]]`]
+
+[_]{$sU[0]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$rU[1]]`]
+
+[_]{$sU[1]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$rU[2]]`]
+
+[_]{$sU[2]}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

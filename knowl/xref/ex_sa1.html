@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.14</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding surface area of a solid of revolution.</span>
+</h2>
+<div class="para">Find the surface area of the solid formed by revolving <span class="process-math">\(y=\sin(x)\)</span> on <span class="process-math">\([0,\pi]\)</span> around the <span class="process-math">\(x\)</span>-axis, as shown in <a href="sec_arc_length.html#fig_sa1_3D" class="xref" data-knowl="./knowl/xref/fig_sa1_3D.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.4.15">Figure 7.4.15</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sa1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<div class="asymptote-box" style="padding-top: 99.5049504950495%"><iframe src="generated/asymptote/img_sa1_3D.html" class="asymptote" title="Three dimensional graph of the sine curve being rotated about the x axis."></iframe></div>
+<div class="asymptote-fullsize-link"><a href="https://geoff-cox.github.io/apex-PROTEUS-fork/generated/asymptote/img_sa1_3D.html">Link to full-sized image</a></div>
+<details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_sa1_3D-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_sa1_3D-2-1-1">Three dimensional graph of the shape coming from revolving <span class="process-math">\(y=\sin(x)\)</span> on <span class="process-math">\([0,\pi]\)</span> about the <span class="process-math">\(x\)</span>-axis. The curve <span class="process-math">\(y=\sin(x)\)</span> is drawn on the interval <span class="process-math">\([0,\pi]\text{.}\)</span> This concave curve begins at the point <span class="process-math">\((0,0)\text{,}\)</span> from which it increases until reaching a maximum at the point <span class="process-math">\((\frac{\pi}{2},1)\text{.}\)</span> The curve then decreases until ending at the <span class="process-math">\(x\)</span>-axis at the point <span class="process-math">\((\pi,0)\text{.}\)</span> The curve is then rotated about the <span class="process-math">\(x\)</span>-axis, which creates the solid of revolution. This solid has the largest diameter and is symmetric about <span class="process-math">\(x=\frac{pi}{2}\text{,}\)</span> from which it shrinks down until closing in on itself at <span class="process-math">\(x=0\)</span> and <span class="process-math">\(x=\pi\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_sa1_3D-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.15<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Revolving <span class="process-math">\(y=\sin(x)\)</span> on <span class="process-math">\([0,\pi]\)</span> about the <span class="process-math">\(x\)</span>-axis<div class="autopermalink" aria-hidden="true" data-description="Figure 7.4.15"><a tabindex="-1" href="#fig_sa1_3D" title="Copy heading and permalink for Figure 7.4.15" aria-label="Copy heading and permalink for Figure 7.4.15">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">The setup is relatively straightforward. Using <a href="sec_arc_length.html#thm_surface_area" class="xref" data-knowl="./knowl/xref/thm_surface_area.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 7.4.12: Surface Area of a Solid of Revolution">Theorem 7.4.12</a>, we have the surface area <span class="process-math">\(SA\)</span> is:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_surface_area.html">
+\begin{align*}
+SA  \amp =	2\pi\int_0^\pi \sin(x) \sqrt{1+\cos^2(x) }\, dx\\
+\amp =	-2\pi\frac12\left.\left(\sinh^{-1}(\cos(x) )+\cos(x) \sqrt{1+\cos^2(x) }\right)\right|_0^\pi\\
+\amp = 2\pi\left(\sqrt{2}+\sinh^{-1}(1) \right)\\
+\amp \approx 14.42\,\text{units}^2\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sa1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The integration step above is nontrivial, utilizing the integration method of Trigonometric Substitution from <a href="sec_trig_sub.html" class="internal" title="Section 6.4: Trigonometric Substitution">Section 6.4</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sa1-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">It is interesting to see that the surface area of a solid, whose shape is defined by a trigonometric function, involves both a square root and an inverse hyperbolic trigonometric function.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sa1-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.4.14.1"><a tabindex="-1" href="#ex_sa1-3" title="Copy heading and permalink for Solution 7.4.14.1" aria-label="Copy heading and permalink for Solution 7.4.14.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.4.14: Finding surface area of a solid of revolution"><a tabindex="-1" href="#ex_sa1" title="Copy heading and permalink for Example 7.4.14: Finding surface area of a solid of revolution" aria-label="Copy heading and permalink for Example 7.4.14: Finding surface area of a solid of revolution">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_arc_length.html#ex_sa1">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-invserse-trig-9" assembly-id="ex-substitution-invserse-trig-9">
+  <static seed="700">
+    <statement><p><m>\ds \int {\frac{3}{\sqrt{-x^{2}-10x+11}}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>3\sin^{-1}\mathopen{}\left(\frac{x+5}{6}\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_51.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.51)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = non_zero_random(-9,9,1);
+($b,$c) = random_subset(2,2..9);
+if($envir{problemSeed}==1){$a=-4;$b=5;$c=3};
+Context("Fraction");
+Context()->noreduce('(-x)-y','(-x)+y');
+Context()->variables->set(x => {limits => [-$a-$b,-$a+$b]});
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("$c/sqrt(-x^2 - (2*$a) x + (($b)^2-($a)^2))")->reduce;
+$F = FormulaUpToConstant("$c asin((x+$a)/$b)")->reduce;
+$F->{limits} = [-$b-$a,$b-$a];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving inverse trigonometric functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

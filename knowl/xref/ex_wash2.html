@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.23</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding volume with the Washer Method.</span>
+</h2>
+<div class="para">Find the volume of the solid formed by rotating the triangular region with vertices at <span class="process-math">\((1,1)\text{,}\)</span> <span class="process-math">\((2,1)\)</span> and <span class="process-math">\((2,3)\)</span> about the <span class="process-math">\(y\)</span>-axis.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_wash2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">The triangular region is sketched in <a href="sec_disk.html#fig_wash2a_3D" class="xref" data-knowl="./knowl/xref/fig_wash2a_3D.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.2.24(a)">Figure 7.2.24(a)</a>; the differential element is sketched in <a href="sec_disk.html#fig_wash2b_3D" class="xref" data-knowl="./knowl/xref/fig_wash2b_3D.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.2.24(b)">Figure 7.2.24(b)</a> and the full solid is drawn in <a href="sec_disk.html#fig_wash2c_3D" class="xref" data-knowl="./knowl/xref/fig_wash2c_3D.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.2.24(c)">Figure 7.2.24(c)</a>. They help us establish the outside and inside radii. Since the axis of rotation is vertical, each radius is a function of <span class="process-math">\(y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_wash2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The outside radius <span class="process-math">\(R(y)\)</span> is formed by the line connecting <span class="process-math">\((2,1)\)</span> and <span class="process-math">\((2,3)\text{;}\)</span> it is a constant function, as regardless of the <span class="process-math">\(y\)</span>-value the distance from the line to the axis of rotation is 2. Thus <span class="process-math">\(R(y)=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_wash2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0%;margin-right:0%;grid-template-columns:31% 31% 31%;column-gap:3.5%;">
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<div class="asymptote-box" style="padding-top: 100%"><iframe src="generated/asymptote/img_wash2a_3D.html" class="asymptote" title="Graph of the triangular region showing the inner and outer radius functions."></iframe></div>
+<div class="asymptote-fullsize-link"><a href="https://geoff-cox.github.io/apex-PROTEUS-fork/generated/asymptote/img_wash2a_3D.html">Link to full-sized image</a></div>
+<details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_wash2a_3D-2-description">
+<div class="para" id="fig_wash2a_3D-2-1-1">Graph of the triangular region with vertices at <span class="process-math">\((1,1)\text{,}\)</span> <span class="process-math">\((2,1)\)</span> and <span class="process-math">\((2,3)\text{.}\)</span> As we are rotating about the <span class="process-math">\(y\)</span>-axis, the outer radius is the outermost edge of the triangle, which is a horizontal line at <span class="process-math">\(x=2\text{,}\)</span> giving us a constant <span class="process-math">\(R(y)=2\text{.}\)</span> The inner radius is formed by the line between <span class="process-math">\((1,1)\)</span> and <span class="process-math">\((2,3)\text{,}\)</span> which is the line <span class="process-math">\(y=2x-1\text{.}\)</span> This gives us an inner radius <span class="process-math">\(r(y)=\frac12(y+1)\text{.}\)</span> The triangular region which we will rotate about the <span class="process-math">\(y\)</span>-axis then consists of the area to the right of the line <span class="process-math">\(y=2x-1\)</span> and to the left of the horizontal line <span class="process-math">\(x=2\)</span> for <span class="process-math">\(1 \leq y \leq 3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_wash2a_3D-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(a)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.2.24(a)"><a tabindex="-1" href="#fig_wash2a_3D" title="Copy heading and permalink for Figure 7.2.24(a)" aria-label="Copy heading and permalink for Figure 7.2.24(a)">🔗</a></div></figcaption>
+</figure>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<div class="asymptote-box" style="padding-top: 100%"><iframe src="generated/asymptote/img_wash2b_3D.html" class="asymptote" title="Graph of the triangular region with an arbitrary washer which will be used to calculate the volume of the solid."></iframe></div>
+<div class="asymptote-fullsize-link"><a href="https://geoff-cox.github.io/apex-PROTEUS-fork/generated/asymptote/img_wash2b_3D.html">Link to full-sized image</a></div>
+<details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_wash2b_3D-2-description">
+<div class="para" id="fig_wash2b_3D-2-1-1">Graph of the triangular region with vertices at <span class="process-math">\((1,1)\text{,}\)</span> <span class="process-math">\((2,1)\)</span> and <span class="process-math">\((2,3)\)</span> with a washer centered at <span class="process-math">\(y=2\text{.}\)</span> The washer lies parallel to the <span class="process-math">\(x\)</span>-axis, and has an outside radius of <span class="process-math">\(R(2)=2\)</span> and an inside radius of <span class="process-math">\(r(2)=\frac32\text{.}\)</span> In the original graph of the functions, <span class="process-math">\(R(2)=2\)</span> is the distance between the rightmost edge of the triangular region and the <span class="process-math">\(y\)</span>-axis. Similarly, <span class="process-math">\(r(2)=\frac32\)</span> is the distance betweeen the leftmost edge of the triangular region given by the line <span class="process-math">\(y=2x-1\text{,}\)</span> and the <span class="process-math">\(y\)</span>-axis The washer will lie entirely in the space enclosed by rotating the region between the two curves as described in the following image.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_wash2b_3D-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(b)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.2.24(b)"><a tabindex="-1" href="#fig_wash2b_3D" title="Copy heading and permalink for Figure 7.2.24(b)" aria-label="Copy heading and permalink for Figure 7.2.24(b)">🔗</a></div></figcaption>
+</figure>
+</div>
+<div class="sbspanel sbspanel--top top" style="">
+<figure class="figure figure-like"><div class="image-box">
+<div class="asymptote-box" style="padding-top: 100.502512562814%"><iframe src="generated/asymptote/img_wash2c_3D.html" class="asymptote" title="Graph of the triangular region with an arbitrary washer which will be used to calculate the volume of the solid."></iframe></div>
+<div class="asymptote-fullsize-link"><a href="https://geoff-cox.github.io/apex-PROTEUS-fork/generated/asymptote/img_wash2c_3D.html">Link to full-sized image</a></div>
+<details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_wash2c_3D-2-description">
+<div class="para" id="fig_wash2c_3D-2-1-1">Three-dimensional graph of the space enclosed by rotating the triangular region about the <span class="process-math">\(y\)</span>-axis. The outside line <span class="process-math">\(x=2\)</span> forms the outer border of the solid once rotated about the <span class="process-math">\(y\)</span>-axis, whose surface is coloured in blue. The inside curve <span class="process-math">\(y=2x-1\text{,}\)</span> or written in terms of <span class="process-math">\(y\)</span> as <span class="process-math">\(x=\frac12(y+1)\)</span> forms the inner border of the solid once rotated about the <span class="process-math">\(y\)</span>-axis, whose surface is coloured in red. The washers having outside radius <span class="process-math">\(R(y)=2\)</span> and inner radius <span class="process-math">\(r(y)=\frac12(y+1)\)</span> will lie entirely in the space enclosed by rotating the region between the two curves and will allow us to calculate the volume of this solid.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_wash2c_3D-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="codenumber">(c)</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><div class="autopermalink" aria-hidden="true" data-description="Figure 7.2.24(c)"><a tabindex="-1" href="#fig_wash2c_3D" title="Copy heading and permalink for Figure 7.2.24(c)" aria-label="Copy heading and permalink for Figure 7.2.24(c)">🔗</a></div></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.24<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Sketching the solid in <a href="sec_disk.html#ex_wash2" class="xref" data-knowl="./knowl/xref/ex_wash2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.2.23: Finding volume with the Washer Method">Example 7.2.23</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.2.24"><a tabindex="-1" href="#fig_wash2" title="Copy heading and permalink for Figure 7.2.24" aria-label="Copy heading and permalink for Figure 7.2.24">🔗</a></div></figcaption>
+</figure>
+<div class="para">The inside radius is formed by the line connecting <span class="process-math">\((1,1)\)</span> and <span class="process-math">\((2,3)\text{.}\)</span> The equation of this line is <span class="process-math">\(y=2x-1\text{,}\)</span> but we need to refer to it as a function of <span class="process-math">\(y\text{.}\)</span> Solving for <span class="process-math">\(x\)</span> gives <span class="process-math">\(r(y) = \frac12(y+1)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_wash2-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We integrate over the <span class="process-math">\(y\)</span>-bounds of <span class="process-math">\(y=1\)</span> to <span class="process-math">\(y=3\text{.}\)</span> Thus the volume is</div>
+<div class="displaymath process-math">
+\begin{align*}
+V   \amp =  \pi\int_1^3\Big(2^2 - \big(\frac12(y+1)\big)^2\Big)\, dy\\
+\amp =  \pi\int_1^3\Big(-\frac14y^2-\frac12y+\frac{15}4\Big)\, dy\\
+\amp =   \pi\Big[-\frac1{12}y^3-\frac14y^2+\frac{15}4y\Big]\Big|_1^3\\
+\amp = \frac{10}3\pi \approx 10.47\,\text{units}^3\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_wash2-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.2.23.1"><a tabindex="-1" href="#ex_wash2-3" title="Copy heading and permalink for Solution 7.2.23.1" aria-label="Copy heading and permalink for Solution 7.2.23.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.2.23: Finding volume with the Washer Method"><a tabindex="-1" href="#ex_wash2" title="Copy heading and permalink for Example 7.2.23: Finding volume with the Washer Method" aria-label="Copy heading and permalink for Example 7.2.23: Finding volume with the Washer Method">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_disk.html#ex_wash2">In Context</a></span>
+</body>
+</html>

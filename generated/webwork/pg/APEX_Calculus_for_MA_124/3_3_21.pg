@@ -1,0 +1,120 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.21)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($r,$s) = num_sort(random_subset(2,-9..-1,1..9));
+$rs = $r*$s;
+$crit = ($rs > 0) ? List(Compute(-sqrt($rs)),-Compute(-sqrt($rs))) : List(Compute("None"));
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$f = Formula("x/(x^2-($r+$s)x+$rs)")->reduce;
+$domain = Compute("(-inf,$r)U($r,$s)U($s,inf)");
+if ($r > 0) {
+  $inc = List(Interval("[-sqrt($rs),$r)"),Interval("($r,sqrt($rs)]"));
+  $dec = List(Interval("(-inf,-sqrt($rs)]"),Interval("[sqrt($rs),$s)"),Interval("($s,inf)"));
+  $max = List(Compute("sqrt($rs)"));
+  $min = List(Compute("-sqrt($rs)"));
+}
+elsif ($s > 0) {
+  $inc = List(Compute("none"));
+  $dec = List(Interval("(-inf,$r)"),Interval("($r,$s)"),Interval("($s,inf)"));
+  $max = List(Compute("none"));
+  $min = List(Compute("none"));
+}
+else {
+  $inc = List(Interval("[-sqrt($rs),$s)"),Interval("($s,sqrt($rs)]"));
+  $dec = List(Interval("(-inf,$r)"),Interval("($r,-sqrt($rs)]"),Interval("[sqrt($rs),inf)"));
+  $max = List(Compute("sqrt($rs)"));
+  $min = List(Compute("-sqrt($rs)"));
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Give the domain of [`f\text{.}`]
+
+a.  Find the critical numbers of [`f\text{.}`]
+
+a.  Find the intervals on which [`f`] is increasing.
+
+a.  Find the intervals on which [`f`] is decreasing.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative maximum.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative minimum.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Give the domain of [`f`] using interval notation. Use [|U|]* for union if the domain consists of more than one interval.')@]**
+
+[_]{$domain}{30}
+
+[@KeyboardInstructions('Enter the critical numbers of [`f\text{,}`] separating with commas if needed. If there are no critical numbers, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is increasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$inc}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is decreasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dec}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

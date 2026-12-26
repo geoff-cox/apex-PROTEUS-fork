@@ -1,0 +1,78 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+$a=random(1,5,1);
+if($envir{problemSeed}==1){$a=2;};
+$f=Formula("sqrt($a**2-x^2)")->reduce;
+$interval=List("[-$a,$a]");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give the intervals on which the function is continuous.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Use interval notation. If the answer is a list of more than one interval, use commas to separate them.')@]**
+
+[_]{$interval}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+The domain of [`f`] is [`[$interval]\text{,}`] and since [`f`] is a composition of continuous functions on that domain, it is continuous on [`[$interval]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

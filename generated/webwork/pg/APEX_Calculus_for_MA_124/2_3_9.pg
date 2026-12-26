@@ -1,0 +1,86 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('a velocity function'=>{});
+Context()->strings->add(
+  'velocity'=>{alias=>'a velocity function'},
+  'velocity function'=>{alias=>'a velocity function'},
+);
+$velocity = Compute("a velocity function");
+Context()->strings->add('an acceleration function'=>{});
+Context()->strings->add(
+  'acceleration'=>{alias=>'an acceleration function'},
+  'acceleration function'=>{alias=>'an acceleration function'},
+);
+$acceleration = Compute("an acceleration function");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+If [`f(x)`] describes a position function, then [`\fp(x)`] describes what kind of function? What kind of function is [`\fpp(x)\text{?}`]
+
+[@KeyboardInstructions('What kind of function is [`\fp(x)\text{?}`]')@]**
+
+[_]{$velocity}{20}
+
+[@KeyboardInstructions('What kind of function is [`\fpp(x)\text{?}`]')@]**
+
+[_]{$acceleration}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+[`\fp(x)`] is a velocity function, and [`\fpp(x)`] is acceleration.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

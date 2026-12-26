@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-implicit-second-2" assembly-id="ex-deriv-implicit-second-2">
+  <static seed="300">
+    <statement><p><m>x^{2/5}+y^{2/5}=1</m></p>
+<p><fillin characters="50" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{-\left(\frac{x^{0.6}\cdot 3}{5}y^{-0.4}\frac{-y^{0.6}}{x^{0.6}}-\frac{y^{0.6}\cdot 3}{5}x^{-0.4}\right)}{x^{1.2}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_6_4_37.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.6.4.37)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(y=>'Real');
+$ddyddx=Formula("-(x^(3/5)*3/5y^(-2/5)(-y^(3/5)/x^(3/5))-y^(3/5)*3/5x^(-2/5))/x^(6/5)");
+@y=(random(0.01,0.99,0.01),random(0.01,0.99,0.01),random(0.01,0.99,0.01),random(0.01,0.99,0.01),random(0.01,0.99,0.01));
+@x=map{(1-($_)**(2/5))**(5/2)}(@y);
+@xy=map{[$x[$_],$y[$_]]}(0..4);
+$ddyddx->{test_points}=~~@xy;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An implicitly defined function is given. Find [`\lzn{2}{y}{x}\text{.}`] Note: these are the same functions used in Exercises.
+
+[`x^{2/5}+y^{2/5}=1`]
+
+[_]{$ddyddx}{50}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-error-1" assembly-id="ex-differentials-error-1">
+  <static seed="485">
+    <statement><p>A set of plastic spheres are to be made with a diameter of <m>{4\ {\rm cm}}\text{.}</m> If the manufacturing process is accurate to <m>{2\ {\rm mm}}\text{,}</m> what is the propagated error in volume of the spheres?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>5.02655\ {\rm cm^{3}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_31.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.31)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$diameter = random(1,5,1);
+$dx = random(1,$diameter,1);
+if($envir{problemSeed}==1){$diamter=1;$dx=1;};
+$diameterU = NumberWithUnits("$diameter cm");
+$dxU = NumberWithUnits("$dx mm");
+$f = Compute("1/6*pi*x^3");
+$df = $f->D('x');
+$err = $df->eval(x=>$diameter) * $dx/10;
+$errU = NumberWithUnits("$err cm^3");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A set of plastic spheres are to be made with a diameter of [`[$diameterU]\text{.}`] If the manufacturing process is accurate to [`[$dxU]\text{,}`] what is the propagated error in volume of the spheres?
+
+[_]{$errU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

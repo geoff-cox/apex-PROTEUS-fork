@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.7.25</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Approximating an unknown function.</span>
+</h2>
+<div class="para logical">
+<div class="para">A function <span class="process-math">\(y=f(x)\)</span> is unknown save for the following two facts.</div>
+<ol class="decimal" id="ex_taypoly6-2-1-2">
+<li>
+<div class="para">
+<span class="process-math">\(y(0) = f(0) = 1\text{,}\)</span> and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-2-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#ex_taypoly6-2-1-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para">
+<span class="process-math">\(\displaystyle \yp= y^2\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-2-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#ex_taypoly6-2-1-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para">(This second fact says that amazingly, the derivative of the function is actually the function squared!)<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para">Find the degree 3 Maclaurin polynomial <span class="process-math">\(p_3(x)\)</span> of <span class="process-math">\(y=f(x)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">One might initially think that not enough information is given to find <span class="process-math">\(p_3(x)\text{.}\)</span> However, note how the second fact above actually lets us know what <span class="process-math">\(\yp(0)\)</span> is:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\yp = y^2 \Rightarrow \yp(0) = y^2(0)\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Since <span class="process-math">\(y(0) = 1\text{,}\)</span> we conclude that <span class="process-math">\(\yp(0) = 1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Now we find information about <span class="process-math">\(\yp'\text{.}\)</span> Starting with <span class="process-math">\(\yp=y^2\text{,}\)</span> take derivatives of both sides, <em class="emphasis">with respect to <span class="process-math">\(x\)</span></em>. That means we must use implicit differentiation.</div>
+<div class="displaymath process-math">
+\begin{align*}
+\yp \amp = y^2\\
+\frac{d}{dx}\big(\yp\big) \amp = \frac{d}{dx}\big(y^2\big)\\
+\yp' \amp = 2y\cdot \yp.
+\end{align*}
+</div>
+<div class="para intertext">Now evaluate both sides at <span class="process-math">\(x=0\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\yp'(0) \amp = 2y(0)\cdot \yp(0)\\
+\yp'(0) \amp = 2\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We repeat this once more to find <span class="process-math">\(\yp''(0)\text{.}\)</span> We again use implicit differentiation; this time the Product Rule is also required.</div>
+<div class="displaymath process-math">
+\begin{align*}
+\frac{d}{dx}\big(\yp'\big) \amp = \frac{d}{dx} \big(2y\yp\big)\\
+\yp'' \amp = 2\yp\cdot \yp + 2y\cdot \yp'.
+\end{align*}
+</div>
+<div class="para intertext">Now evaluate both sides at <span class="process-math">\(x=0\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\yp''(0) \amp = 2\yp(0)^2 + 2y(0)\yp'(0)\\
+\yp''(0) \amp =  2+4=6\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">In summary, we have:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+y(0) = 1 \qquad \yp(0) = 1  \qquad \yp'(0) = 2 \qquad \yp''(0) = 6\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We can now form <span class="process-math">\(p_3(x)\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+p_3(x) \amp = 1 + x + \frac{2}{2!}x^2 + \frac{6}{3!}x^3\\
+\amp = 1+x+x^2+x^3\text{.}
+\end{align*}
+</div>
+<div class="para">  </div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">It turns out that the differential equation we started with, <span class="process-math">\(\yp=y^2\text{,}\)</span> where <span class="process-math">\(y(0)=1\text{,}\)</span> can be solved without too much difficulty:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_taypoly6.html">
+\begin{equation*}
+y = \frac{1}{1-x}\text{.}
+\end{equation*}
+</div>
+<div class="para">
+<a href="sec_taylor_poly.html#fig_taypoly6" class="xref" data-knowl="./knowl/xref/fig_taypoly6.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 9.7.26">Figure 9.7.26</a> shows this function plotted with <span class="process-math">\(p_3(x)\text{.}\)</span> Note how similar they are near <span class="process-math">\(x=0\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly6-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_taypoly6.svg" role="img" class="contained" alt="The graph of the exact solution to the differential equation in this example, and a polynomial approximation."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_taypoly6-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_taypoly6-2-2-1">The graph <span class="process-math">\(y=1/(1-x)\)</span> is shown, for <span class="process-math">\(x\)</span> from <span class="process-math">\(-1\)</span> to about <span class="process-math">\(0.6\text{.}\)</span> Also shown is the graph of <span class="process-math">\(p_3(x)\text{,}\)</span> the Maclaurin polynomial obtained as an approximate solution to the differential equation in this example. As expected, the polynomial is a good approximation to the exact solution when <span class="process-math">\(x\)</span> is close to <span class="process-math">\(0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_taypoly6-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.7.26<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(y=-1/(x-1)\)</span> and <span class="process-math">\(y=p_3(x)\)</span> from <a href="sec_taylor_poly.html#ex_taypoly6" class="xref" data-knowl="./knowl/xref/ex_taypoly6.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 9.7.25: Approximating an unknown function">Example 9.7.25</a><div class="autopermalink" aria-hidden="true" data-description="Figure 9.7.26"><a tabindex="-1" href="#fig_taypoly6" title="Copy heading and permalink for Figure 9.7.26" aria-label="Copy heading and permalink for Figure 9.7.26">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 9.7.25.1"><a tabindex="-1" href="#ex_taypoly6-3" title="Copy heading and permalink for Solution 9.7.25.1" aria-label="Copy heading and permalink for Solution 9.7.25.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 9.7.25: Approximating an unknown function"><a tabindex="-1" href="#ex_taypoly6" title="Copy heading and permalink for Example 9.7.25: Approximating an unknown function" aria-label="Copy heading and permalink for Example 9.7.25: Approximating an unknown function">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_taylor_poly.html#ex_taypoly6">In Context</a></span>
+</body>
+</html>

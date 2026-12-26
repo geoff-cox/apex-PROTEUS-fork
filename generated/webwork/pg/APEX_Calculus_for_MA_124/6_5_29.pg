@@ -1,0 +1,87 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.29)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = -1;
+$b = 1;
+$h = non_zero_random(-4,4,1);
+$r = list_random(-10..-2,2..10);
+$A = random(2,5,1);
+$B = random(2,5,1);
+$C = non_zero_random(-5,5,1);
+if($envir{problemSeed}==1){$h=-2;$r=10;};
+$f = Formula("(x^2 + (1-2*$h)x + (($h)^2+1-$r))/((x-$r)(x^2+(-2*$h) x+(($h)^2+1)))")->reduce;
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$F = Formula("ln(abs(x-$r)) + atan(x-$h)")->reduce;
+$frac=Fraction($b-$r,$a-$r);
+$Fb = Formula("atan($b-$h)");
+if ($b-$h == 0) {$Fb = 0;};
+if ($b-$h == 1) {$Fb = Formula("pi/4");};
+if ($b-$h == -1) {$Fb = Formula("-pi/4");};
+$Fa = Formula("atan($a-$h)");
+if ($a-$h == 0) {$Fa = 0;};
+if ($a-$h == 1) {$Fa = Formula("pi/4");};
+if ($a-$h == -1) {$Fa = Formula("-pi/4");};
+$Fba = $Fb - $Fa;
+$Fba = $Fb if ($Fa == 0);
+$Fba = -$Fa if ($Fb == 0);
+$answer = Formula("ln($frac) + $Fba");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$a]}^{[$b]} [$f]\, dx`]
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

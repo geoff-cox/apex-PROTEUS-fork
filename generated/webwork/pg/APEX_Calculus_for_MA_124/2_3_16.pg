@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=non_zero_random(-19,19,1);
+$n=random(2,5,1);
+$b=non_zero_random(-9,9,1);
+$c=non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$a=10;$n=4;$b=-1,$c=7;};
+Context()->variables->are(t=>'Real');
+$f=Formula("$a t^$n+$b cos(t) +$c sin(t)")->reduce;
+$fp=Formula("$a*$n t^($n-1) -$b sin(t) + $c cos(t)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`g(t) = [$f]`]
+
+[_]{$fp}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

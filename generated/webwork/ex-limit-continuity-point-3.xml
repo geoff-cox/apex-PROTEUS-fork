@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-continuity-point-3" assembly-id="ex-limit-continuity-point-3">
+  <static seed="86">
+    <introduction><p><m>f(x)={\begin{cases}\displaystyle{\frac{x^{2}+5x+4}{x^{2}+3x+2}}\amp \text{if}\ x \ne -1\cr
+\displaystyle{3}\amp \text{if}\ x = -1\end{cases}}</m></p>
+</introduction>
+    <task>
+      <statement><p>Is <m>f</m> is continuous at <m>-1\text{?}</m></p>
+<p><fillin name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>\text{Yes.}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>Is <m>f</m> is continuous at <m>10\text{?}</m></p>
+<p><fillin name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>\text{Yes.}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_5_21.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.21)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "PGessaymacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("PiecewiseFunction");
+#if($envir{problemSeed}==1){@a=(-1,-4,-2,10)};
+@a=(-1,-4,-2,10);
+$f=PiecewiseFunction("x!=$a[0]" => Formula("(x^2-($a[0]+$a[1])x+($a[0]*$a[1]))/(x^2-($a[0]+$a[2])x+($a[0]*$a[2]))")->reduce,"x=$a[0]"=>Real(($a[0]-$a[1])/($a[0]-$a[2])));
+@choices=('Yes.',
+  'No.'
+);
+@answer=(DropDown(~~@choices,0,showInStatic=>0),DropDown(~~@choices,0,showInStatic=>0));
+$showwork = '[@ explanation_box(message => "If not, explain why not.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Determine if [`f`] is continuous at the indicated values.
+
+[`f(x)=[$f]`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`[$a[0]]\text{?}`]
+
+[_]{$answer[0]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`[$a[3]]\text{?}`]
+
+[_]{$answer[1]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

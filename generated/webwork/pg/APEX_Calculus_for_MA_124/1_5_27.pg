@@ -1,0 +1,71 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.27)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+$a=random(2,5,1);
+$b=random(2,9,1);
+if($envir{problemSeed}==1){$a=5;$b=6};
+Context()->variables->are(t=>'Real');
+$f=Formula("sqrt($a t^2-$a*$b)")->reduce;
+$interval=List("(-inf,-sqrt($b)], [sqrt($b),inf)");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give the intervals on which the function is continuous.
+
+[`f(t)=[$f]`]
+
+[@KeyboardInstructions('Use interval notation. If the answer is a list of more than one interval, use commas to separate them.')@]**
+
+[_]{$interval}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-error-2" assembly-id="ex-differentials-error-2">
+  <static seed="486">
+    <introduction><p>The distance, in feet, a stone drops in <m>t</m> seconds is given by <m>d(t) = 16t^2\text{.}</m> The depth of a hole is to be approximated by dropping a rock and listening for it to hit the bottom. What is the propagated error if the time measurement is accurate to <m>4/10</m> of a second and the measured time is:</p>
+</introduction>
+    <task>
+      <statement><p><m>2</m> seconds?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>25.6</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>6</m> seconds?</p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>76.8</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_32.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.32)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$dx = random(1,4,1);
+$a = random(2,4,1);
+$b = random(5,8,1);
+if($envir{problemSeed}==1){$dx=2;$a=2;$b=5;};
+$f = Compute("16*x^2");
+$df = $f->D('x');
+$err_a = $df->eval(x=>$a) * $dx/10;
+$err_aU = NumberWithUnits("$err_a ft");
+$err_b = $df->eval(x=>$b) * $dx/10;
+$err_bU = NumberWithUnits("$err_b ft");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The distance, in feet, a stone drops in [`t`] seconds is given by [`d(t) = 16t^2\text{.}`] The depth of a hole is to be approximated by dropping a rock and listening for it to hit the bottom. What is the propagated error if the time measurement is accurate to [`[$dx]/10`] of a second and the measured time is:
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$a]`] seconds?
+
+[_]{$err_a}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$b]`] seconds?
+
+[_]{$err_b}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

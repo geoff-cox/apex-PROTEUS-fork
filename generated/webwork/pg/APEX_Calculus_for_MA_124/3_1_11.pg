@@ -1,0 +1,95 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$f=Formula("sin(x)");
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+  ymin=-1.5,ymax=1.5,%
+  xmin=-.5,xmax=6.5,%
+]
+
+\addplot [firstcurvestyle,domain=0:6.28] {sin(deg(x))};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 1.57,1) node [above,black] {\((\pi/2,1)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 4.71,-1) node [below,black] {\((3\pi/2,-1)\)} circle (2.4pt);
+\addplot[soliddot] coordinates {(0,0) (6.28,0)};
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = [$f]`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of a sine wave from 0 to 2 pi. The marked points are (pi/2, 1) and (3 pi/2,-1)")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(\pi/2)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(3\pi/2)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

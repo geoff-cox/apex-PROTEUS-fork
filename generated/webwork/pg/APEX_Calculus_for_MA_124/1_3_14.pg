@@ -1,0 +1,89 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.3.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('not possible to know'=>{});
+Context()->strings->add('NPK'=>{alias=>'not possible to know'});
+Context()->strings->add('does not exist'=>{alias=>'DNE'});
+$p = 9;
+$q = 6;
+$r = 3;
+%Lf = ($p => $q, $q => $p);
+%Lg = ($p => $r, $q => $r);
+%f = ($p => $q);
+%g = ($q => $r);
+$a = $q;
+if (exists $Lf{$a} and exists $Lg{$a})
+  {$L=$Lf{$a}*$Lg{$a} - ($Lf{$a})**2 + ($Lg{$a})**2;}
+else
+  {$L=Compute('not possible to know');}
+$showwork = '[@ explanation_box(message => "If it is not possible to determine the limit, state why not.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the following information to evaluate the given limit, when possible.
+
+[```
+\begin{aligned}
+\lim\limits_{x\to9}f(x)\amp=6\amp\lim\limits_{x\to6}f(x)\amp=9\amp f(9)\amp=6\\
+\lim\limits_{x\to9}g(x)\amp=3\amp\lim\limits_{x\to6}g(x)\amp=3\amp g(6)\amp=3
+\end{aligned}
+```]
+
+[`\lim\limits_{x\to [$a]}\left(f(x)g(x)-f(x)^2+g(x)^2\right)`]
+
+[@KeyboardInstructions('If you need to enter [`\infty\text{,}`] you may type [|infinity|]*, or just [|INF|]*. If the limit does not exist, you may type [|does not exist|]*, or just [|DNE|]*. If it is not possible to know whether or not it exists, you may type [|not possible to know|]*, or just [|NPK|]*.')@]**
+
+[_]{$L}{10}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

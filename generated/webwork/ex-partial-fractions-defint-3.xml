@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-partial-fractions-defint-3" assembly-id="ex-partial-fractions-defint-3">
+  <static seed="867">
+    <statement><p><m>\ds \int_{-1}^{1} {\frac{x^{2}-7x+12}{\left(x-5\right)\mathopen{}\left(x^{2}-8x+17\right)}}\, dx</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\ln\mathopen{}\left(\left({\frac{2}{3}}\right)\right)+\tan^{-1}\mathopen{}\left(-3\right)-\tan^{-1}\mathopen{}\left(-5\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_5_29.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.29)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = -1;
+$b = 1;
+$h = non_zero_random(-4,4,1);
+$r = list_random(-10..-2,2..10);
+$A = random(2,5,1);
+$B = random(2,5,1);
+$C = non_zero_random(-5,5,1);
+if($envir{problemSeed}==1){$h=-2;$r=10;};
+$f = Formula("(x^2 + (1-2*$h)x + (($h)^2+1-$r))/((x-$r)(x^2+(-2*$h) x+(($h)^2+1)))")->reduce;
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$F = Formula("ln(abs(x-$r)) + atan(x-$h)")->reduce;
+$frac=Fraction($b-$r,$a-$r);
+$Fb = Formula("atan($b-$h)");
+if ($b-$h == 0) {$Fb = 0;};
+if ($b-$h == 1) {$Fb = Formula("pi/4");};
+if ($b-$h == -1) {$Fb = Formula("-pi/4");};
+$Fa = Formula("atan($a-$h)");
+if ($a-$h == 0) {$Fa = 0;};
+if ($a-$h == 1) {$Fa = Formula("pi/4");};
+if ($a-$h == -1) {$Fa = Formula("-pi/4");};
+$Fba = $Fb - $Fa;
+$Fba = $Fb if ($Fa == 0);
+$Fba = -$Fa if ($Fb == 0);
+$answer = Formula("ln($frac) + $Fba");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$a]}^{[$b]} [$f]\, dx`]
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

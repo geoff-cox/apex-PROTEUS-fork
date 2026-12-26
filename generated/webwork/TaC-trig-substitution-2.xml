@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-trig-substitution-2" assembly-id="TaC-trig-substitution-2">
+  <static seed="811">
+    <statement><p>If one uses Trigonometric Substitution on an integrand containing <m>{\sqrt{64-x^{2}}}\text{,}</m> then one should set <m>x</m> equal to what?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>8\sin\mathopen{}\left(\theta\right)\hbox{ or }8\cos\mathopen{}\left(\theta\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_4_2.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.2)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserOneOf.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+if($envir{problemSeed}==1){$m=5;};
+Context()->variables->add(theta=>['Real',TeX=>'\theta']);
+$integrand = Formula("sqrt($m^2-x^2)");
+$answer = OneOf(Formula("$m*sin(theta)"),Formula("$m*cos(theta)"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+If one uses Trigonometric Substitution on an integrand containing [`[$integrand]\text{,}`] then one should set [`x`] equal to what?
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

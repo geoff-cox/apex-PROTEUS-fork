@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-chain-compute-26" assembly-id="ex-deriv-chain-compute-26">
+  <static seed="261">
+    <statement><p><m>m(t) = {\cos\mathopen{}\left(6t^{2}-5t\right)\sin\mathopen{}\left(t-4\right)}</m></p>
+<p><fillin characters="60" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\cos\mathopen{}\left(6t^{2}-5t\right)\cos\mathopen{}\left(t-4\right)-\left(12t-5\right)\sin\mathopen{}\left(6t^{2}-5t\right)\sin\mathopen{}\left(t-4\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_5_32.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.32)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$fname = list_random('f','g','h','j','k','p','m');
+$x = list_random('q','r','t','x','y','z','w');
+($triga,$trigb) = random_subset(2,'sin','cos');
+($m,$n) = random_subset(2,0,2);
+($a,$b,$c,$d) = random_subset(4,1..9);
+$b=$b*random(-1,1,2);
+$d=$d*random(-1,1,2);
+if($envir{problemSeed}==1){$fname='g';$x='t';$m=2;$n=0;$a=1;$b=3;$c=5;$d=-7;};
+Context()->variables->are($x=>'Real');
+$f=Formula("$triga($a $x^$m + $b $x)$trigb($c $x + $d $x^$n)")->reduce->reduce;
+$fp=$f->D($x);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the derivative of the given function.
+
+[`[$fname]([$x]) = [$f]`]
+
+[_]{$fp}{60}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

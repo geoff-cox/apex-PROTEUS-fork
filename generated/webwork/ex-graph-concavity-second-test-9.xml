@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-concavity-second-test-9" assembly-id="ex-graph-concavity-second-test-9">
+  <static seed="1">
+    <statement><p><m>f(x)={\frac{1}{x^{2}+1}}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+<p><fillin characters="30" name="AnSwEr0003"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\text{NONE}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_4_3_37.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.37)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$r = random(-9,9,1);
+$s = random(1,9,1);
+if($envir{problemSeed}==1){$r=0; $s = 1;};
+$b = -2*$r;
+$c = ($r**2) + $s;
+Context()->noreduce('(-x)-y','(-x)+y');
+$f = Formula("1/(x^2 + $b x + $c)")->reduce;
+$disc = 3*$s;
+($discsquare,$discnonsquare) = (1,$disc);
+for my $p (2,3,5) {
+  while ($discnonsquare % ($p**2) == 0) {
+    ($discsquare,$discnonsquare) = ($discsquare * $p**2, $discnonsquare / $p**2);
+  }
+}
+$G = gcd(gcd(3*$3,sqrt($discsquare)),3);
+$A = 3*$r/$G;
+$B = sqrt($discsquare)/$G;
+$C = 3/$G;
+Context("Fraction");
+if ($discnonsquare == 1) {
+  $i = Fraction($A+$B,$C);
+  $j = Fraction($A-$B,$C);
+} else {
+  $i = Formula("($A+$B sqrt($discnonsquare))/$C");
+  $j = Formula("($A-$B sqrt($discnonsquare))/$C");
+}
+($i,$j) = num_sort($i,$j);
+$inflecs = List($i,$j);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-inf,$i]"),Interval("[$j,inf)"));
+$dn = List(Interval("[$i,$j]"));
+$crit = List($r);
+$max = List($r);
+$min = List("none");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given. Find the critical points of [`f`] and use the Second Derivative Test, when possible, to determine the relative extrema. (Note: these are the same functions as in Exercises[$NBSP]*15[$NDASH]*28.)
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Enter the critical points, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical points for which the Second Derivative Test indicates the point is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

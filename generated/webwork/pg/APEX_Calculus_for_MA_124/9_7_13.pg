@@ -1,0 +1,68 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+Context()->flags->set(
+reduceConstants => 0,
+reduceConstantFunctions => 0,
+);
+$taypoly = Formula("1+(1/2)*(x-1)-(1/8)*(x-1)^2+(1/16)*(x-1)^3-(5/128)*(x-1)^4")->reduce();
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the Taylor polynomial of degree [`n\text{,}`] at [`x=c\text{,}`] for the given function.
+
+[`f(x) = \sqrt x\text{,}`] degree [`n=4\text{,}`] at [`c=1\text{.}`]
+
+[_]{$taypoly}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

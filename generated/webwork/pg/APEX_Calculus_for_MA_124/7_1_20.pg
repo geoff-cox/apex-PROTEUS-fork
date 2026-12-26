@@ -1,0 +1,82 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+  $x0 = Compute("pi/6");
+  $x1 = Compute("5*pi/6");
+  $x2 = Compute("3*pi/2");
+
+  $f = Formula("sin(x)");
+  $g = Formula("cos(2x)");
+  $F = Formula("-cos(x)");
+  $G = Formula("sin(2x)/2");
+  $D1 = Formula("$F-$G");
+  $area1 = $D1->eval(x=>$x1) - $D1->eval(x=>$x0);
+  $D2 = Formula("-$D1");
+  $area2 = $D2->eval(x=>$x2) - $D2->eval(x=>$x1);
+  $area = $area1 + $area2;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The functions [`f(x) = \cos(2x)`] and [`g(x) = \sin(x)`] intersect infinitely many times, forming an infinite number of repeated, enclosed regions. Find the areas of these regions.
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+On regions such as [`[\pi/6,5\pi/6]\text{,}`] the area is [`3\sqrt{3}/2\text{.}`] On regions such as [`[-\pi/2,\pi/6]\text{,}`] the area is [`3\sqrt{3}/4\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

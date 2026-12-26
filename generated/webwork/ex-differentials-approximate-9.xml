@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-differentials-approximate-9" assembly-id="ex-differentials-approximate-9">
+  <static seed="469">
+    <statement><p><m>{\sin\mathopen{}\left(3\right)}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.141593</m>
+      </p>
+    </answer>
+    <solution><p>Use <m>y = {\sin\mathopen{}\left(x\right)}\text{;}</m> <m>dy = {\cos\mathopen{}\left(x\right)}\cdot dx</m> with <m>x={3.14159}</m> and <m>dx = {-0.141593}\text{.}</m> Thus <m>dy = {0.141593}\text{;}</m> knowing <m>{\sin\mathopen{}\left(3\right)}={0}\text{,}</m> we have <m>{\sin\mathopen{}\left(3\right)} \approx {0.141593}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_4_15.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$x0 = Compute("pi");
+$dx = 3-$x0;
+Context()->flags->set(tolType=>'absolute',tolerance=>10**-8);
+$f = Compute("sin(x)");
+$df = $f->D('x');
+$x1 = 3;
+$dy = $dx * $df->eval(x=>$x0);
+$y = $f->eval(x=>$x0);
+$r = $y+$dy;
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$given = $f->substitute(x=>Formula("$x1"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use differentials to approximate the given value by hand.
+
+[`[$given]`]
+
+[_]{$r}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+Use [`y = [$f]\text{;}`] [`dy = [$df]\cdot dx`] with [`x=[$x0]`] and [`dx = [$dx]\text{.}`] Thus [`dy = [$dy]\text{;}`] knowing [`[$given]=[$y]\text{,}`] we have [`[$given] \approx [$r]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

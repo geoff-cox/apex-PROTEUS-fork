@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-extreme-values-evaluate-fprime-5" assembly-id="ex-graph-extreme-values-evaluate-fprime-5">
+  <static seed="334">
+    <statement><p><m>f(x) = {1+\frac{\left(x-2\right)^{\frac{2}{3}}}{x}}</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-graph-extreme-values-evaluate-fprime-5-image-1" width="100%">
+<shortdescription>A curve that descends steeply to a cusp at (2,1), and that is relatively flat for x greater than 1.</shortdescription>
+</image>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\text{DNE}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_1_13.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+$f=Formula("1+(x-2)^(2/3)/x");
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+  ymin=-.5,ymax=6.5,%
+  xmin=-1,xmax=11,%
+]
+
+\addplot [firstcurvestyle,infinite,domain=.2:11,samples=101] {(((x-2)^2)^(1/3))/x+1};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 2,1) node [below,black] {\((2,1)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 6,1.42) node [above,black] {\(\left(6,1+\frac{\sqrt[3]{2}}{3}\right)\)} circle (2.4pt);
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = [$f]`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A curve that descends steeply to a cusp at (2,1), and that is relatively flat for x greater than 1.")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(2)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$dne}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(6)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

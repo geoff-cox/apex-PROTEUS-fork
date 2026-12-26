@@ -1,0 +1,99 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.6)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserOneOf.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$r = random(2,9,1);
+($a,$b) = random_subset(2,1..9);
+if($envir{problemSeed}==1){$r=7;$a=2;$b=5};
+Context("Form")->variables->add(r=>"Real",s=>"Real",t=>"Real",A=>"Real",B=>"Real",C=>"Real");
+Context()->reductions->set("(-x)+y" => 1);
+$f = Formula("($a x + $b)/(x^3 + $r x)")->reduce;
+$template = Formula("r/x + (s x + t)/(x^2 + $r)")->reduce,
+@answer = ();
+for my $r (A..C) {
+  for my $s (A..C) {
+    if ($r ne $s) {
+      $t = 'C' if ($r.$s eq 'AB' or $r.$s eq 'BA');
+      $t = 'B' if ($r.$s eq 'AC' or $r.$s eq 'CA');
+      $t = 'A' if ($r.$s eq 'BC' or $r.$s eq 'CB');
+      for my $sr ("","-") {
+        for my $ss ("","-") {
+          for my $st ("","-") {
+            push(@answer,$template->substitute(r=>Formula("$sr $r"), s=>Formula("$ss $s"),t=>Formula("$st $t"))->reduce);
+          }
+        }
+      }
+    }
+  }
+}
+$evaluator = $answer[0]->cmp(
+  bypass_equivalence_test => 1,
+  checker=> sub {
+  my ($correct,$student,$ansHash) = @_;
+  for my $ans (@answer) {
+    if ($ans->cmp->evaluate($student)->{score} == 1) {return 1};
+  }
+  Value->Error("Your answer should use paramaters A, B, and/or C.") unless ($student->usesOneOf(A..C));
+  return 0;
+});
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Decompose without solving for the coefficients, as done in Example[$NBSP]*6.5.2.
+
+[`\ds [$f]`]
+
+[@KeyboardInstructions('Use [|A|]*, [|B|]*, and [|C|]* as needed. Do not actually solve for these coefficients.')@]**
+
+[_]{$evaluator}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

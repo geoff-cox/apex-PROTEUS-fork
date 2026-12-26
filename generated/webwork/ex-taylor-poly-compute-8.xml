@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-taylor-poly-compute-8" assembly-id="ex-taylor-poly-compute-8">
+  <static seed="1039">
+    <statement><p><m>f(x) = x^2\cos(x)\text{,}</m> degree <m>2\text{,}</m> at <m>c=\pi\text{.}</m></p>
+<p><fillin characters="25" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-\left(\pi ^{2}+2\pi \mathopen{}\left(x-\pi \right)\right)+\frac{\pi ^{2}-2}{2}\mathopen{}\left(x-\pi \right)^{2}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_20.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.20)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+Context()->flags->set(
+reduceConstants => 0,
+reduceConstantFunctions => 0,
+);
+$taypoly = Formula("-pi^2-2*pi*(x-pi)+((pi^2-2)/2)*(x-pi)^2")->reduce();
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the Taylor polynomial of degree [`n\text{,}`] at [`x=c\text{,}`] for the given function.
+
+[`f(x) = x^2\cos(x)\text{,}`] degree [`2\text{,}`] at [`c=\pi\text{.}`]
+
+[_]{$taypoly}{25}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

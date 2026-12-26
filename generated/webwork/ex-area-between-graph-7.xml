@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-graph-7" assembly-id="ex-area-between-graph-7">
+  <static seed="995">
+    <statement><p>Between <m>y=2^x</m> and <m>y=4^x\text{,}</m> for <m>0\leq x\leq 1\text{.}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-area-between-graph-7-image-1" width="100%">
+<shortdescription>Graph of the region enclosed by the two functions between x=0 and x=1.</shortdescription>
+</image>
+</statement>
+    <answer>
+      <p>
+        <m>0.721354</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_11.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = Compute("0");
+$x1 = Compute("1");
+$f = Formula("4^x");
+$g = Formula("2^x");
+$F = Formula("4^x/ln(4)");
+$G = Formula("2^x/ln(2)");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+ymin=-.1,ymax=4.1,
+xmin=-.1,xmax=1.1
+]
+
+\addplot [name path=A,firstcurvestyle,domain=-.1:1.1] {2^x} node [shift={(-25pt,-20pt)},black] { \(y=2^x\)};
+\addplot [name path=B,firstcurvestyle,domain=-.1:1.1] {4^x} node [shift={(-45pt,-30pt)},black] { \(y=4^x\)};
+
+\addplot [firstcurvestyle,areastyle] fill between [of=A and B,soft clip={domain=0:1}];
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the shaded region in the given graph.
+
+Between [`y=2^x`] and [`y=4^x\text{,}`] for [`0\leq x\leq 1\text{.}`]
+
+[_]{$area}{10}
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the two functions between x=0 and x=1.")@]*  <<
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

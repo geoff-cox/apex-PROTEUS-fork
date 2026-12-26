@@ -1,0 +1,112 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$h=non_zero_random(-2,2,1);
+$k=non_zero_random(-2,2,1);
+$a=non_zero_random(-1,1,0.05);
+if($envir{problemSeed}==1){$a=0.25;$h=1;$k=2;};
+$f=Formula("$a*(x-$h)^2+$k");
+$fp=$f->D('x');
+if ($a>0) {
+  $fleft  = $h - sqrt(5/$a - $k/$a);
+  $fright = $h + sqrt(5/$a - $k/$a);
+  @fpos = ('center','top');
+  $fpleft = $h-5/2/$a;
+  $fpright = $h+5/2/$a;
+  @fppos = ('left','top');
+} else {
+  $fleft  = $h - sqrt(-5/$a - $k/$a);
+  $fright = $h + sqrt(-5/$a - $k/$a);
+  @fpos = ('center','bottom');
+  $fpleft = $h+5/2/$a;
+  $fpright = $h-5/2/$a;
+  @fppos = ('left','bottom');
+};
+$fleft=max($fleft,-4);
+$fright=min($fright,4);
+$fpleft=max($fpleft,-4);
+$fpright=min($fpright,4);
+$radio=DropDown([
+  'f is the derivative of g.',
+  'g is the derivative of f.'
+],0,showInStatic=>0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+      ymin=-5.1,ymax=5.1,%
+      xmin=-4.3,xmax=4.3,%
+]
+
+\addplot [firstcurvestyle,domain=$fpleft:$fpright] {2*$a*(x-$h)};
+\addplot [secondcurvestyle,domain=$fleft:$fright] {$a*(x-$h)^2+$k};
+\addlegendentry{\(f(x)\)};
+\addlegendentry{\(g(x)\)};
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Graphs of functions [`f`] and [`g`] are given. Identify which function is the derivative of the other.
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"f(x) is a line with slope 2a and x intercept h. g(x) is a parabola with vertex at (h,k)")@]*  <<
+
+[_]{$radio}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

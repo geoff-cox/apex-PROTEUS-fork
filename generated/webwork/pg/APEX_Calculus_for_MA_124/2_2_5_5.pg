@@ -1,0 +1,65 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.5)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$a=random(50,150,10);
+$fa=non_zero_random(-99,99,1);
+$fpa=non_zero_random(-9,9,1);
+$b=$a+random(5,15,5);
+if($envir{problemSeed}==1){$a=100;$fa=-67;$fpa=5;$b=10;};
+$ans=$fa+$fpa*($b-$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Given [`P([$a])=[$fa]`] and [`P'([$a]) = [$fpa]\text{,}`] approximate [`P([$b])\text{.}`]
+
+[_]{$ans}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

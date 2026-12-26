@@ -1,0 +1,110 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.23)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$r = random(-9,9,1);
+$s = random(1,9,1);
+if($envir{problemSeed}==1){$r=0; $s = 1;};
+$b = -2*$r;
+$c = ($r**2) + $s;
+Context()->noreduce('(-x)-y','(-x)+y');
+$f = Formula("1/(x^2 + $b x + $c)")->reduce;
+$disc = 3*$s;
+($discsquare,$discnonsquare) = (1,$disc);
+for my $p (2,3,5) {
+  while ($discnonsquare % ($p**2) == 0) {
+    ($discsquare,$discnonsquare) = ($discsquare * $p**2, $discnonsquare / $p**2);
+  }
+}
+$G = gcd(gcd(3*$3,sqrt($discsquare)),3);
+$A = 3*$r/$G;
+$B = sqrt($discsquare)/$G;
+$C = 3/$G;
+Context("Fraction");
+if ($discnonsquare == 1) {
+  $i = Fraction($A+$B,$C);
+  $j = Fraction($A-$B,$C);
+} else {
+  $i = Formula("($A+$B sqrt($discnonsquare))/$C");
+  $j = Formula("($A-$B sqrt($discnonsquare))/$C");
+}
+($i,$j) = num_sort($i,$j);
+$inflecs = List($i,$j);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-inf,$i]"),Interval("[$j,inf)"));
+$dn = List(Interval("[$i,$j]"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Find the possible points of inflection of [`f\text{.}`]
+
+a.  Find the intervals on which the graph of [`f`] is concave up.
+
+a.  Find the intervals on which the graph of [`f`] is concave down.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Enter the possible points of inflection, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$inflecs}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is concave up, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$up}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is concave down, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dn}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

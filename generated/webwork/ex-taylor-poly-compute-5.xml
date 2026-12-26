@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-taylor-poly-compute-5" assembly-id="ex-taylor-poly-compute-5">
+  <static seed="1036">
+    <statement><p><m>f(x) = \frac1x\text{,}</m> degree <m>5\text{,}</m> at <m>c=4\text{.}</m></p>
+<p><fillin characters="35" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{4}}-0.0625\mathopen{}\left(x-4\right)+0.015625\mathopen{}\left(x-4\right)^{2}-0.00390625\mathopen{}\left(x-4\right)^{3}+0.000976562\mathopen{}\left(x-4\right)^{4}-0.000244141\mathopen{}\left(x-4\right)^{5}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_17.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+Context()->flags->set(
+reduceConstants => 0,
+reduceConstantFunctions => 0,
+);
+$c = random(2,5,1);
+$taypoly = Formula("(1/$c)-(1/$c^2)*(x-$c)+(1/$c^3)*(x-$c)^2-(1/$c^4)*(x-$c)^3+(1/$c^5)*(x-$c)^4-(1/$c^6)*(x-$c)^5")->reduce();
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the Taylor polynomial of degree [`n\text{,}`] at [`x=c\text{,}`] for the given function.
+
+[`f(x) = \frac1x\text{,}`] degree [`5\text{,}`] at [`c=[$c]\text{.}`]
+
+[_]{$taypoly}{35}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

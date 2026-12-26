@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.5)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+$f = list_random(Fraction(1,2),Fraction(3,4),Fraction(2,3),Fraction(3,5),Fraction(4,5));
+$speed = random(45,55,5);
+$rate = random(70,90,5);
+if($envir{problemSeed}==1){$f=Fraction(1,2);$speed=50;$rate=80;};
+Context("Numeric");
+Context()->flags->set(reduceConstants=>0);
+$a = Compute("$rate*sqrt(2)-$speed");
+$a = NumberWithUnits("$a mi/h");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the traffic situation introduced in Example[$NBSP]*4.2.6. How fast is the "other car" traveling if the officer and the other car are each [`[$f]`] mile from the intersection, the other car is traveling _due west_, the officer is traveling north at [`[$speed]\,\text{mph}\text{,}`] and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$a}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

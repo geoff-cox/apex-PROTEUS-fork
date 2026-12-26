@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-pulley-2" assembly-id="ex-related-rates-pulley-2">
+  <static seed="442">
+    <introduction><p>Consider the situation described in Exercise<nbsp/>4.2.12. Suppose the man starts <m>{40\ {\rm ft}}</m> from the weight and begins to walk away at a rate of <m>{3\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}}\text{.}</m></p>
+</introduction>
+    <task>
+      <statement><p>How long is the rope?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>80\ {\rm ft}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>How fast is the weight rising after the man has walked <m>10</m> feet?</p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>2.57248\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>How fast is the weight rising after the man has walked <m>30</m> feet?</p>
+<p><fillin characters="20" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>2.75744\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>How far must the man walk to raise the weight all the way to the pulley?</p>
+<p><fillin characters="20" name="AnSwEr0004"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>74.162\ {\rm ft}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_13.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+# Height is fixed at 30 ft
+# Need an initial distance that makes a Pythagorean triple with 30
+$b = random(40,72,224);
+$speed = random(2,4,1);
+if($envir{problemSeed}==1){$b=40;$speed=2;};
+$bU = NumberWithUnits("$b ft");
+$speedU = NumberWithUnits("$speed ft/s");
+$c = sqrt(30**2 + $b**2);
+$length = 30 + $c;
+$lengthU = NumberWithUnits("$length ft");
+$newb = $b+10;
+$newc = sqrt(30**2 + $newb**2);
+$newrate = $newb/$newc * $speed;
+$newrateU = NumberWithUnits("$newrate ft/s");
+$newnewb = $b+30;
+$newnewc = sqrt(30**2 + $newnewb**2);
+$newnewrate = $newnewb/$newnewc * $speed;
+$newnewrateU = NumberWithUnits("$newnewrate ft/s");
+$far = sqrt($length**2 - 30**2);
+$farU = NumberWithUnits("$far ft");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the situation described in Exercise[$NBSP]*4.2.12. Suppose the man starts [`[$bU]`] from the weight and begins to walk away at a rate of [`[$speedU]\text{.}`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How long is the rope?
+
+[_]{$lengthU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How fast is the weight rising after the man has walked [`10`] feet?
+
+[_]{$newrateU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How fast is the weight rising after the man has walked [`30`] feet?
+
+[_]{$newnewrateU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How far must the man walk to raise the weight all the way to the pulley?
+
+[_]{$farU}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

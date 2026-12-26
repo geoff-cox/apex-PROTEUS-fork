@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-concavity-deriv-crit-6" assembly-id="ex-graph-concavity-deriv-crit-6">
+  <static seed="1">
+    <statement><p><m>f(x)={3x^{4}+8x^{3}-6x^{2}-24x+7}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-1.54858</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0.21525</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_4_3_48.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.48)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($r,$s,$t) = random_subset(3,-5..-1,1..5);
+$k = list_random(-12,-8,-4,4,8,12);
+if ($k % 3 != 0) {
+  do {$t = non_zero_random(-($r+$s) % 3 - 6, -($r+$s) % 3 + 6, 3)} until ($t != $r and $t != $s);
+}
+($r,$s,$t) = num_sort($r,$s,$t);
+$e = non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$r=-1; $s=1; $t=2; $k=12;};
+$a = $k/4;
+$b = $k*($r+$s+$t)/3;
+$c = $k*($s*$t+$r*$s+$r*$t)/2;
+$d = $k*$r*$s*$t;
+Context("Fraction");
+Context()->noreduce('(-x)-y','(-x)+y');
+$f = Formula("$a x^4 + $b x^3 + $c x^2 + $d x + $e")->reduce;
+$disc = 9*($b)**2 - 24*$a*$c;
+($discsquare,$discnonsquare) = (1,$disc);
+for my $p (2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251) {
+  while ($discnonsquare % ($p**2) == 0) {
+    ($discsquare,$discnonsquare) = ($discsquare * $p**2, $discnonsquare / $p**2);
+  }
+}
+$G = gcd(gcd(3*$b,sqrt($discsquare)),12*$a);
+$A = -3*$b/$G;
+$B = sqrt($discsquare)/$G;
+$C = 12*$a/$G;
+if ($discnonsquare == 1) {
+  $i = Fraction($A+$B,$C);
+  $j = Fraction($A-$B,$C);
+} else {
+  $i = Formula("($A+$B sqrt($discnonsquare))/$C");
+  $j = Formula("($A-$B sqrt($discnonsquare))/$C");
+}
+($i,$j) = num_sort($i,$j);
+$inflecs = List($i,$j);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("(-inf,$i]"),Interval("[$j,inf)"));
+$dn = List(Interval("[$i,$j]"));
+($up,$dn) = ($dn,$up) if ($a < 0);
+$crit = List($r,$s,$t);
+$max = ($a > 0) ? List($s) : List($r,$t);
+$min = ($a > 0) ? List($r,$t): List($s);
+$fpmax = List($i);
+$fpmin = List($j);
+($fpmax,$fpmin) = ($fpmin,$fpmax) if ($a < 0);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given. Find the [`x`] values where [`\fp(x)`] has a relative maximum or minimum. (Note: these are the same functions as in Exercises[$NBSP]*15[$NDASH]*28.)
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Enter the points where [`\fp(x)`] has a relative maximum, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$fpmax}{30}
+
+[@KeyboardInstructions('Enter the points where [`\fp(x)`] has a relative minimum, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$fpmin}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.40)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+do {($a,$b,$c) = random_subset(3,-9..-1,1..9);} until ((-$c)^2 + $a*(-$c) + $b != 0);
+if($envir{problemSeed}==1){$a=2;$b=-5;$c=-3;};
+Context("Fraction");
+Context()->variables->set(x => {limits => [-$c-2,-$c+2]});
+$f = Formula("(x^2 + $a x + $b)/(x + $c)")->reduce;
+$F = FormulaUpToConstant("(x+$c)^2/2 + ($a-2*$c)(x+$c) + (($c)^2 - $a*$c + $b)ln(abs(x+$c))")->reduce;
+$F->{test_at} = [[-$c-2],[-$c+2]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving rational functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

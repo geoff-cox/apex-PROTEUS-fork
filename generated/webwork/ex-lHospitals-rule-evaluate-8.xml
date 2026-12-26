@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-lHospitals-rule-evaluate-8" assembly-id="ex-lHospitals-rule-evaluate-8">
+  <static seed="912">
+    <statement><p><me>\lim\limits_{x\to 0} \frac{{\sin\mathopen{}\left(ax\right)} }{{\sin\mathopen{}\left(bx\right)}}</me></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{a\cos\mathopen{}\left(a\cdot 0\right)}{b\cos\mathopen{}\left(b\cdot 0\right)}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_7_4_16.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.7.4.16)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->variables->add(a=>"Real",b=>"Real");
+$xlim = 0;
+$fu = Formula("sin(a*x)");
+$fl = Formula("sin(b*x)");
+$dfu = $fu->D('x');
+$dfl = $fl->D('x');
+if ($dfl->substitute(x=>$xlim)==Formula("0")) {
+  $l = Compute("inf");
+}
+else {
+  $l = $dfu->substitute(x=>$xlim) / $dfl->substitute(x=>$xlim);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit using l'Hospital's rule.
+
+[```\lim\limits_{x\to 0} \frac{[$fu] }{[$fl]}```]
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

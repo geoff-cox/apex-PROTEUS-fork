@@ -1,0 +1,88 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$radio=DropDown([
+  'f is the derivative of g.',
+  'g is the derivative of f.'
+],1,showInStatic=>0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+      ymin=-5.5,ymax=5.5,%
+      xmin=-5.5,xmax=5.5,%
+]
+
+\addplot [firstcurvestyle,domain=-5.5:-.182,samples=40] {1/x};
+\addplot [secondcurvestyle,domain=-5.5:-.426,samples=40] {-1/x^2};
+\addplot [firstcurvestyle,domain=.182:5.5,samples=40] {1/x};
+\addplot [secondcurvestyle,domain=.426:5.5,samples=40] {-1/x^2};
+\addlegendentry{\(f(x)\)};
+\addlegendentry{\(g(x)\)};
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Graphs of functions [`f`] and [`g`] are given. Identify which function is the derivative of the other.
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"f is a hyperbola with curves in the first and the third quadrant and g is a hyperbola with curves in the third and the fourth quadrant.")@]*  <<
+
+[_]{$radio}{5}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

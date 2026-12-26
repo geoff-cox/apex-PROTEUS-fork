@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-sand-cone" assembly-id="ex-related-rates-sand-cone">
+  <static seed="444">
+    <statement><p>A company that produces landscaping materials is dumping sand into a conical pile. The sand is being poured at a rate of <m>{3\ {\textstyle\frac{\rm\mathstrut ft^{3}}{\rm\mathstrut s}}}\text{.}</m> The physical properties of the sand, in conjunction with gravity, ensure that the cone<rsq/>s height is roughly <m>{{\frac{5}{7}}}</m> the length of the diameter of the circular base.</p>
+<p>How fast is the cone rising when it has a height of <m>40</m> feet?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.00121802\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut s}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_15.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$rate = random(3,8,1);
+$nd = list_random([2,3],[4,5],[4,7],[5,6],[5,7],[5,8]);
+$height = random(20,40,5);
+if($envir{problemSeed}==1){$rate=5;$nd=[2,3];$height=30;};
+$rateU = NumberWithUnits("$rate ft^3/s");
+Context("Fraction");
+$frac = Fraction($nd->[0],$nd->[1]);
+Context("Numeric");
+$speed = 4*$frac**2/pi/$height**2*$rate;
+$speedU = NumberWithUnits("$speed ft/s");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A company that produces landscaping materials is dumping sand into a conical pile. The sand is being poured at a rate of [`[$rateU]\text{.}`] The physical properties of the sand, in conjunction with gravity, ensure that the cone's height is roughly [`[$frac]`] the length of the diameter of the circular base.
+
+How fast is the cone rising when it has a height of [`[$height]`] feet?
+
+[_]{$speedU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

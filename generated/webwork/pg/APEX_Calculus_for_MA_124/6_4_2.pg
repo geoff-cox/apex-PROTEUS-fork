@@ -1,0 +1,65 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.2)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserOneOf.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+if($envir{problemSeed}==1){$m=5;};
+Context()->variables->add(theta=>['Real',TeX=>'\theta']);
+$integrand = Formula("sqrt($m^2-x^2)");
+$answer = OneOf(Formula("$m*sin(theta)"),Formula("$m*cos(theta)"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+If one uses Trigonometric Substitution on an integrand containing [`[$integrand]\text{,}`] then one should set [`x`] equal to what?
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

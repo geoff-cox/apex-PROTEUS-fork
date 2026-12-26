@@ -1,0 +1,78 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$ans=Compute("17x-205");
+$ev=$ans->cmp(checker=>sub{my($correct,$student,$self )=@_;
+  return 0 if ($student->D('x') == Formula("0"));
+  return 0 unless ($student->D('x')->D('x') == Formula("0"));
+  return 1;
+});
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Give an example of a function where [`\fp(x) \neq 0`] and [`\fpp(x) = 0\text{.}`]
+
+[@KeyboardInstructions('Enter the formula for the function _without_ the "[`f(x)=`]".')@]**
+
+[_]{$ev}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+One answer is [`f(x) = 17x-205\text{.}`] Any linear function with nonzero slope will do.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

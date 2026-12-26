@@ -1,0 +1,167 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-incr-decr-intervals-3" assembly-id="ex-graph-incr-decr-intervals-3">
+  <static seed="368">
+    <statement><p><m>f(x)={x^{3}+11x^{2}+35x+7}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+<p><fillin characters="30" name="AnSwEr0003"/></p>
+<p><fillin characters="30" name="AnSwEr0004"/></p>
+<p><fillin characters="30" name="AnSwEr0005"/></p>
+<p><fillin characters="30" name="AnSwEr0006"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\left(-\infty ,\infty \right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-5, -{\frac{7}{3}}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left(-\infty ,-5\right], \left[-2.33333,\infty \right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left[-5,-2.33333\right]</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-5</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-{\frac{7}{3}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_3_17.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+#roots of derivative
+do {
+  $s = Fraction(list_random(1,2,4,5,7,8)*list_random(-1,1), list_random(3,6,9)); # make b div by 3
+  ($a,$b) = $s->value;
+  if ($a % 2 == 0) {$t = Fraction(non_zero_random(-8,8,2),random(1,9,2));}
+  elsif ($b % 2 == 0) {$t = Fraction(random(-9,9,2),random(2,8,2));}
+  else {$t = Fraction(random(-9,9,2),random(1,9,2));}
+} until ($s != $t);
+($c,$d) = $t->value;
+# f'(x) = (bx - a)(dx - c) = bd x^2 - (bc+ad) x + ac
+($m,$n) = num_sort($s,$t);
+$crit=List($m,$n);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$A = $b*$d/3;
+$B = -($b*$c+$a*$d)/2;
+$C = $a*$c;
+$D = non_zero_random(-9,9,1);
+$f = Formula("$A x^3 + $B x^2 + $C x + $D")->reduce;
+$domain = Compute("(-inf,inf)");
+$inc = $inc = List(Interval("(-inf,$m]"),Interval("[$n,inf)"));
+$dec = List(Interval("[$m,$n]"));
+$max = List($m);
+$min = List($n);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Give the domain of [`f\text{.}`]
+
+a.  Find the critical numbers of [`f\text{.}`]
+
+a.  Find the intervals on which [`f`] is increasing.
+
+a.  Find the intervals on which [`f`] is decreasing.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative maximum.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative minimum.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Give the domain of [`f`] using interval notation. Use [|U|]* for union if the domain consists of more than one interval.')@]**
+
+[_]{$domain}{30}
+
+[@KeyboardInstructions('Enter the critical numbers of [`f\text{,}`] separating with commas if needed. If there are no critical numbers, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is increasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$inc}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is decreasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dec}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

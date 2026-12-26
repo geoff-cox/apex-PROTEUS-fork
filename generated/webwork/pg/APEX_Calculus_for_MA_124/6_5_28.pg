@@ -1,0 +1,73 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.28)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = 0;
+$b = random(2,9,1);
+$r = random(-9,-1,1);
+($m,$n) = random_subset(2,2..5);
+($A,$B) = random_subset(2,-9..-1,1..9);
+if($envir{problemSeed}==1){$b=5;$r=-4;$m=3;$n=2;$A=5;$B=-1;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("(($A*$m+$B)x+($A*$n-$B*$r))/(($m x + $n)(x-$r))")->reduce;
+$F = Formula("$A ln(abs(x-$r)) + $B/$m ln(abs($m x+$n))")->reduce;
+$answer = $F->eval(x=>$b) - $F->eval(x=>$a);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$a]}^{[$b]} [$f]\, dx`]
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

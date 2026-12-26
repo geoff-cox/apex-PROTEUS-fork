@@ -1,0 +1,73 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.7.4.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$xlim = pi;
+$fu = Formula("sin(x)");
+$fl = Formula("x-pi");
+$dfu = $fu->D('x');
+$dfl = $fl->D('x');
+if ($dfl->eval(x=>$xlim)==0) {
+  $l = Compute("inf");
+}
+else {
+  $l = $dfu->eval(x=>$xlim) / $dfl->eval(x=>$xlim);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given limit using l'Hospital's rule.
+
+[```\lim\limits_{x\to \pi} \frac{[$fu] }{[$fl]}```]
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

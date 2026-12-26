@@ -1,0 +1,74 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.86)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($lbindex,$ubindex) = num_sort(random_subset(2,0..8));
+if($envir{problemSeed}==1){$lbindex=5;$ubindex=7;};
+($lb,$ub) = (-2,'-sqrt(3)','-sqrt(2)',-1,0,1,'sqrt(2)','sqrt(3)',2)[$lbindex,$ubindex];
+Context()->flags->set(reduceConstantFunctions=>0);
+$lb = Formula("$lb");
+$ub = Formula("$ub");
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("1/sqrt(4 - x^2)")->reduce;
+$A = Real("arcsin($ub/2) - arcsin($lb/2)");
+$frac = Fraction($A/pi);
+$A = Formula("$frac pi")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$lb]}^{[$ub]} [$f] \, dx`]
+
+[_]{$A}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

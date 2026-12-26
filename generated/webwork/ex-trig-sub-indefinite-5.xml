@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-trig-sub-indefinite-5" assembly-id="ex-trig-sub-indefinite-5">
+  <static seed="817">
+    <statement><p><m>\ds \int \sqrt{x^2-1}\, dx</m></p>
+<p><fillin characters="50" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{2}}x\sqrt{x^{2}-1}-{\frac{1}{2}}\ln\mathopen{}\left(\left|x+\sqrt{x^{2}-1}\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_4_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+Context()->variables->set(x=>{limits=>[1,5]});
+$F = FormulaUpToConstant("1/2 x sqrt(x^2 - 1) - 1/2 ln(abs(x+sqrt(x^2 - 1)))");
+$F->{test_at} = [-2,-3,-4];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Apply Trigonometric Substitution to evaluate the indefinite integral.
+
+[`\ds \int \sqrt{x^2-1}\, dx`]
+
+[_]{$F}{50}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

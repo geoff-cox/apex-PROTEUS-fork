@@ -1,0 +1,98 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.5)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = 0;
+$x1 = Compute("2*pi");
+$f = Formula("x/2+3");
+$g = Formula("1/2*cos(x)+1");
+$F = Formula("x^2/4+3x");
+$G = Formula("1/2*sin(x)+x");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+xtick=\empty,
+extra x ticks={3.14,6.28},
+extra x tick labels={\(\pi\),\(2\pi\)},
+ymin=-.2,ymax=6.5,
+xmin=-1,xmax=7
+]
+
+\addplot [name path=A,firstcurvestyle,domain=-.9:6.5,samples=40] {.5*cos(deg(x))+1} node [shift={(-50pt,7pt)} ,black] { \(y=\frac12\cos(x) +1\)};
+\addplot [name path=B,firstcurvestyle,domain=-.9:6.5] {.5*x+3}node [shift={(-50pt,-5pt)} ,black] { \(y=\frac12x+3\)};
+
+\addplot [firstcurvestyle,areastyle] fill between [of=A and B,soft clip={domain=0:2*pi}];
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the shaded region in the given graph.
+
+Between [`y=\frac12 x +3`] and [`y=\frac12\cos(x)+1\text{,}`] for [`0\leq x\leq 2\pi\text{.}`]
+
+[_]{$area}{10}
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region between two functions between x=0 and x=2pi.")@]*  <<
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

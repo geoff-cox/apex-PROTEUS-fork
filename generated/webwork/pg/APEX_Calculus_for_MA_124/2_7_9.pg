@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.7.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+($m,$b,$x0) = random_subset(3,2..10);
+if($envir{problemSeed}==1){$m=5; $b=10; $x0=2;};
+$f = Formula("$m x + $b");
+$y0 = $f->eval(x=>$x0);
+$point = Point($x0,$y0);
+$fip = Fraction(1,$m);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An invertible function [`f(x)`] is given along with a point that lies on its graph. Using Theorem[$NBSP]*2.7.5, evaluate [`\left(f^{-1}\right)'(x)`] at the indicated value.
+
+The point [`[$point]`] is on the graph of [`f(x) = [$f]\text{.}`] Find [`\left(f^{-1}\right)'([$y0])\text{.}`]
+
+[_]{$fip}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

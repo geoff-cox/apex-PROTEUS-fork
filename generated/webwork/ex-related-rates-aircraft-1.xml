@@ -1,0 +1,198 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-aircraft-1" assembly-id="ex-related-rates-aircraft-1">
+  <static seed="436">
+    <introduction><p>An F-22 aircraft is flying at <m>440\,\text{mph}</m> with an elevation of <m>10300\,\text{ft}</m> on a straight-line path that will take it directly over an anti-aircraft gun.</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-related-rates-aircraft-1-image-1" width="47%">
+<shortdescription>An airplane is shown on the right, over horizontal ground with a gun on the ground to the left.</shortdescription>
+</image>
+<p>How fast (in radians per second) must the gun be able to turn to accurately track the aircraft when the plane is:</p>
+</introduction>
+    <task>
+      <statement><p><m>1</m> mile away?</p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>178.616\ {\textstyle\frac{\rm\mathstrut rad}{\rm\mathstrut hr}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>1/5</m> mile away?</p>
+<p><fillin characters="10" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>223.207\ {\textstyle\frac{\rm\mathstrut rad}{\rm\mathstrut hr}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>Directly overhead?</p>
+<p><fillin characters="10" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>225.553\ {\textstyle\frac{\rm\mathstrut rad}{\rm\mathstrut hr}}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_7.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.7)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "PCCmacros.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+$spd = random(300,800,10);
+$elev = random(5000,15000,100);
+$a = Compute("($elev*$spd*5280)/(5280^2+$elev^2)");
+$aU = NumberWithUnits("$a rad/hr");
+$b = Compute("($elev*$spd*5280)/(1056^2+$elev^2)");
+$bU = NumberWithUnits("$b rad/hr");
+$c = Compute("$spd*5280/$elev"); 
+$cU = NumberWithUnits("$c rad/hr");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}[>=latex,scale=1.3]
+  \begin{scope}
+    \clip (0,0) rectangle (120pt,50pt);
+    \draw [inner color=firstcolor,draw = white] (-10,-25pt) rectangle (180pt,70pt);
+  \end{scope}
+  \draw [top color=treestump, bottom color=white,draw=white] (0,0) rectangle (120pt,-15pt);
+  \draw (0,0) -- (120pt,0);
+  \draw [dashed] (12.5pt,0pt) node [xshift=22pt,yshift=4pt] { \(\theta\)} -- (105pt,35pt);
+  \draw [ultra thick] (12.5pt,0) -- (18pt,4pt);
+  \filldraw [fill=white] (10pt,-2.5pt) rectangle (15pt,2.5pt);
+  \draw [<->] (15pt,-10pt) -- (110pt,-10pt) node [below,pos=.5] { \(x\)};
+  \draw [<->] (120pt,0pt) -- (120pt,35pt) node [right, pos=.5] { $elev ft};
+  \begin{scope}[shift={(105pt,35pt)}]
+    \draw [fill=black] (0,0) rectangle (10pt,2pt);
+    \draw [very thick] (3pt,1pt) -- (6pt,-1.5pt) -- (5pt,0pt);
+    \draw [very thick] (9pt,2pt) -- (9pt,4pt) -- (7pt,2pt);
+  \end{scope}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An F-22 aircraft is flying at [`[$spd]\,\text{mph}`] with an elevation of [`[$elev]\,\text{ft}`] on a straight-line path that will take it directly over an anti-aircraft gun.
+
+>> [@image(insertGraph($image_1), width=>282, alt=>qq"An airplane is shown on the right, over horizontal ground with a gun on the ground to the left.")@]*  <<
+
+How fast (in radians per second) must the gun be able to turn to accurately track the aircraft when the plane is:
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`1`] mile away?
+
+[_]{$aU}{10}
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`1/5`] mile away?
+
+[_]{$bU}{10}
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Directly overhead?
+
+[_]{$cU}{10}
+
+[@KeyboardInstructions('Use [|rad/s|]* for radians per second.')@]**
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.7.18</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding sufficiently accurate Taylor polynomials.</span>
+</h2>
+<div class="para">Find <span class="process-math">\(n\)</span> such that the <span class="process-math">\(n\)</span>th Taylor polynomial of <span class="process-math">\(f(x)=\cos(x)\)</span> at <span class="process-math">\(x=0\)</span> approximates <span class="process-math">\(\cos(2)\)</span> to within <span class="process-math">\(0.001\)</span> of the actual answer. What is <span class="process-math">\(p_n(2)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">Following Taylor’s theorem, we need bounds on the size of the derivatives of <span class="process-math">\(f(x)=\cos(x)\text{.}\)</span> In the case of this trigonometric function, this is easy. All derivatives of cosine are <span class="process-math">\(\pm \sin(x)\)</span> or <span class="process-math">\(\pm \cos(x)\text{.}\)</span> In all cases, these functions are never greater than 1 in absolute value. We want the error to be less than <span class="process-math">\(0.001\text{.}\)</span> To find the appropriate <span class="process-math">\(n\text{,}\)</span> consider the following inequalities:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\frac{\max\abs{f^{(n+1)}(z)}}{(n+1)!}\abs{(2-0)^{(n+1)}} \amp \leq 0.001\\
+\frac1{(n+1)!}\cdot2^{(n+1)} \amp \leq 0.001\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We find an <span class="process-math">\(n\)</span> that satisfies this last inequality with trial-and-error. When <span class="process-math">\(n=8\text{,}\)</span> we have <span class="process-math">\(\ds \frac{2^{8+1}}{(8+1)!} \approx 0.0014\text{;}\)</span> when <span class="process-math">\(n=9\text{,}\)</span> we have <span class="process-math">\(\ds \frac{2^{9+1}}{(9+1)!} \approx 0.000282 \lt 0.001\text{.}\)</span> Thus we want to approximate <span class="process-math">\(\cos(2)\)</span> with <span class="process-math">\(p_9(2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We now set out to compute <span class="process-math">\(p_9(x)\text{.}\)</span> We again need a table of the derivatives of <span class="process-math">\(f(x)=\cos(x)\)</span> evaluated at <span class="process-math">\(x=0\text{.}\)</span> A table of these values is given in <a href="sec_taylor_poly.html#fig_taypoly4a" class="xref" data-knowl="./knowl/xref/fig_taypoly4a.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 9.7.19">Figure 9.7.19</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like">
+<div class="para logical">
+<div class="displaymath process-math">
+\begin{align*}
+f(x) \amp = \cos(x) \amp f(0) \amp = 1\\
+f'(x) \amp = -\sin(x) \amp \fp(0) \amp = 0\\
+\fp'(x) \amp = -\cos(x) \amp \fp'(0) \amp = -1\\
+\fp''(x) \amp = \sin(x) \amp \fp''(0) \amp = 0\\
+f^{(4)}(x) \amp = \cos(x) \amp f^{(4)}(0) \amp =1\\
+f^{(5)}(x) \amp = -\sin(x) \amp f^{(5)}(0) \amp =0\\
+f^{(6)}(x) \amp = -\cos(x) \amp f^{(6)}(0) \amp =-1\\
+f^{(7)}(x) \amp = \sin(x) \amp f^{(7)}(0) \amp =0\\
+f^{(8)}(x) \amp = \cos(x) \amp f^{(8)}(0) \amp =1\\
+f^{(9)}(x) \amp = -\sin(x) \amp f^{(9)}(0) \amp =0
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_taypoly4a-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.7.19<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A table of the derivatives of <span class="process-math">\(f(x)=\cos(x)\)</span> evaluated at <span class="process-math">\(x=0\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 9.7.19"><a tabindex="-1" href="#fig_taypoly4a" title="Copy heading and permalink for Figure 9.7.19" aria-label="Copy heading and permalink for Figure 9.7.19">🔗</a></div></figcaption>
+</figure>
+<div class="para">Notice how the derivatives, evaluated at <span class="process-math">\(x=0\text{,}\)</span> follow a certain pattern. All the odd powers of <span class="process-math">\(x\)</span> in the Taylor polynomial will disappear as their coefficient is <span class="process-math">\(0\text{.}\)</span> While our error bounds state that we need <span class="process-math">\(p_9(x)\text{,}\)</span> our work shows that this will be the same as <span class="process-math">\(p_8(x)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Since we are forming our polynomial at <span class="process-math">\(x=0\text{,}\)</span> we are creating a Maclaurin polynomial, and:</div>
+<div class="displaymath process-math">
+\begin{align*}
+p_8(x) \amp = f(0) + \fp(0)x + \frac{\fpp(0)}{2!}x^2 + \frac{\fp''(0)}{3!}x^3 + \cdots +\frac{f^{(8)}(0)}{8!}x^8\\
+\amp =  1-\frac{1}{2!}x^2+\frac{1}{4!}x^4-\frac{1}{6!}x^6+\frac{1}{8!}x^8\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We finally approximate <span class="process-math">\(\cos(2)\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\cos(2) \approx p_8(2) = -\frac{131}{315} \approx -0.41587\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Our error bound guarantee that this approximation is within <span class="process-math">\(0.001\)</span> of the correct answer. Technology shows us that our approximation is actually within about <span class="process-math">\(0.0003\)</span> of the correct answer.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">
+<a href="sec_taylor_poly.html#fig_taypoly4b" class="xref" data-knowl="./knowl/xref/fig_taypoly4b.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 9.7.20">Figure 9.7.20</a> shows a graph of <span class="process-math">\(y=p_8(x)\)</span> and <span class="process-math">\(y=\cos(x)\text{.}\)</span> Note how well the two functions agree on about <span class="process-math">\((-\pi,\pi)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_taypoly4-3-9" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_taypoly4b.svg" role="img" class="contained" alt="A graph of the cosine function is shown, along with its degree 8 Maclaurin polynomial approximation."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_taypoly4b-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_taypoly4b-2-2-1">The graph <span class="process-math">\(y=\cos(x)\)</span> is given on the interval <span class="process-math">\([-5,5]\text{,}\)</span> along with the graph of <span class="process-math">\(p_8(x)\text{,}\)</span> the degree 8 Maclaurin polynomial approximation of <span class="process-math">\(\cos(x)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_taypoly4b-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="fig_taypoly4b-2-2-2">The image illustrates how well the Maclaurin polynomials approximate the cosine function. With a degree 8 polynomial, there is little to no visible difference between the graphs over the interval <span class="process-math">\((-\pi,\pi)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_taypoly4b-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.7.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x)= \cos(x)\)</span> and its degree 8 Maclaurin polynomial<div class="autopermalink" aria-hidden="true" data-description="Figure 9.7.20"><a tabindex="-1" href="#fig_taypoly4b" title="Copy heading and permalink for Figure 9.7.20" aria-label="Copy heading and permalink for Figure 9.7.20">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 9.7.18.1"><a tabindex="-1" href="#ex_taypoly4-3" title="Copy heading and permalink for Solution 9.7.18.1" aria-label="Copy heading and permalink for Solution 9.7.18.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 9.7.18: Finding sufficiently accurate Taylor polynomials"><a tabindex="-1" href="#ex_taypoly4" title="Copy heading and permalink for Example 9.7.18: Finding sufficiently accurate Taylor polynomials" aria-label="Copy heading and permalink for Example 9.7.18: Finding sufficiently accurate Taylor polynomials">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_taylor_poly.html#ex_taypoly4">In Context</a></span>
+</body>
+</html>

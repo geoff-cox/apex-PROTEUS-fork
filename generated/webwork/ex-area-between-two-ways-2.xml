@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-two-ways-2" assembly-id="ex-area-between-two-ways-2">
+  <static seed="1004">
+    <statement><p>Bounded by <m>y=\sqrt{x}\text{,}</m> <m>y=-2x+3\text{,}</m> and <m>y=-\frac12 x\text{.}</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-area-between-two-ways-2-image-1" width="100%">
+<shortdescription>Graph of the region enclosed by the three functions.</shortdescription>
+</image>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1.66667</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_22.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.22)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+  $x0 = Compute("0");
+  $x1 = Compute("1");
+  $x2 = Compute("2");
+
+  $f1 = Formula("sqrt(x)");
+  $f2 = Formula("-2x+3");
+  $g = Formula("-1/2*x");
+  $F1 = Formula("2/3*x^(3/2)");
+  $F2 = Formula("-x^2+3x");
+  $G = Formula("-x^2/4");
+  $D1 = Formula("$F1-$G");
+  $area1 = $D1->eval(x=>$x1) - $D1->eval(x=>$x0);
+  $D2 = Formula("$F2-$G");
+  $area2 = $D2->eval(x=>$x2) - $D2->eval(x=>$x1);
+  $area = $area1 + $area2;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+ymin=-1.1,ymax=1.1,
+xmin=-.5,xmax=2.5
+]
+
+\addplot [firstcurvestyle,areastyle] coordinates { (0,0)(0.02,0.1414)(0.04,0.2)(0.06,0.2449)(0.08,0.2828)(0.1,0.3162)(0.2,0.4472)(0.3,0.5477)(0.4,0.6325)(0.5,0.7071)(0.6,0.7746)(0.7,0.8367)(0.8,0.8944)(0.9,0.9487)(1.,1.)(2,-1)(0,0)};
+
+\addplot [firstcurvestyle,domain=0:1,samples=60] {sqrt(x)} node [shift={(-40pt,-10pt)} ,black] { \(y=\sqrt{x}\)};
+\addplot [firstcurvestyle,domain=0:2] {-.5*x} node [pos=.3,shift={(5pt,-25pt)},black] { \(y=-\frac12x\)};
+\addplot [firstcurvestyle,domain=1:2] {-2*x+3} node [pos=.5,shift={(25pt,25pt)},black] { \(y=-2x+3\)};
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the enclosed region in two ways:
+
+a.  by treating the boundaries as functions of [`x\text{,}`] and
+
+a.  by treating the boundaries as functions of [`y\text{.}`]
+
+Bounded by [`y=\sqrt{x}\text{,}`] [`y=-2x+3\text{,}`] and [`y=-\frac12 x\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the three functions.")@]*  <<
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

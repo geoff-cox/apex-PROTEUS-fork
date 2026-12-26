@@ -1,0 +1,83 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.64)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+do {($b,$c) = random_subset(2,-9..-1,1..9)} until (($b)**2 != 4*$c);
+$k = non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$b=-7;$c=1;$k=7;};
+$m = -1;
+Context("Fraction");
+Context()->noreduce('(-x)-y','(-x)+y');
+Context()->flags->set(reduceConstantFunctions=>0);
+if (($b)**2 > 4*$c) {
+  ($min, $max) = num_sort((-$b - sqrt(($b)**2 - 4*$c))/2,(-$b + sqrt(($b)**2 - 4*$c))/2);
+  $D = sqrt(($b)**2 - 4*$c);
+  Context()->variables->set(x => {limits => [$min-$D,$max+$D]});
+};
+$denom = Formula("x^2 + $b x + $c")->reduce;
+$numer = Formula("$m x^3 + ($m*$b + $k)x^2 + ($m*$c + $b*$k + 2) x + ($c*$k + $b)")->reduce;
+$f = Formula("($numer)/($denom)");
+$frac = Fraction($m,2);
+$F = FormulaUpToConstant("$frac x^2 + $k x + ln(abs($denom))")->reduce;
+if (($b)**2 > 4*$c) {
+  $F->{test_at} = [[$min-$D],[$max+$D]];
+};
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

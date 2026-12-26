@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-taylor-poly-compute-1" assembly-id="ex-taylor-poly-compute-1">
+  <static seed="1032">
+    <statement><p><m>f(x) = \sqrt x\text{,}</m> degree <m>n=4\text{,}</m> at <m>c=1\text{.}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1+{\frac{1}{2}}\mathopen{}\left(x-1\right)-{\frac{1}{8}}\mathopen{}\left(x-1\right)^{2}+{\frac{1}{16}}\mathopen{}\left(x-1\right)^{3}-{\frac{5}{128}}\mathopen{}\left(x-1\right)^{4}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/9_7_13.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(9.7.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction")->noreduce('(-x)+y') ;
+Context()->flags->set(
+reduceConstants => 0,
+reduceConstantFunctions => 0,
+);
+$taypoly = Formula("1+(1/2)*(x-1)-(1/8)*(x-1)^2+(1/16)*(x-1)^3-(5/128)*(x-1)^4")->reduce();
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the Taylor polynomial of degree [`n\text{,}`] at [`x=c\text{,}`] for the given function.
+
+[`f(x) = \sqrt x\text{,}`] degree [`n=4\text{,}`] at [`c=1\text{.}`]
+
+[_]{$taypoly}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-intro-approx-3" assembly-id="ex-deriv-intro-approx-3">
+  <static seed="142">
+    <statement><p><m>f(x) = {e^{x}}</m> and <m>a=2</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>y-7.77114x = -8.15322</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_1_3_25.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.3.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserImplicitPlane.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=non_zero_random(-5,5,1);
+if($envir{problemSeed}==1){$a=2;};
+Context("ImplicitPlane");
+Context()->variables->are(x=>'Real',y=>'Real');
+$f=Formula("e^x")->reduce;
+$fa=$f->eval(x=>$a);
+$h=0.1;
+$m=($f->eval(x=>$a+$h) - $fa)/$h;
+$tangentline=Compute("y=$m(x-$a)+$fa");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f`] and an [`x`]-value [`a`] are given. Approximate the equation of the tangent line to the graph of [`f`] at [`x=a`] by numerically approximating [`f'(a)\text{,}`] using [`h=0.1\text{.}`]
+
+[`f(x) = [$f]`] and [`a=[$a]`]
+
+[_]{$tangentline}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

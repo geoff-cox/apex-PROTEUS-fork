@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-hyperbolic-tangent-3" assembly-id="ex-hyperbolic-tangent-3">
+  <static seed="883">
+    <statement><p>Find the equation of the tangent line to <m>y=f(x)</m> at <m>x=-\ln(3)\text{,}</m> where <m>f(x) = \tanh(x)\text{.}</m></p>
+<p><m>y =</m><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.36\mathopen{}\left(x-\left(-1.09861\right)\right)+\left(-0.8\right)</m>
+      </p>
+    </answer>
+    <solution><p><m>y=\frac9{25}(x+\ln(3))-\frac45</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_6_3_25.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.6.3.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = -ln(3);
+$f = Formula("tanh(x)");
+$df = $f->D('x');
+$m = $df->eval(x=>$x0);
+$y0 = $f->eval(x=>$x0);
+$line = Formula("$m*(x - $x0) + $y0");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the equation of the line tangent to the function at the given [`x`]-value.
+
+Find the equation of the tangent line to [`y=f(x)`] at [`x=-\ln(3)\text{,}`] where [`f(x) = \tanh(x)\text{.}`]
+
+[`y = `][_]{$line}{20}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+[`y=\frac9{25}(x+\ln(3))-\frac45`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

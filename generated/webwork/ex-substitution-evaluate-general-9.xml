@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-evaluate-general-9" assembly-id="ex-substitution-evaluate-general-9">
+  <static seed="710">
+    <statement><p><m>\ds \int {\frac{4x^{3}+11x^{2}-21x+8}{x^{2}+3x-5}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>2x^{2}-x+\ln\mathopen{}\left(\left|x^{2}+3x-5\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_61.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.61)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+do {($b,$c) = random_subset(2,-9..-1,1..9)} until (($b)**2 != 4*$c);
+$m = random(2,4,1);
+$k = non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$b=3;$c=5;$m=3;$k=-5;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+if (($b)**2 > 4*$c) {
+  ($min, $max) = num_sort((-$b - sqrt(($b)**2 - 4*$c))/2,(-$b + sqrt(($b)**2 - 4*$c))/2);
+  $D = sqrt(($b)**2 - 4*$c);
+  Context()->variables->set(x => {limits => [$min-$D,$max+$D]});
+};
+$denom = Formula("x^2 + $b x + $c")->reduce;
+$numer = Formula("$m x^3 + ($m*$b + $k)x^2 + ($m*$c + $b*$k + 2) x + ($c*$k + $b)")->reduce;
+$f = Formula("($numer)/($denom)");
+$frac = Fraction($m,2);
+$F = FormulaUpToConstant("$frac x^2 + $k x + ln(abs($denom))")->reduce;
+if (($b)**2 > 4*$c) {
+  $F->{test_at} = [[$min-$D],[$max+$D]];
+};
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

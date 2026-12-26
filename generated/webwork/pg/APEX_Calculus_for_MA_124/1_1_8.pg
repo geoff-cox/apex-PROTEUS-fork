@@ -1,0 +1,144 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.8)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+do {
+  $a = random(-1,1,1);
+  $b = non_zero_random(-5,5,1);
+  $c = non_zero_random(-5,5,1);
+  $d = non_zero_random(-5,5,1);
+  if ($envir{problemSeed} == 1){
+    ($a,$b,$c,$d) = (0,-3,1,-5);
+  };
+  $f = Formula("x^3 + $b x^2 + $c x + $d")->reduce;
+  $l = $f->eval(x => $a);
+} until ($l != 0);
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_)} (@tabin);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[grid=both]
+    \addplot+[infinite,domain=-2:2] {$f};
+    % Be sure to include some area above and below x-axis
+    \addplot[mark=none] coordinates {(0,5) (0,-5)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to [$a]}\left([$f]\right)`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"The graph of the function for this exercise. When x is close to $a, y appears to be close to $l")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`[$f]`] is close to [`[$l]\text{.}`] So [`\lim_{x\to [$a]}\left([$f]\right)=[$l]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

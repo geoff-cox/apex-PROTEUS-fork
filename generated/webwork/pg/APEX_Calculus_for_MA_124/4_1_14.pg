@@ -1,0 +1,76 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.1.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "contextFiniteSolutionSets.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$f = Compute('x^2-1');
+$g = Compute('sin(x)');
+Context("FiniteSolutionSets");
+Context()->flags->remove("NumberCheck");
+Context()->flags->set(preferSetNotation=>0);
+Context()->flags->set(tolType=>'absolute',tolerance=>0.0005);
+$L = Formula("{-0.63673265080528201089,1.4096240040025962492}");
+$showwork = q![@ explanation_box(message => "Show the steps you took using Newton's Method.") @]*!;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Newton's Method to approximate when the given functions are equal, accurate to 3 places after the decimal. Use technology to obtain good initial approximations.
+
+[`f(x)=[$f]\text{,}`] [`g(x)=[$g]`]
+
+[@KeyboardInstructions('Use commas to separate solutions.')@]**
+
+[_]{$L}{50}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

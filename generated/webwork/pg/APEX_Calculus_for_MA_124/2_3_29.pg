@@ -1,0 +1,86 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.29)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=non_zero_random(-4,4,1);
+$b=random(-4,4,1);
+$c=random(-1,1,2);
+if($envir{problemSeed}==1){$a=1;$b=0;$c=-1;};
+Context()->variables->are(t=>'Real');
+$f=Formula("$a t^2 + $b t + $c e^t")->reduce;
+$d[0] = $f->D('t')->reduce;
+for my $i (1..3) {
+  $d[$i] = $d[$i-1]->D('t')->reduce;
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Compute the first four derivatives of the given function.
+
+[`h(t) = [$f]`]
+
+[@KeyboardInstructions('Enter the first derivative.')@]**
+
+[_]{$d[0]}{15}
+
+[@KeyboardInstructions('Enter the second derivative.')@]**
+
+[_]{$d[1]}{15}
+
+[@KeyboardInstructions('Enter the third derivative.')@]**
+
+[_]{$d[2]}{15}
+
+[@KeyboardInstructions('Enter the fourth derivative.')@]**
+
+[_]{$d[3]}{15}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

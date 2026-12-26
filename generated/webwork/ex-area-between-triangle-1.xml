@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-triangle-1" assembly-id="ex-area-between-triangle-1">
+  <static seed="1008">
+    <statement><p><m>(1, 1)\text{,}</m><m>(2, 3)\text{,}</m> and <m>(3, 3)</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_27.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.27)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+@p1 = (1,1);
+@p2 = (2,3);
+@p3 = (3,3);
+$area = 1/2*($p1[1]*($p2[0]-$p3[0])+$p2[1]*($p3[0]-$p1[0]) + $p3[1]*($p1[0] - $p2[0]));
+$area = Formula(abs($area));
+$s1 = join(", ", @p1);
+$s2 = join(", ", @p2);
+$s3 = join(", ", @p3);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the triangle formed by the given three points.
+
+[`([$s1])\text{,}`][`([$s2])\text{,}`] and [`([$s3])`]
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

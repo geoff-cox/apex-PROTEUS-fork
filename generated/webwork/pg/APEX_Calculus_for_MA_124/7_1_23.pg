@@ -1,0 +1,99 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.23)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$x0 = Compute("-1");
+$x1 = Compute("2");
+$f = Formula("x+2");
+$g = Formula("x^2");
+$F = Formula("x^2/2+2x");
+$G = Formula("x^3/3");
+$D = Formula("$F-$G");
+$area = $D->eval(x=>$x1) - $D->eval(x=>$x0);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+ymin=-.1,ymax=4.5,
+xmin=-1.5,xmax=2.5
+]
+
+\addplot [firstcurvestyle,areastyle] coordinates { (-1.,1.)(-0.9,0.81)(-0.8,0.64)(-0.7,0.49)(-0.6,0.36)(-0.5,0.25)(-0.4,0.16)(-0.3,0.09)(-0.2,0.04)(-0.1,0.01)(0,0)(0.1,0.01)(0.2,0.04)(0.3,0.09)(0.4,0.16)(0.5,0.25)(0.6,0.36)(0.7,0.49)(0.8,0.64)(0.9,0.81)(1.,1.)(1.1,1.21)(1.2,1.44)(1.3,1.69)(1.4,1.96)(1.5,2.25)(1.6,2.56)(1.7,2.89)(1.8,3.24)(1.9,3.61)(2.,4.)(-1,1)};
+
+\addplot [firstcurvestyle,domain=-1:2] {x^2} node [shift={(0pt,-60pt)} ,black] { \(y=x^2\)};
+\addplot [firstcurvestyle,domain=-1:2] {x+2} node [pos=.5,shift={(10pt,35pt)},black] { \(y=x+2\)} (axis cs:-1,1);
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the enclosed region in two ways:
+
+a.  by treating the boundaries as functions of [`x\text{,}`] and
+
+a.  by treating the boundaries as functions of [`y\text{.}`]
+
+Between the curves [`y=x+2`] and [`y=x^2\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the line and parabola.")@]*  <<
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

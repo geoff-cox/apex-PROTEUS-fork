@@ -1,0 +1,108 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "PGessaymacros.pl",
+  "contextPiecewiseFunction.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("PiecewiseFunction");
+@choices=('Yes.',
+  'No.'
+);
+@answer=(DropDown(~~@choices,0,showInStatic=>0),DropDown(~~@choices,0,showInStatic=>0));
+$showwork = '[@ explanation_box(message => "If not, explain why not.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Determine if [`f`] is continuous at the indicated values.
+
+[`f(x)=\begin{cases}1\amp x=0\\\frac{\sin(x)}{x}\amp x\neq0\end{cases}`]
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`0\text{?}`]
+
+[_]{$answer[0]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+Is [`f`] is continuous at [`\pi\text{?}`]
+
+[_]{$answer[1]}{5}
+
+[$showwork]**
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

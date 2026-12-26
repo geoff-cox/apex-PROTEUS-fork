@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-trig-sub-indefinite-10" assembly-id="ex-trig-sub-indefinite-10">
+  <static seed="822">
+    <statement><p><m>\ds \int {\frac{2}{\sqrt{x^{2}+6}}}\, dx</m></p>
+<p><fillin characters="50" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>2\ln\mathopen{}\left(\frac{x}{2.44949}+\sqrt{\frac{x^{2}}{6}+1}\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_4_14.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = random(2,9,1);
+$b = list_random(2,3,5,6,7,10,11,13,14,15);
+if($envir{problemSeed}==1){$a=8;$b=2};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("$a/sqrt(x^2 + $b)");
+$F = FormulaUpToConstant("$a ln(x/sqrt($b) + sqrt(x^2/$b + 1))")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Apply Trigonometric Substitution to evaluate the indefinite integral.
+
+[`\ds \int [$f]\, dx`]
+
+[_]{$F}{50}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

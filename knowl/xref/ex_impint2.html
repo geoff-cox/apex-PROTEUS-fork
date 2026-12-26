@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.8</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Improper integration and L’Hospital’s Rule.</span>
+</h2>
+<div class="para">Evaluate the improper integral <span class="process-math">\(\ds \int_1^\infty \frac{\ln(x) }{x^2}\, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">This integral will require the use of Integration by Parts. Let <span class="process-math">\(u = \ln(x)\)</span> and <span class="process-math">\(dv = 1/x^2\, dx\text{.}\)</span> Then<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_impint2.svg" role="img" class="contained" alt="Graph of lx(x)/x^2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_impint2-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_impint2-2-2-1">The <span class="process-math">\(y\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(0.4\)</span> and the <span class="process-math">\(x\)</span> axis is drawn from <span class="process-math">\(0\)</span> to <span class="process-math">\(10\text{.}\)</span> From left to right, the function <span class="process-math">\(f(x) = \frac{\ln(x) }{x^2}\)</span> starts at point <span class="process-math">\((1,0)\)</span> it rises sharply, reaches a height of <span class="process-math">\(0.2\)</span> near <span class="process-math">\(x= 1.5\)</span> then it decreases gently until <span class="process-math">\(x=10\)</span> but stays a bit above the <span class="process-math">\(x\)</span> axis. The area under the curve until <span class="process-math">\(x=10\)</span> is shaded.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_impint2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.8.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) = \frac{\ln(x) }{x^2}\)</span> in <a href="sec_improper_integration.html#ex_impint2" class="xref" data-knowl="./knowl/xref/ex_impint2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 6.8.8: Improper integration and L’Hospital’s Rule">Example 6.8.8</a><div class="autopermalink" aria-hidden="true" data-description="Figure 6.8.9"><a tabindex="-1" href="#fig_impint2" title="Copy heading and permalink for Figure 6.8.9" aria-label="Copy heading and permalink for Figure 6.8.9">🔗</a></div></figcaption>
+</figure>
+<div class="para logical">
+<div class="displaymath process-math">
+\begin{align*}
+\int_1^\infty\frac{\ln(x) }{x^2}\, dx \amp = \lim_{b\to\infty}\int_1^b\frac{\ln(x) }{x^2}\, dx\\
+\amp =  \lim_{b\to\infty}\left(-\frac{\ln(x) }{x}\Big|_1^b +\int_1^b \frac{1}{x^2} \, dx \right)\\
+\amp =  \lim_{b\to\infty} \left.\left(-\frac{\ln(x) }{x} -\frac1x\right)\right|_1^b\\
+\amp =	\lim_{b\to\infty} \left(-\frac{\ln(b) }{b}-\frac1b - \left(-\ln(1) -1\right)\right).
+\end{align*}
+</div>
+<div class="para intertext">The <span class="process-math">\(1/b\)</span> and <span class="process-math">\(\ln(1)\)</span> terms go to 0, leaving <span class="process-math">\(\lim\limits_{b\to\infty} -\frac{\ln(b) }b + 1\text{.}\)</span> We need to evaluate <span class="process-math">\(\lim\limits_{b\to\infty} \frac{\ln(b) }{b}\)</span> with l’Hospital’s Rule. We have:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\lim_{b\to\infty}\frac{\ln(b) }b \amp \stackrel{\,\text{ by LHR }  \,}{=} \lim_{b\to\infty} \frac{1/b}{1}\\
+\amp = 0.
+\end{align*}
+</div>
+<div class="para intertext">Thus the improper integral evaluates as:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\int_1^\infty\frac{\ln(x) }{x^2}\, dx \amp = 1\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_impint2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.8.8.1"><a tabindex="-1" href="#ex_impint2-3" title="Copy heading and permalink for Solution 6.8.8.1" aria-label="Copy heading and permalink for Solution 6.8.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.8.8: Improper integration and L’Hospital’s Rule"><a tabindex="-1" href="#ex_impint2" title="Copy heading and permalink for Example 6.8.8: Improper integration and L’Hospital’s Rule" aria-label="Copy heading and permalink for Example 6.8.8: Improper integration and L’Hospital’s Rule">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_improper_integration.html#ex_impint2">In Context</a></span>
+</body>
+</html>

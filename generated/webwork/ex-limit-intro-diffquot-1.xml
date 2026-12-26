@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-intro-diffquot-1" assembly-id="ex-limit-intro-diffquot-1">
+  <static seed="15">
+    <statement><p><m>f(x)={2-7x}\text{,}</m> <m>a=3</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<tabular>
+<col halign="center"/>
+<col halign="center"/>
+<row bottom="minor">
+<cell><m>h</m></cell>
+<cell><m>\frac{f(a+h)-f(a)}{h}</m></cell>
+</row>
+<row>
+<cell><fillin characters="5" name="AnSwEr0001"/>
+</cell>
+<cell><fillin characters="10" name="AnSwEr0002"/>
+</cell>
+</row>
+<row>
+<cell><fillin characters="5" name="AnSwEr0003"/>
+</cell>
+<cell><fillin characters="10" name="AnSwEr0004"/>
+</cell>
+</row>
+<row>
+<cell><fillin characters="5" name="AnSwEr0005"/>
+</cell>
+<cell><fillin characters="10" name="AnSwEr0006"/>
+</cell>
+</row>
+<row>
+<cell><fillin characters="5" name="AnSwEr0007"/>
+</cell>
+<cell><fillin characters="10" name="AnSwEr0008"/>
+</cell>
+</row>
+</tabular>
+<p><fillin characters="10" name="AnSwEr0009"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>-0.1</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-7</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-0.01</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-7</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0.01</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-7</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>0.1</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-7</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>-7</m>
+      </p>
+    </answer>
+    <solution><!-- PTX:WARNING: PGML wanted to center align here. -->
+<tabular>
+<col halign="center"/>
+<col halign="center"/>
+<row bottom="minor">
+<cell><m>h</m></cell>
+<cell><m>\frac{f(a+h)-f(a)}{h}</m></cell>
+</row>
+<row>
+<cell><m>-0.1</m></cell>
+<cell><m>{-7}</m></cell>
+</row>
+<row>
+<cell><m>-0.01</m></cell>
+<cell><m>{-7}</m></cell>
+</row>
+<row>
+<cell><m>0.01</m></cell>
+<cell><m>{-7}</m></cell>
+</row>
+<row>
+<cell><m>0.1</m></cell>
+<cell><m>{-7}</m></cell>
+</row>
+</tabular>
+<p><m>\lim\limits_{h\to0}\frac{f(a+h)-f(a)}{h}=</m>-7.</p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_1_21.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.21)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "parserMultiAnswer.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+#$m = non_zero_random(-9,9,1);
+#do {
+#  $b = non_zero_random(-9,9,1);
+#} until (abs($m) != abs($b));
+#$a = random(1,5,1);
+#if ($envir{problemSeed} == 1){
+  $a=3;
+  $m=-7;
+  $b=2;
+#};
+$f = Formula("$m*x + $b")->reduce;
+Context()->variables->add(h => 'Real');
+$dq = ($f->substitute(x => Formula("$a + h")) - ($f->eval(x => $a)))/Formula("h");
+@tabin = (Real(-0.1), Real(-0.01), Real(0.01), Real(0.1));
+@tabout = map{$dq->eval(h => $_, x => 1)} (@tabin);
+@table = map{($tabin[$_], $tabout[$_])} (0 .. $#tabin);
+$tableanswers = MultiAnswer(@table)->with(allowBlankAnswers => 1,checker => sub{
+  my ($correct,$student,$self)=@_;
+  my @cor = @{$correct};
+  my @stu = @{$student};
+  my @return = (1,1,1,1,1,1,1,1);
+  for my $i (0,2,4,6) {
+      do {
+        $return[$i+1] = 0;
+        $self->setMessage($i+2, 'This is not the difference quotient when h='."$stu[$i]".'.');
+      } unless ($stu[$i] ne "" and $dq->eval(h => $stu[$i]) == $stu[$i+1]);
+      do {
+        $return[$i] = 0;
+        $self->setMessage($i+1, 'You should use h-values '."$cor[0]".', '."$cor[2]".', '."$cor[4]".', and '."$cor[6]".'.');
+      } unless ($stu[$i] == $cor[0] or $stu[$i] == $cor[2] or $stu[$i] == $cor[4] or $stu[$i] == $cor[6]);
+  };
+  do {
+    $return[2] = 0;
+    $self->setMessage(3,'You already used this h-value.');
+  } unless ($stu[2] != $stu[0] or $stu[2] eq "");
+  do {
+    $return[4] = 0;
+    $self->setMessage(5,'You already used this h-value.');
+  } unless ($stu[4] != $stu[0] and $stu[4] != $stu[2] or $stu[2] eq "");
+  do {
+    $return[6] = 0;
+    $self->setMessage(7,'You already used this h-value.');
+  } unless ($stu[6] != $stu[0] and $stu[6] != $stu[2] and $stu[6] != $stu[4] or $stu[2] eq "");
+  return [@return];
+});
+$showwork = '[@ explanation_box(message => "Show your work.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit of the difference quotient, [`\lim\limits_{h\to 0}\frac{f(a+h)-f(a)}{h}\text{,}`] using [`h = \pm 0.1, \pm 0.01\text{.}`]
+
+[`f(x)=[$f]\text{,}`] [`a=[$a]`]
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`h`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`\frac{f(a+h)-f(a)}{h}`]'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+  ],
+      align => 'cc',
+      valign => 'middle',
+      top => '3',);@]* <<
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$m}{10}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+>> [@DataTable(
+  [
+    [
+     [PGML('[`h`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`\frac{f(a+h)-f(a)}{h}`]'),
+    ],
+    [
+     PGML('[`-0.1`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`-0.01`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`0.01`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`0.1`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+  ],
+      align => 'cc',
+      valign => 'middle',
+      top => '3',);@]* <<
+
+[`\lim\limits_{h\to0}\frac{f(a+h)-f(a)}{h}=`][$m].
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

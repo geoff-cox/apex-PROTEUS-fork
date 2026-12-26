@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-optimization-box" assembly-id="ex-optimization-box">
+  <static seed="454">
+    <statement><p>The United States Postal Service charges more for boxes whose combined length and girth exceeds <m>108</m> inches. (The <lq/>length<rq/> of a package is the length of its longest side; the girth is the perimeter of the cross section, i.e., <m>2w+2h</m>).</p>
+<p>What is the maximum volume of a package with a square cross section (<m>w=h</m>) that does not exceed the <m>108</m> inch standard?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>11664\ {\rm in^{3}}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_3_12.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$V = NumberWithUnits("36*18**2 in^3");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+The United States Postal Service charges more for boxes whose combined length and girth exceeds [`108`] inches. (The "length" of a package is the length of its longest side; the girth is the perimeter of the cross section, i.e., [`2w+2h`]).
+
+What is the maximum volume of a package with a square cross section ([`w=h`]) that does not exceed the [`108`] inch standard?
+
+[_]{$V}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

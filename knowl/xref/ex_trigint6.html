@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.12</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Integrating powers of tangent and secant.</span>
+</h2>
+<div class="para">Evaluate <span class="process-math">\(\ds\int \sec^3(x) \, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigint6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">We apply <a href="sec_trigint.html#idea_trig_int_2c" class="xref" data-knowl="./knowl/xref/idea_trig_int_2c.html" data-reveal-label="Reveal" data-close-label="Close" title="Item 3">Rule 3</a> from <a href="sec_trigint.html#idea_trig_int_2" class="xref" data-knowl="./knowl/xref/idea_trig_int_2.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 6.3.10: Integrals Involving Powers of Tangent and Secant">Key Idea 6.3.10</a> as the power of secant is odd and the power of tangent is even (<span class="process-math">\(0\)</span> is an even number). We use Integration by Parts; the rule suggests letting <span class="process-math">\(dv = \sec^2(x) \, dx\text{,}\)</span> meaning that <span class="process-math">\(u = \sec(x)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigint6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like">
+<div class="sidebyside">
+<div class="sbsrow" style="margin-left:0.666666666666667%;margin-right:0.666666666666667%;grid-template-columns:40.5405405405405% 6.081081081081082% 50.6756756756757%;column-gap:1.333333333333333%;">
+<div class="sbspanel sbspanel--middle middle" style="">
+<div class="para logical">
+<div class="displaymath process-math">
+\begin{align*}
+u\amp = \sec(x) \amp  v\amp =\mathord{?}\\
+du\amp = \mathord{?}  \amp  dv\amp =\sec^2(x) \, dx
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_trigint1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--middle middle" style="">
+<div class="para">
+<span class="process-math">\(\implies\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_trigint1-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+<div class="sbspanel sbspanel--middle middle" style="">
+<div class="para logical">
+<div class="displaymath process-math">
+\begin{align*}
+u\amp = \sec(x) \amp  v\amp =\tan(x)\\
+du\amp = \sec(x) \tan(x) \, dx \amp  dv\amp =\sec^2(x) \, dx
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_trigint1-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div>
+</div>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.3.13<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Setting up Integration by Parts<div class="autopermalink" aria-hidden="true" data-description="Figure 6.3.13"><a tabindex="-1" href="#fig_trigint1" title="Copy heading and permalink for Figure 6.3.13" aria-label="Copy heading and permalink for Figure 6.3.13">🔗</a></div></figcaption>
+</figure>
+<div class="para logical">
+<div class="para">Employing Integration by Parts, we have</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/idea_trig_int_2c.html ./knowl/xref/idea_trig_int_2.html">
+\begin{align*}
+\int \sec^3(x) \, dx  	\amp =	\int \underbrace{\sec(x) }_u\cdot\underbrace{\sec^2(x) \, dx}_{dv}\\
+\amp =	\sec(x) \tan(x) - \int \sec(x) \tan^2(x) \, dx.
+\end{align*}
+</div>
+<div class="para intertext">This new integral also requires applying <a href="sec_trigint.html#idea_trig_int_2c" class="xref" data-knowl="./knowl/xref/idea_trig_int_2c.html" data-reveal-label="Reveal" data-close-label="Close" title="Item 3">Rule 3</a> of <a href="sec_trigint.html#idea_trig_int_2" class="xref" data-knowl="./knowl/xref/idea_trig_int_2.html" data-reveal-label="Reveal" data-close-label="Close" title="Key Idea 6.3.10: Integrals Involving Powers of Tangent and Secant">Key Idea 6.3.10</a>:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/idea_trig_int_2c.html ./knowl/xref/idea_trig_int_2.html">
+\begin{align*}
+\int \sec^3(x)\, dx\amp = \sec(x) \tan(x) - \int \sec(x) \big(\sec^2(x) -1\big)\, dx\\
+\amp =	\sec(x) \tan(x) - \int \sec^3(x) \, dx + \int \sec(x) \, dx\\
+\amp = \sec(x) \tan(x) -\int \sec^3(x) \, dx + \ln\abs{\sec(x) +\tan(x) }
+\end{align*}
+</div>
+<div class="para intertext">In previous applications of Integration by Parts, we have seen where the original integral has reappeared in our work. We resolve this by adding <span class="process-math">\(\int \sec^3(x) \, dx\)</span> to both sides, giving:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/idea_trig_int_2c.html ./knowl/xref/idea_trig_int_2.html">
+\begin{align*}
+2\int \sec^3(x) \, dx \amp = \sec(x) \tan(x) + \ln\abs{\sec(x) +\tan(x) }\\
+\int \sec^3(x) \, dx \amp = \frac12\Big(\sec(x) \tan(x) + \ln\abs{\sec(x) +\tan(x) }\Big)+C
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_trigint6-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.3.12.1"><a tabindex="-1" href="#ex_trigint6-3" title="Copy heading and permalink for Solution 6.3.12.1" aria-label="Copy heading and permalink for Solution 6.3.12.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.3.12: Integrating powers of tangent and secant"><a tabindex="-1" href="#ex_trigint6" title="Copy heading and permalink for Example 6.3.12: Integrating powers of tangent and secant" aria-label="Copy heading and permalink for Example 6.3.12: Integrating powers of tangent and secant">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_trigint.html#ex_trigint6">In Context</a></span>
+</body>
+</html>

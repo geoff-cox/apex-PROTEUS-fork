@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="theorem theorem-like"><h2 class="heading">
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">9.2.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Geometric Series Test.</span>
+</h2>
+<div class="para">Consider the geometric series <span class="process-math">\(\ds \infser[0] r^n\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para logical">
+<ol class="decimal" id="thm_geom_series-2-2-1">
+<li>
+<div class="para logical">
+<div class="para">For <span class="process-math">\(r\neq 1\text{,}\)</span> the <span class="process-math">\(n\)</span>th partial sum is:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+S_n = 1+r+r^2+\cdots + r^{n-1} = \frac{1-r^{n}}{1-r}\text{.}
+\end{equation*}
+</div>
+<div class="para">When <span class="process-math">\(r=1\text{,}\)</span> <span class="process-math">\(S_n = n\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series_a-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#thm_geom_series_a" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">The series converges if, and only if, <span class="process-math">\(\abs{r} \lt  1\text{.}\)</span> When <span class="process-math">\(\abs{r}\lt 1\text{,}\)</span> </div>
+<div class="displaymath process-math">
+\begin{equation*}
+\infser[0] r^n = \frac{1}{1-r}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-2-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#thm_geom_series-2-2-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Theorem 9.2.6: Geometric Series Test"><a tabindex="-1" href="#thm_geom_series" title="Copy heading and permalink for Theorem 9.2.6: Geometric Series Test" aria-label="Copy heading and permalink for Theorem 9.2.6: Geometric Series Test">🔗</a></div>
+</article>
+<details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h2 class="heading"><span class="type">Proof<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h2></summary>
+<article class="hiddenproof knowl__content">
+<div class="para logical">
+<div class="para">We begin by proving the formula for the simplied form for the partial sums. Consider the <span class="process-math">\(n\)</span>th partial sum of the geometric series, <span class="process-math">\(S_n=\sum_{i=0}^n r^i\text{:}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_geom_series_a.html ./knowl/xref/thm_geom_series.html">
+\begin{align*}
+S_n \amp = 1+r+r^2+\cdots+r^{n-2}+r^{n-1}
+\end{align*}
+</div>
+<div class="para intertext">Multiply both sides by <span class="process-math">\(r\text{:}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_geom_series_a.html ./knowl/xref/thm_geom_series.html">
+\begin{align*}
+r\cdot S_n \amp = r+r^2+r^3+\dots+r^{n-1}+r^{n}
+\end{align*}
+</div>
+<div class="para intertext">Now subtract the second line from the first and solve for <span class="process-math">\(S_n\text{:}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm_geom_series_a.html ./knowl/xref/thm_geom_series.html">
+\begin{align*}
+S_n-r\cdot S_n \amp = 1-r^n\\
+S_n(1-r) \amp = 1-r^{n}\\
+S_n \amp = \frac{1-r^{n}}{1-r}\text{.}
+\end{align*}
+</div>
+<div class="para">We have shown <a href="sec_series.html#thm_geom_series_a" class="xref" data-knowl="./knowl/xref/thm_geom_series_a.html" data-reveal-label="Reveal" data-close-label="Close" title="Item 1">Part 1</a> of <a href="sec_series.html#thm_geom_series" class="xref" data-knowl="./knowl/xref/thm_geom_series.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 9.2.6: Geometric Series Test">Geometric Series Test</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Now, examining the partial sums, we consider five cases to determine when <span class="process-math">\(S_n\)</span> converges:</div>
+<ol class="decimal" id="thm_geom_series-3-2-2">
+<li>
+<div class="para">If <span class="process-math">\(\abs{r}\lt 1\text{,}\)</span> then <span class="process-math">\(r^n \to 0\)</span> as <span class="process-math">\(n \to \infty\text{,}\)</span> so we have <span class="process-math">\(\inflim S_n=\frac{1-0}{1-r}=\frac{1}{1-r}\text{,}\)</span> a convergent sequence of partial sums.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-3-2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#thm_geom_series-3-2-2-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">If <span class="process-math">\(r \gt 1\text{,}\)</span> then <span class="process-math">\(r^n \to \infty\)</span> as <span class="process-math">\(n \to \infty\text{,}\)</span> so</div>
+<div class="displaymath process-math">
+\begin{equation*}
+S_n = \frac{1-r^n}{1-r}=\frac{r^n}{r-1}-\frac{1}{r-1}
+\end{equation*}
+</div>
+<div class="para">diverges to infinity. (Note that <span class="process-math">\(r-1\)</span> is a positive constant.)</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-3-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#thm_geom_series-3-2-2-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para">If <span class="process-math">\(r \lt -1\text{,}\)</span> then <span class="process-math">\(r^n\)</span> will oscillate between large positive and large negative values as <span class="process-math">\(n\)</span> increases. The same will be true of <span class="process-math">\(S_n\text{,}\)</span> so <span class="process-math">\(\inflim S_n\)</span> does not exist.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-3-2-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 3"><a tabindex="-1" href="#thm_geom_series-3-2-2-3" title="Copy heading and permalink for Item 3" aria-label="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li>
+<div class="para">If <span class="process-math">\(r=1\text{,}\)</span> then <span class="process-math">\(S_n = \frac{1-1^{n+1}}{1-1}\)</span> is undefined. However, examining <span class="process-math">\(S_n = 1+r+r^2+\dots+r^n\)</span> for <span class="process-math">\(r=1\text{,}\)</span> we can see that the partial sums simplify to <span class="process-math">\(S_n=n\text{,}\)</span> and this sequence diverges to <span class="process-math">\(\infty\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 4"><a tabindex="-1" href="#thm_geom_series-3-2-2-4" title="Copy heading and permalink for Item 4" aria-label="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li>
+<div class="para">If <span class="process-math">\(r=-1\text{,}\)</span> then <span class="process-math">\(S_n = \frac{1-(-1)^{n}}{2}\text{.}\)</span> For even values of <span class="process-math">\(n\text{,}\)</span> the partial sums are always <span class="process-math">\(0\text{.}\)</span> For odd values of <span class="process-math">\(n\text{,}\)</span> the partial sums are always <span class="process-math">\(1\text{.}\)</span> So the sequence of partial sums diverges.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 5"><a tabindex="-1" href="#thm_geom_series-3-2-2-5" title="Copy heading and permalink for Item 5" aria-label="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+</ol>
+<div class="para">Therefore, a geometric series converges if and only if <span class="process-math">\(\abs{r} \lt 1\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#thm_geom_series-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Proof 9.2.6.1"><a tabindex="-1" href="#thm_geom_series-3" title="Copy heading and permalink for Proof 9.2.6.1" aria-label="Copy heading and permalink for Proof 9.2.6.1">🔗</a></div>
+</article></details><span class="incontext"><a class="internal" href="sec_series.html#thm_geom_series">In Context</a></span>
+</body>
+</html>

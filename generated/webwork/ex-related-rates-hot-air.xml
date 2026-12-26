@@ -1,0 +1,134 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-hot-air" assembly-id="ex-related-rates-hot-air">
+  <static seed="443">
+    <introduction><p>A hot air balloon lifts off from ground rising vertically. From <m>80</m> feet away, a <m>{5\ {\rm ft}}</m> tall woman tracks the path of the balloon. When her sightline with the balloon makes a <m>45^\circ</m> angle with the horizontal, she notes the angle is increasing at about <m>5^\circ</m> per minute.</p>
+</introduction>
+    <task>
+      <statement><p>What is the elevation of the balloon?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>85\ {\rm ft}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>How fast is it rising?</p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>13.9626\ {\textstyle\frac{\rm\mathstrut ft}{\rm\mathstrut min}}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_14.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.14)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$distance = random(80,120,5);
+$height = random(5,6,1);
+$rate = random(3,8,1);
+if($envir{problemSeed}==1){$distance=100;$height=5;};
+$heightU = NumberWithUnits("$height ft");
+$elev = $distance + $height;
+$elevU = NumberWithUnits("$elev ft");
+$speed = 2*$distance*$rate*pi/180;
+$speedU = NumberWithUnits("$speed ft/min");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A hot air balloon lifts off from ground rising vertically. From [`[$distance]`] feet away, a [`[$heightU]`] tall woman tracks the path of the balloon. When her sightline with the balloon makes a [`45^\circ`] angle with the horizontal, she notes the angle is increasing at about [`[$rate]^\circ`] per minute.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+What is the elevation of the balloon?
+
+[_]{$elevU}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How fast is it rising?
+
+[_]{$speedU}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

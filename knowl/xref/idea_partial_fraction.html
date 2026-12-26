@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="insight remark-like"><h2 class="heading">
+<span class="type">Key Idea</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.5.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Partial Fraction Decomposition.</span>
+</h2>
+<div class="para">Let <span class="process-math">\(\ds \frac{p(x)}{q(x)}\)</span> be a rational function, where the degree of <span class="process-math">\(p\)</span> is less than the degree of <span class="process-math">\(q\text{.}\)</span> <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<ol class="decimal" id="idea_partial_fraction-3-1">
+<li>
+<div class="para logical">
+<div class="para">
+<em class="emphasis">Linear Terms:</em> Let <span class="process-math">\((x-a)\)</span> divide <span class="process-math">\(q(x)\text{,}\)</span> where <span class="process-math">\((x-a)^n\)</span> is the highest power of <span class="process-math">\((x-a)\)</span> that divides <span class="process-math">\(q(x)\text{.}\)</span> Then the decomposition of <span class="process-math">\(\frac{p(x)}{q(x)}\)</span> will contain the sum</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\frac{A_1}{(x-a)} + \frac{A_2}{(x-a)^2} + \cdots +\frac{A_n}{(x-a)^n}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#idea_partial_fraction-3-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para logical">
+<div class="para">
+<em class="emphasis">Quadratic Terms:</em> Let <span class="process-math">\(x^2+bx+c\)</span>  be an irreducible quadratic that divides <span class="process-math">\(q(x)\text{,}\)</span> where <span class="process-math">\((x^2+bx+c)^n\)</span> is the highest power of <span class="process-math">\(x^2+bx+c\)</span> that divides <span class="process-math">\(q(x)\text{.}\)</span> Then the decomposition of <span class="process-math">\(\frac{p(x)}{q(x)}\)</span> will contain the sum</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\frac{B_1x+C_1}{x^2+bx+c}+\frac{B_2x+C_2}{(x^2+bx+c)^2}+\cdots+\frac{B_nx+C_n}{(x^2+bx+c)^n}\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#idea_partial_fraction-3-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<details class="aside aside-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">Aside</span></h3></summary>
+<aside class="aside aside-like knowl__content">
+<div class="para">An irreducible quadratic is a quadratic that has no real solutions. Solving <span class="process-math">\(ax^2+bx+c=0\)</span> using the quadratic equation will determine if a quadratic is irreducible. Completing the square (which is a common integration technique) will also tell you if a quadratic is irreducible.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</aside></details>
+<div class="para">To find the coefficients <span class="process-math">\(A_i\text{,}\)</span> <span class="process-math">\(B_i\)</span> and <span class="process-math">\(C_i\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<ol class="decimal" id="idea_partial_fraction-6-1">
+<li>
+<div class="para">Multiply all fractions by <span class="process-math">\(q(x)\text{,}\)</span> clearing the denominators. Collect like terms.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 1"><a tabindex="-1" href="#idea_partial_fraction-6-1-1" title="Copy heading and permalink for Item 1" aria-label="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para">Equate the resulting coefficients of the powers of <span class="process-math">\(x\)</span> and solve the resulting system of linear equations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-6-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item 2"><a tabindex="-1" href="#idea_partial_fraction-6-1-2" title="Copy heading and permalink for Item 2" aria-label="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+</ol>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#idea_partial_fraction-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Key Idea 6.5.1: Partial Fraction Decomposition"><a tabindex="-1" href="#idea_partial_fraction" title="Copy heading and permalink for Key Idea 6.5.1: Partial Fraction Decomposition" aria-label="Copy heading and permalink for Key Idea 6.5.1: Partial Fraction Decomposition">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_partial_fraction.html#idea_partial_fraction">In Context</a></span>
+</body>
+</html>

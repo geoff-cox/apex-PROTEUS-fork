@@ -1,0 +1,178 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.28)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "parserMultiAnswer.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants => 0);
+#$a = list_random(Formula("pi/3"),Formula("2pi/3"),Formula("pi"),Formula("4pi/3"),Formula("5pi/3"),);
+#if ($envir{problemSeed} == 1){
+  $a = Formula("pi");
+#};
+$f = Formula("cos(x)");
+$m = $f->D('x')->eval(x => $a->eval(x => 0))->with(tolerance => .01);
+Context()->variables->add(h => 'Real');
+$dq = ($f->substitute(x => Formula("$a+h"))-($f->eval(x => $a->eval(x => 0))))/Formula("h");
+@tabin = (Real(-0.1),Real(-0.01),Real(0.01),Real(0.1));
+@tabout = map{$dq->eval(h => $_, x => 1)} (@tabin);
+@table = map{($tabin[$_], $tabout[$_])} (0 .. $#tabin);
+$tableanswers = MultiAnswer(@table)->with(allowBlankAnswers => 1,checker => sub{
+  my ($correct,$student,$self)=@_;
+  my @cor = @{$correct};
+  my @stu = @{$student};
+  my @return = (1,1,1,1,1,1,1,1);
+  for my $i (0,2,4,6) {
+      do {
+        $return[$i+1] = 0;
+        $self->setMessage($i+2, 'This is not the difference quotient when h='."$stu[$i]".'.');
+      } unless ($stu[$i] ne "" and $dq->eval(h => $stu[$i]) == $stu[$i+1]);
+      do {
+        $return[$i] = 0;
+        $self->setMessage($i+1, 'You should use h-values '."$cor[0]".', '."$cor[2]".', '."$cor[4]".', and '."$cor[6]".'.');
+      } unless ($stu[$i] == $cor[0] or $stu[$i] == $cor[2] or $stu[$i] == $cor[4] or $stu[$i] == $cor[6]);
+  };
+  do {
+    $return[2] = 0;
+    $self->setMessage(3,'You already used this h-value.');
+  } unless ($stu[2] != $stu[0] or $stu[2] eq "");
+  do {
+    $return[4] = 0;
+    $self->setMessage(5,'You already used this h-value.');
+  } unless ($stu[4] != $stu[0] and $stu[4] != $stu[2] or $stu[2] eq "");
+  do {
+    $return[6] = 0;
+    $self->setMessage(7,'You already used this h-value.');
+  } unless ($stu[6] != $stu[0] and $stu[6] != $stu[2] and $stu[6] != $stu[4] or $stu[2] eq "");
+  return [@return];
+});
+$showwork = '[@ explanation_box(message => "Show your work.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit of the difference quotient, [`\lim\limits_{h\to 0}\frac{f(a+h)-f(a)}{h}\text{,}`] using [`h = \pm 0.1, \pm 0.01\text{.}`]
+
+[`f(x)=[$f]\text{,}`] [`a=[$a]`]
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`h`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`\frac{f(a+h)-f(a)}{h}`]'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+    [
+     PGML('[_]{$tableanswers}{5}'),
+     PGML('[_]{$tableanswers}{10}'),
+    ],
+  ],
+      align => 'cc',
+      valign => 'middle',
+      top => '3',);@]* <<
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$m}{10}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+>> [@DataTable(
+  [
+    [
+     [PGML('[`h`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`\frac{f(a+h)-f(a)}{h}`]'),
+    ],
+    [
+     PGML('[`-0.1`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`-0.01`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`0.01`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`0.1`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+  ],
+      align => 'cc',
+      valign => 'middle',
+      top => '3',);@]* <<
+
+It appears that [`\lim\limits_{h\to0}\frac{f(a+h)-f(a)}{h}=[$m]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,140 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$f = Formula("abs(x)^x");
+$a = 0;
+$l = 1;
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_)} (@tabin);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      ymin=-1,
+      ymax=2,
+    ]
+    \addplot[firstcurvestyle,domain=-1.5:-0.005,infiniteleft] {(-x)^x};
+    \addplot[only marks,mark=o,color=firstcolor] coordinates { (0,1) };
+    \addplot[firstcurvestyle,domain=0.005:1.5,infiniteright] {x^x};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to 0}\lvert x\rvert^x`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A wave-like graph with a hole at the point (0,1).")@]*  <<
+
+It appears that when [`x`] is close to [`0\text{,}`] that [`\lvert x \rvert^x`] is close to [`1\text{.}`] So [`\lim_{x\to 0}\lvert x\rvert^x=1\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

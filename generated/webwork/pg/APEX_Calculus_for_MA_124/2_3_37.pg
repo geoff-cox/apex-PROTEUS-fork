@@ -1,0 +1,125 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.3.37)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=list_random(2,3,4,6);
+$b=non_zero_random(-9,9,1);
+$c=list_random('sin','cos');
+if($envir{problemSeed}==1){$a=4;$b=-2,$c='cos';};
+Context("Fraction");
+Context()->flags->set(reduceConstants=>0,reduceConstantFunctions=>0);
+$f=Formula("$b $c(x)")->reduce;
+%trig = (
+  'sin'=>{
+    2=>Formula("1"),
+    3=>Formula("sqrt(3)/2"),
+    4=>Formula("sqrt(2)/2"),
+    6=>Formula("1/2"),
+  },
+  'cos'=>{
+    2=>Formula("0"),
+    3=>Formula("1/2"),
+    4=>Formula("sqrt(2)/2"),
+    6=>Formula("sqrt(3)/2"),
+  },
+);
+%trigrecip = (
+  'sin'=>{
+    2=>Formula("1"),
+    3=>Formula("2 sqrt(3)/3"),
+    4=>Formula("sqrt(2)"),
+    6=>Formula("2"),
+  },
+  'cos'=>{
+    2=>Formula("DNE"),
+    3=>Formula("2"),
+    4=>Formula("2 sqrt(2)"),
+    6=>Formula("2 sqrt(3)/3"),
+  },
+);
+%trigd = (
+  'sin'=>'cos',
+  'cos'=>'sin', %intentional
+);
+$k=Formula("$b")*$trig{$c}{$a};
+$fp=$f->D('x');
+$m=Formula("$b")*$trig{$trigd{$c}}{$a};
+$m = Formula("-$b")->reduce*$trig{$trigd{$c}}{$a} if ($c eq 'cos');
+Context()->variables->add(y=>'Real');
+parser::Assignment->Allow;
+$t=Formula("y=$m(x-pi/$a)+$k");
+$t=Formula("y=$k") if ($m == 0);
+if (($c eq 'sin') and ($a==2))
+  {$n= Formula("x=pi/$a");}
+else {
+  $rm = Formula("1/$b")*$trigrecip{$trigd{$c}}{$a};
+  $rm = Formula("1/-$b")->reduce*$trigrecip{$trigd{$c}}{$a} if ($c eq 'cos');
+  $n= Formula("y=-$rm(x-pi/$a)+$k");
+  $t=Formula("y=$k") if ($m == 0);
+};
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the equations of the tangent and normal lines to the graph of the function at the given point.
+
+[`f(x)=[$f]`] at [`x=\pi/[$a]`]
+
+[@KeyboardInstructions('Enter the equation of the tangent line here.')@]**
+
+[_]{$t}{20}
+
+[@KeyboardInstructions('Enter the equation of the normal line here.')@]**
+
+[_]{$n}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

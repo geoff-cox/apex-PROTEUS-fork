@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-rational-6" assembly-id="ex-substitution-rational-6">
+  <static seed="691">
+    <statement><p><m>\ds \int {\frac{x^{2}+3}{x^{3}+9x+6}} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>{\frac{1}{3}}\ln\mathopen{}\left(\left|x^{3}+9x+6\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_42.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.42)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+($a,$b,$c) = random_subset(3,-9,-6,-3,0,3,6,9);
+if($envir{problemSeed}==1){$a=3;$b=3;$c=0;};
+Context("Fraction");
+$denom = Formula("x^3 + $a x^2 + $b x + $c")->reduce;
+$A = 2*$a/3;
+$B = $b/3;
+$numer = Formula("x^2 + $A x + $B")->reduce;
+$f = Formula("($numer)/($denom)")->reduce;
+$F = FormulaUpToConstant("1/3 ln(abs($denom))")->reduce;
+$bound = abs($c)+abs($b)+abs($a);  # be sure to test where $denom is pos and neg
+$F->{test_at} = [[-1],[1],[-$bound-1],[$bound+1]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use Substitution to evaluate the indefinite integral involving rational functions.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-hyperbolic-integral-8" assembly-id="ex-hyperbolic-integral-8">
+  <static seed="892">
+    <statement><p>Evaluate the indefinite integral <m>\ds \int \frac{1}{9-x^2}\, dx\text{.}</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.5\ln\mathopen{}\left(\left|x+1\right|\right)-0.5\ln\mathopen{}\left(\left|x-1\right|\right)+C</m>
+      </p>
+    </answer>
+    <solution><p><m>\left\{\begin{array}{ccc} \frac13\tanh^{-1}\left(\frac x3\right)+C \amp \amp x^2\lt 9 \\ \\
+                \frac13\coth^{-1}\left(\frac x3\right)+C \amp \amp 9\lt x^2
+                \end{array} \right. = \frac12\ln\abs{x+1} - \frac12\ln\abs{x-1}+C</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_6_3_36.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.6.3.36)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$F = FormulaUpToConstant("1/2*ln(abs(x+1))-1/2*ln(abs(x-1))");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the given indefinite integral.
+
+Evaluate the indefinite integral [`\ds \int \frac{1}{9-x^2}\, dx\text{.}`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+[`\left\{\begin{array}{ccc} \frac13\tanh^{-1}\left(\frac x3\right)+C \amp \amp x^2\lt 9 \\ \\
+                \frac13\coth^{-1}\left(\frac x3\right)+C \amp \amp 9\lt x^2
+                \end{array} \right. = \frac12\ln\abs{x+1} - \frac12\ln\abs{x-1}+C`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

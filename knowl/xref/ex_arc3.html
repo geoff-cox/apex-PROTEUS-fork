@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Approximating arc length numerically.</span>
+</h2>
+<div class="para">Find the length of the sine curve from <span class="process-math">\(x=0\)</span> to <span class="process-math">\(x=\pi\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para">This is somewhat of a mathematical curiosity; in <a href="sec_FTC.html#ex_ftc4" class="xref" data-knowl="./knowl/xref/ex_ftc4.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 5.4.16: Using the Fundamental Theorem of Calculus, Part 2">Example 5.4.16</a> we found the area under one “hump” of the sine curve is 2 square units; now we are measuring its arc length.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The setup is straightforward: <span class="process-math">\(f(x) = \sin(x)\)</span> and <span class="process-math">\(\fp(x) = \cos(x)\text{.}\)</span> Thus</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L = \int_0^\pi \sqrt{1+\cos^2(x)}\, dx\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">This integral <em class="emphasis">cannot</em> be evaluated in terms of elementary functions so we will approximate it with Simpson’s Method with <span class="process-math">\(n=4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="tabular-box natural-width"><table class="tabular">
+<tr class="header-horizontal">
+<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(x\)</span></th>
+<th scope="col" class="l m b1 r0 l0 t0 lines"><span class="process-math">\(\sqrt{1+\cos^2(x) }\)</span></th>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(0\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{2}\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\pi/4\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{3/2}\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\pi/2\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(1\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(3 \pi/4\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{3/2}\)</span></td>
+</tr>
+<tr>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\pi\)</span></td>
+<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\sqrt{2}\)</span></td>
+</tr>
+</table></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.10<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A table of values of <span class="process-math">\(y=\sqrt{1+\cos^2(x) }\)</span> to evaluate a definite integral in <a href="sec_arc_length.html#ex_arc3" class="xref" data-knowl="./knowl/xref/ex_arc3.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.4.9: Approximating arc length numerically">Example 7.4.9</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.4.10"><a tabindex="-1" href="#fig_arc3" title="Copy heading and permalink for Figure 7.4.10" aria-label="Copy heading and permalink for Figure 7.4.10">🔗</a></div></figcaption>
+</figure>
+<div class="para logical">
+<div class="para">
+<a href="sec_arc_length.html#fig_arc3" class="xref" data-knowl="./knowl/xref/fig_arc3.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.4.10">Figure 7.4.10</a> gives <span class="process-math">\(\sqrt{1+\cos^2(x) }\)</span> evaluated at 5 evenly spaced points in <span class="process-math">\([0,\pi]\text{.}\)</span> Simpson’s Rule then states that</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig_arc3.html">
+\begin{align*}
+\int_0^\pi \sqrt{1+\cos^2(x)}\, dx \amp \approx  \frac{\pi-0}{4\cdot 3}\left(\sqrt{2}+4\sqrt{3/2}+2(1)+4\sqrt{3/2}+\sqrt{2}\right)\\
+\amp =3.82918\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Using a computer with <span class="process-math">\(n=100\)</span> the approximation is <span class="process-math">\(L\approx 3.8202\text{;}\)</span> our approximation with <span class="process-math">\(n=4\)</span> is quite good.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc3-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.4.9.1"><a tabindex="-1" href="#ex_arc3-3" title="Copy heading and permalink for Solution 7.4.9.1" aria-label="Copy heading and permalink for Solution 7.4.9.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.4.9: Approximating arc length numerically"><a tabindex="-1" href="#ex_arc3" title="Copy heading and permalink for Example 7.4.9: Approximating arc length numerically" aria-label="Copy heading and permalink for Example 7.4.9: Approximating arc length numerically">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_arc_length.html#ex_arc3">In Context</a></span>
+</body>
+</html>

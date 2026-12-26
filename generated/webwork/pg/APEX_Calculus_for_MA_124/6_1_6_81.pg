@@ -1,0 +1,79 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.81)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$trig = list_random('sin','cos');
+$lb = list_random('-pi','-pi/2');
+$ub = list_random('pi','pi/2');
+$n = random(2,5,1);
+if($envir{problemSeed}==1){$trig='sin';$lb='-pi/2';$ub='pi/2';$n=2;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$f = Formula("sin^$n(x) cos(x)");
+$ftex = '\sin^' . $n . '(x)\cos(x)';
+$A = Fraction(1/($n+1)*sin(Real($ub))**($n+1) - 1/($n+1)*sin(Real($lb))**($n+1));
+if ($trig eq 'cos') {
+  $f = Formula("cos^$n(x) sin(x)");
+  $ftex = '\cos^' . $n . '(x)\sin(x)';
+  $A = Fraction(-1/($n+1)*cos(Real($ub))**($n+1) + 1/($n+1)*cos(Real($lb))**($n+1));
+}
+$lb = Formula("$lb");
+$ub = Formula("$ub");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral.
+
+[`\ds \int_{[$lb]}^{[$ub]} [$ftex] \, dx`]
+
+[_]{$A}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

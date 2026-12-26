@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1.9</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Integrating by substitution.</span>
+</h2>
+<div class="para">Evaluate <span class="process-math">\(\ds\int x\sqrt{x+3}\, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">Recognizing the composition of functions, set <span class="process-math">\(u = x+3\text{.}\)</span> Then <span class="process-math">\(du = dx\text{,}\)</span> giving what seems initially to be a simple substitution. But at this stage, we have:</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\int x\sqrt{x+3}\, dx = \int x\sqrt{u}\, du\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We cannot evaluate an integral that has both an <span class="process-math">\(x\)</span> and an <span class="process-math">\(u\)</span> in it. We need to convert the <span class="process-math">\(x\)</span> to an expression involving just <span class="process-math">\(u\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub4-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Since we set <span class="process-math">\(u = x+3\text{,}\)</span> we can also state that <span class="process-math">\(u-3 = x\text{.}\)</span> Thus we can replace <span class="process-math">\(x\)</span> in the integrand with <span class="process-math">\(u-3\text{.}\)</span> It will also be helpful to rewrite <span class="process-math">\(\sqrt{u}\)</span> as <span class="process-math">\(u^\frac12\text{.}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\int x\sqrt{x+3} \, dx \amp = \int (u-3)u^\frac12\, du\\
+\amp = \int \big(u^\frac32 - 3u^\frac12\big) \, du\\
+\amp = \frac25u^\frac52 - 2u^\frac32 + C\\
+\amp = \frac25(x+3)^\frac52 - 2(x+3)^\frac32 + C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub4-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">Checking your work is always a good idea. In this particular case, some algebra will be needed to make one’s answer match the integrand in the original problem.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub4-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.1.9.1"><a tabindex="-1" href="#ex_sub4-3" title="Copy heading and permalink for Solution 6.1.9.1" aria-label="Copy heading and permalink for Solution 6.1.9.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.1.9: Integrating by substitution"><a tabindex="-1" href="#ex_sub4" title="Copy heading and permalink for Example 6.1.9: Integrating by substitution" aria-label="Copy heading and permalink for Example 6.1.9: Integrating by substitution">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_substitution.html#ex_sub4">In Context</a></span>
+</body>
+</html>

@@ -1,0 +1,123 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.1.3.34)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+$pos=Compute("(-2,2)");
+$neg=Compute("(-inf,-2)U(2,inf)");
+$zer=Compute("{-2,2}");
+$dec=Compute("(-1,0)U(1,inf)");
+$inc=Compute("(-inf,-1)U(0,1)");
+$fla=Compute("{-1,0,1}");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+xtick={-2,-1,1,2},
+ymin=-3,ymax=6,%
+xmin=-2.8,xmax=2.8,%
+]
+
+\addplot [firstcurvestyle,infinite,domain=-2.2:2.2,samples=50] {(-2)*(x^4/4-x^2/2)+4};
+
+ \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the graph of the function to answer the following questions.
+a.  Where is [`g(x)\gt 0\text{?}`]
+
+a.  Where is [`g(x)\lt 0\text{?}`]
+
+a.  Where is [`g(x) = 0\text{?}`]
+
+a.  Where is [`\gp(x) \lt 0\text{?}`]
+
+a.  Where is [`\gp(x)  \gt  0\text{?}`]
+
+a.  Where is [`\gp(x) = 0\text{?}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"An M-shaped graph with two maxima.")@]*  <<
+
+[@KeyboardInstructions('Answer using interval notation or set notation, as appropriate. If you need to write [`\infty\text{,}`] you may type [|inf|]* or [|infinity|]*. If you need the union symbol, [`\cup\text{,}`] you may type the capital letter [|U|]*.')@]**
+
+[@KeyboardInstructions('Answer using interval notation or set notation, as appropriate. If you need to write [`\infty\text{,}`] you may type [|inf|]* or [|infinity|]*. If you need the union symbol, [`\cup\text{,}`] you may type the capital letter [|U|]*.')@]**
+
+[@KeyboardInstructions('Enter the set on which [`g(x) \gt 0`] using interval notation.')@]**
+
+[_]{$pos}{20}
+
+[@KeyboardInstructions('Enter the set on which [`g(x) \lt 0`] using interval notation.')@]**
+
+[_]{$neg}{20}
+
+[@KeyboardInstructions('Enter the set of points where [`g(x) = 0`] using the syntax [|{a,b}|]*.')@]**
+
+[_]{$zer}{20}
+
+[@KeyboardInstructions('Enter the set on which [`g^\prime(x) \lt 0`] using interval notation.')@]**
+
+[_]{$dec}{20}
+
+[@KeyboardInstructions('Enter the set on which [`g^\prime(x) \gt 0`] using interval notation.')@]**
+
+[_]{$inc}{20}
+
+[@KeyboardInstructions('Enter the set of points where [`g^\prime(x) = 0`] using the syntax [|{a,b}|]*.')@]**
+
+[_]{$fla}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

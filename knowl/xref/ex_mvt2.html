@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.2.7</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using the Mean Value Theorem.</span>
+</h2>
+<div class="para">Consider <span class="process-math">\(f(x) = x^3+5x+5\)</span> on <span class="process-math">\([-3,3]\text{.}\)</span> Find <span class="process-math">\(c\)</span> in <span class="process-math">\([-3,3]\)</span> that satisfies <a href="sec_mvt.html#thm_mvt" class="xref" data-knowl="./knowl/xref/thm_mvt.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 3.2.3: The Mean Value Theorem of Differentiation">Theorem 3.2.3</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_mvt2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">The average rate of change of <span class="process-math">\(f\)</span> on <span class="process-math">\([-3,3]\)</span> is:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\frac{f(3)-f(-3)}{3-(-3)} \amp =\frac{47-(-37)}{6}\\
+\amp =\frac{84}{6}\\
+\amp = 14\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_mvt2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">We want to find <span class="process-math">\(c\)</span> such that <span class="process-math">\(\fp(c) = 14\text{.}\)</span> We find <span class="process-math">\(\fp(x) = 3x^2+5\text{.}\)</span> We set this equal to <span class="process-math">\(14\)</span> and solve for <span class="process-math">\(x\text{.}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\fp(x) \amp = 14\\
+3x^2 +5 \amp = 14\\
+x^2  \amp = 3\\
+x \amp = \pm \sqrt{3} \approx \pm 1.732
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_mvt2-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">We have found two values <span class="process-math">\(c\)</span> in <span class="process-math">\([-3,3]\)</span> where the instantaneous rate of change is equal to the average rate of change; the <a href="sec_mvt.html#thm_mvt" class="xref" data-knowl="./knowl/xref/thm_mvt.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 3.2.3: The Mean Value Theorem of Differentiation">Mean Value Theorem</a> guaranteed at least one. In <a href="sec_mvt.html#fig_mvt4" class="xref" data-knowl="./knowl/xref/fig_mvt4.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 3.2.8">Figure 3.2.8</a>, <span class="process-math">\(f\)</span> is graphed with a line representing the average rate of change; the lines tangent to <span class="process-math">\(f\)</span> at <span class="process-math">\(x=\pm \sqrt{3}\)</span> are also given. Note how these lines are parallel (i.e., have the same slope) to the secant line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_mvt2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_mvt4.svg" role="img" class="contained" alt="Graphical illustration of the Mean Value Theorem in action."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_mvt4-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_mvt4-2-2-1">This graph depicts the function <span class="process-math">\(f(x) = x^3 + 5x + 5\)</span> over the interval <span class="process-math">\([-3, 3]\text{.}\)</span> The function is shown as a solid blue curve, and there is a black dashed line that represents the average rate of change of the function over the given interval.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_mvt4-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<div class="para" id="fig_mvt4-2-2-2">Two red dashed lines are drawn on the graph, indicating the tangent lines to the curve at the points where the function’s derivative equals the average rate of change. These points, marked on the x-axis, are where the slope of the tangent is the same as the slope of the secant line (the black dashed line), which is the essence of the Mean Value Theorem. The exact points on the x-axis where these tangents touch the curve correspond to the solutions where <span class="process-math">\(f'(x) = 3x^2 + 5\)</span> is set equal to 14, the average rate of change.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_mvt4-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.2.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Demonstrating the Mean Value Theorem in <a href="sec_mvt.html#ex_mvt2" class="xref" data-knowl="./knowl/xref/ex_mvt2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 3.2.7: Using the Mean Value Theorem">Example 3.2.7</a><div class="autopermalink" aria-hidden="true" data-description="Figure 3.2.8"><a tabindex="-1" href="#fig_mvt4" title="Copy heading and permalink for Figure 3.2.8" aria-label="Copy heading and permalink for Figure 3.2.8">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 3.2.7.1"><a tabindex="-1" href="#ex_mvt2-3" title="Copy heading and permalink for Solution 3.2.7.1" aria-label="Copy heading and permalink for Solution 3.2.7.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 3.2.7: Using the Mean Value Theorem"><a tabindex="-1" href="#ex_mvt2" title="Copy heading and permalink for Example 3.2.7: Using the Mean Value Theorem" aria-label="Copy heading and permalink for Example 3.2.7: Using the Mean Value Theorem">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_mvt.html#ex_mvt2">In Context</a></span>
+</body>
+</html>

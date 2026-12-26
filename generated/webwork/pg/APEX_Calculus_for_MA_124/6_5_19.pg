@@ -1,0 +1,74 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.5.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$h = non_zero_random(-4,4,1);
+$k = list_random(2,3,5);
+if($envir{problemSeed}==1){$h=-1;$k=2;};
+$f = Formula("1/(x^3+(-2*$h) x^2+(($h)^2+$k)x)")->reduce;
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$A = Fraction(1,($h)**2+$k);
+$B = -$A/2;
+$C = 2*$h*($A+$B);
+$F = FormulaUpToConstant("$A ln(abs(x)) + $B ln(x^2+(-2*$h) x+(($h)^2+$k)) + $C/sqrt($k) atan((x-$h)/sqrt($k))")->reduce;
+$F->{test_at} = [[-0.25],[0.25]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int [$f] \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,95 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.1.10)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$f=Formula("x^2*sqrt(6-x^2)");
+$zero=Real(0);
+$dne = String("DNE");
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+\begin{axis}[
+      ymin=-.9,ymax=6.5,%
+      xmin=-3.5,xmax=3.5,%
+]
+
+\addplot [firstcurvestyle,domain=-2.449489:2.449489,samples=104] {x^2*sqrt(6-x^2)};
+
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 0,0) node [below right,black] {\((0,0)\)} circle (2.4pt);
+\draw [firstcolor,fill=firstcolor] 	(axis cs: 2,5.66) node [left,black] {\((2,4\sqrt{2})\)} circle (2.4pt);
+\addplot[soliddot] coordinates {(2.449489,0) (-2.449489,0)};
+
+\end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate [`\fp(x)`] at the points indicated in the graph.
+
+[`f(x) = [$f]`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A graph consisting of a pair of arches, resembling a curved letter M. The points (0,0) and (2,4\*sqrt(2)) are marked.")@]*  <<
+
+[@KeyboardInstructions('Enter [`f^{\prime}(0)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+[@KeyboardInstructions('Enter [`f^{\prime}(2)\text{.}`] If the derivative does not exist at the indicated point, enter [|DNE|]* for "does not exist".')@]**
+
+[_]{$zero}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

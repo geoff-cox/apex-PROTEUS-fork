@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-trig-sub-indefinite-8" assembly-id="ex-trig-sub-indefinite-8">
+  <static seed="820">
+    <statement><p><m>\ds \int {\sqrt{1-64x^{2}}}\, dx</m></p>
+<p><fillin characters="50" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\frac{x}{2}\sqrt{1-64x^{2}}+{\frac{1}{16}}\sin^{-1}\mathopen{}\left(8x\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_4_12.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+if($envir{problemSeed}==1){$m=3;};
+Context("Fraction");
+Context()->variables->set(x=>{limits=>[-1/$m,1/$m]});
+$f = Formula("sqrt(1 - $m^2 x^2)");
+$F = FormulaUpToConstant("x/2 sqrt(1 - $m^2 x^2) + 1/(2*$m) asin($m x)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Apply Trigonometric Substitution to evaluate the indefinite integral.
+
+[`\ds \int [$f]\, dx`]
+
+[_]{$F}{50}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

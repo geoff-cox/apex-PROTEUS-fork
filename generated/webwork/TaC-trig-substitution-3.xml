@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-TaC-trig-substitution-3" assembly-id="TaC-trig-substitution-3">
+  <static seed="812">
+    <statement><p>Consider the Pythagorean Identity <m>\sin^2(\theta) +\cos^2(\theta) = 1\text{.}</m></p>
+<p><ol label="a.">
+<li>
+<p>What identity is obtained when both sides are divided by <m>\cos^2(\theta)\text{?}</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</li>
+<li>
+<p>Use the new identity to simplify <m>9\tan^2(\theta) + 9\text{.}</m></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</li>
+</ol></p>
+</statement>
+    <answer>
+      <p>
+        <m>\tan^{2}\mathopen{}\left(\theta\right)+1 = \sec^{2}\mathopen{}\left(\theta\right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>9\sec^{2}\mathopen{}\left(\theta\right)</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_4_3.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.3)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserImplicitEquation.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(2,9,1);
+if($envir{problemSeed}==1){$m=9;};
+Context()->variables->add(theta=>['Real',TeX=>'\theta']);
+# Redefine tan() so the following equtaion is not an identity
+package my::Function::numeric;
+our @ISA = ('Parser::Function::numeric');
+sub tan {
+  shift; my $x = shift;
+  return CORE::sin($x+2)/CORE::cos($x+2);
+}
+package main;
+Context()->functions->set(tan => {class => 'my::Function::numeric'});
+$I = ImplicitEquation("tan(theta)^2+1=sec(theta)^2");
+$S = Formula("$m sec(theta)^2");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the Pythagorean Identity [`\sin^2(\theta) +\cos^2(\theta) = 1\text{.}`]
+
+a.  What identity is obtained when both sides are divided by [`\cos^2(\theta)\text{?}`]
+
+    [_]{$I}{20}
+
+a.  Use the new identity to simplify [`9\tan^2(\theta) + 9\text{.}`]
+
+    [_]{$S}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

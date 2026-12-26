@@ -1,0 +1,152 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a = non_zero_random(-5,5,1);
+$b = non_zero_random(-5,5,1);
+$c = list_random(-4..-1,2..4);
+$diff = non_zero_random(-3,3,1);
+$d = $a + $b - ($c*$a) - $diff;
+if ($envir{problemSeed} == 1){
+  ($a,$b,$c,$d) = (2,2,3,-5);
+};
+$f1 = Formula("x + $b")->reduce;
+$f2 = Formula("$c*x + $d")->reduce;
+Context("PiecewiseFunction");
+Context()->flags->set(tolType=>"absolute",tolerance => 0.00001);
+$f = PiecewiseFunction("x <= $a" => "$f1", "x > $a" => "$f2");
+$l = Compute("DNE");
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_)} (@tabin);
+$xmin = -abs($a) - 2;
+$xmax = abs($a) + 2;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      xmin=$xmin,
+      xmax=$xmax,
+    ]
+    \addplot[firstcurvestyle, domain=$xmin:$a, infiniteopen] {$f1};
+    \addplot[firstcurvestyle, domain=$a:$xmax, closedinfinite] {$f2};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to [$a]}f(x)\text{,}`] where [`f(x)=[$f]`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A piecewise-linear graph with a jump at x=$a")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`f(x)`] approaches different values from the left and right. So [`\lim_{x\to [$a]}f(x)`] does not exist.
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

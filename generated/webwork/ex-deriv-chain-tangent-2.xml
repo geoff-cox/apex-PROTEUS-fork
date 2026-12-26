@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-chain-tangent-2" assembly-id="ex-deriv-chain-tangent-2">
+  <static seed="267">
+    <statement><p><m>f(x) = (3x-2)^5</m> at <m>x=1</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>y = 15\mathopen{}\left(x-1\right)+1</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>y = \frac{-1}{15}\mathopen{}\left(x-1\right)+1</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_5_38.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.5.38)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Numeric")->variables->add(y=>'Real');
+parser::Assignment->Allow;
+Context()->flags->set(reduceConstants=>0);
+$t=Formula("y=15(x-1)+1");
+$n=Formula("y=-1/15(x-1)+1");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the equations of tangent and normal lines to the graph of the function at the given point. Note: the functions here are the same as in Exercises[$NBSP]*7[$NDASH]*10. 
+
+[`f(x) = (3x-2)^5`] at [`x=1`]
+
+[@KeyboardInstructions('Enter the equation of the tangent line here.')@]**
+
+[_]{$t}{20}
+
+[@KeyboardInstructions('Enter the equation of the normal line here.')@]**
+
+[_]{$n}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

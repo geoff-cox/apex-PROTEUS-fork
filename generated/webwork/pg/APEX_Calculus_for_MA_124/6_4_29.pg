@@ -1,0 +1,80 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.4.29)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$b = random(1,10,1);
+if($envir{problemSeed}==1){$b=2;};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$arg = $b**2 + 4;
+($sq,$nsq) = (1,$arg);
+while ($nsq % 4 == 0) {
+  $sq *= 2;
+  $nsq /= 4;
+}
+while ($nsq % 9 == 0) {
+  $sq *= 3;
+  $nsq /= 9;
+}
+$frac = Fraction($b*$sq,2);
+$frac2 = Fraction($b,2);
+$frac3 = Fraction($sq,2);
+$answer = Formula("$frac sqrt($nsq) + 2 ln($frac2 + $frac3 sqrt($nsq))");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral by making the proper trigonometric substitution _and_ changing the bounds of integration. (Note: the corresponding indefinite integrals appeared previously in the Section[$NBSP]*6.4 exercises.)
+
+[`\ds \int_{0}^{[$b]} \sqrt{x^2+4}\, dx`]
+
+[_]{$answer}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

@@ -1,0 +1,80 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.10)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "parserNumberWithUnits.pl",
+  "parserRoot.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$V = NumberWithUnits("206 in^3");
+parser::Root->Enable;
+$r = Compute("root(3,206/(2pi))");
+$h = Compute("root(3,824/pi)");
+$rU = NumberWithUnits("$r in");
+$hU = NumberWithUnits("$h in");
+$showwork = '[@ explanation_box(message => "Discuss whether or not your calculation suggests that a #10 can is designed to minimize the materials cost.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the dimensions of a cylindrical can with a volume of [`[$V]`] that minimizes the surface area.
+
+[@KeyboardInstructions('Enter its radius here.')@]**
+
+[_]{$rU}{20}
+
+[@KeyboardInstructions('Enter its height here.')@]**
+
+[_]{$hU}{20}
+
+The "\#10 can" is a standard sized can used by the restaurant industry that holds about [`[$V]`] with a diameter of [`6\,\frac{3}{16}\,\text{in}`] and height of [`7\,\text{in}\text{.}`] Does it seem these dimensions where chosen with minimization in mind?
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

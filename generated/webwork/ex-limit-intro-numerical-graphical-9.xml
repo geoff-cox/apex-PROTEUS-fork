@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-limit-intro-numerical-graphical-9" assembly-id="ex-limit-intro-numerical-graphical-9">
+  <static seed="9">
+    <statement><p><m>\lim\limits_{x\to 0}f(x)\text{,}</m> where <m>f(x)={\begin{cases}\displaystyle{\cos\mathopen{}\left(x\right)}\amp \text{if}\ x \le 0\cr
+\displaystyle{x^{2}+5x+1}\amp \text{if}\ x &gt; 0\end{cases}}</m></p>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>1</m>
+      </p>
+    </answer>
+    <solution><p>For a numerical approximation, make a table:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<tabular>
+<col/>
+<col/>
+<row bottom="minor">
+<cell><m>x</m></cell>
+<cell><m>{\begin{cases}\displaystyle{\cos\mathopen{}\left(x\right)}\amp \text{if}\ x \le 0\cr
+\displaystyle{x^{2}+5x+1}\amp \text{if}\ x &gt; 0\end{cases}}</m></cell>
+</row>
+<row>
+<cell><m>-0.1</m></cell>
+<cell><m>{0.995004}</m></cell>
+</row>
+<row>
+<cell><m>-0.01</m></cell>
+<cell><m>{0.99995}</m></cell>
+</row>
+<row>
+<cell><m>-0.001</m></cell>
+<cell><m>{1}</m></cell>
+</row>
+<row>
+<cell><m>0.001</m></cell>
+<cell><m>{1.005}</m></cell>
+</row>
+<row>
+<cell><m>0.01</m></cell>
+<cell><m>{1.0501}</m></cell>
+</row>
+<row>
+<cell><m>0.1</m></cell>
+<cell><m>{1.51}</m></cell>
+</row>
+</tabular>
+<p>For a graphical approximation:</p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-limit-intro-numerical-graphical-9-image-1" width="100%">
+<shortdescription>A piecewise-defined graph. One part is a parabola, and the other, a cosine wave. The two parts meet when x=0</shortdescription>
+</image>
+<p>It appears that when <m>x</m> is close to <m>0\text{,}</m> that <m>f(x)</m> approaches 1. So <m>\lim_{x\to 0}f(x)={1}\text{.}</m></p>
+</solution>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/1_1_15.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.15)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "contextPiecewiseFunction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$a=0;
+$b = non_zero_random(-5,5,1);
+if ($envir{problemSeed} == 1){
+  $b = 3;
+};
+$f1 = Formula("cos(x)")->reduce;
+$f2 = Formula("x^2+$b*x+1")->reduce;
+Context("PiecewiseFunction");
+Context()->flags->set(tolType=>"absolute",tolerance => 0.00001);
+$f = PiecewiseFunction("x <= $a" => "$f1", "x > $a" => "$f2");
+$l = $f1->eval(x => $a);
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{$f->eval(x => $_)} (@tabin);
+$xmin = -3;
+$xmax = 3;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      xmin=$xmin,
+      xmax=$xmax,
+    ]
+    \addplot[firstcurvestyle, domain=$xmin:$a, infiniteleft] {cos(x*180/pi)};
+    \addplot[firstcurvestyle, domain=$a:$xmax, infiniteright] {$f2};
+    % Be sure to include some area above and below x-axis
+    \addplot[mark=none] coordinates {(0,2) (0,-2)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to [$a]}f(x)\text{,}`] where [`f(x)=[$f]`]
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`[$f]`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A piecewise-defined graph. One part is a parabola, and the other, a cosine wave. The two parts meet when x=$a")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`f(x)`] approaches [$l]. So [`\lim_{x\to [$a]}f(x)=[$l]\text{.}`]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

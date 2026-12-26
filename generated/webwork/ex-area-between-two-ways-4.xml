@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-area-between-two-ways-4" assembly-id="ex-area-between-two-ways-4">
+  <static seed="1006">
+    <statement><p>Between the curves <m>x=-\frac12 y+1</m> and <m>x=\frac12 y^2\text{.}</m></p>
+<!-- PTX:WARNING: PGML wanted to center align here. -->
+<image xmlns:pi="http://pretextbook.org/2020/pretext/internal" pi:generated="webwork/images/ex-area-between-two-ways-4-image-1" width="100%">
+<shortdescription>Graph of the region enclosed by the line and parabola.</shortdescription>
+</image>
+<p><fillin characters="10" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>2.25</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/7_1_24.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.24)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+  $x0 = Compute("0");
+  $x1 = Compute("1/2");
+  $x2 = Compute("2");
+
+  $f1 = Formula("sqrt(2*x)");
+  $f2 = Formula("-2*(x-1)");
+  $g = Formula("-sqrt(2*x)");
+  $F1 = Formula("sqrt(2)*2/3*x^(3/2)");
+  $F2 = Formula("-(x-1)^2");
+  $G = Formula("-sqrt(2)*2/3*x^(3/2)");
+  $D1 = Formula("$F1-$G");
+  $area1 = $D1->eval(x=>$x1) - $D1->eval(x=>$x0);
+  $D2 = Formula("$F2-$G");
+  $area2 = $D2->eval(x=>$x2) - $D2->eval(x=>$x1);
+  $area = $area1 + $area2;
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+
+\begin{axis}[
+axis on top,
+ymin=-2.5,ymax=1.5,
+xmin=-.5,xmax=2.5
+]
+
+\addplot [firstcurvestyle,areastyle] coordinates {(2.,-2.)(1.805,-1.9)(1.62,-1.8)(1.445,-1.7)(1.28,-1.6)(1.125,-1.5)(0.98,-1.4)(0.845,-1.3)(0.72,-1.2)(0.605,-1.1)(0.5,-1.)(0.405,-0.9)(0.32,-0.8)(0.245,-0.7)(0.18,-0.6)(0.125,-0.5)(0.08,-0.4)(0.045,-0.3)(0.02,-0.2)(0.005,-0.1)(0,0)(0.005,0.1)(0.02,0.2)(0.045,0.3)(0.08,0.4)(0.125,0.5)(0.18,0.6)(0.245,0.7)(0.32,0.8)(0.405,0.9)(0.5,1.)(2,-2)};
+
+\addplot [firstcurvestyle,domain=-2:1] ({.5*x^2},x) node [shift={(5pt,-110pt)},black] { \(x=\frac12y^2\)};
+\addplot [firstcurvestyle,domain=-2:1] ({-.5*x+1},x) node [pos=.85,shift={(40pt,0pt)},black] { \(x=-\frac12y+1\)};
+
+\end{axis}
+
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the enclosed region in two ways:
+
+a.  by treating the boundaries as functions of [`x\text{,}`] and
+
+a.  by treating the boundaries as functions of [`y\text{.}`]
+
+Between the curves [`x=-\frac12 y+1`] and [`x=\frac12 y^2\text{.}`]
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"Graph of the region enclosed by the line and parabola.")@]*  <<
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

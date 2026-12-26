@@ -1,0 +1,139 @@
+\documentclass{standalone}
+\usepackage[svgnames]{xcolor}
+\usepackage{pgfplots}
+\usepackage{tikz-cd}
+\usetikzlibrary{positioning,matrix,arrows,arrows.meta}
+
+\usetikzlibrary{shapes,decorations,shadows,fadings,plotmarks}
+\usepgfplotslibrary{fillbetween,decorations.softclip,polar}
+
+\usepackage{tkz-euclide}
+%\usetkzobj{all}
+%%% uncomment above line if on TeXLive 2017 or earlier %%%
+
+\colorlet{firstcolor}{blue}
+\colorlet{secondcolor}{red}
+\colorlet{thirdcolor}{magenta}
+\colorlet{treestump}{brown}
+\colorlet{treetop}{green!50!black}
+\colorlet{yellowcolfill}{yellow}
+\pgfplotsset{firstcurvestyle/.style={color=firstcolor,mark=none,thick,-,solid,fill=firstcolor!50,fill=none}}
+\pgfplotsset{secondcurvestyle/.style={color=secondcolor,mark=none,thick,-,dashdotted,fill=secondcolor!50,fill=none}}
+\pgfplotsset{thirdcurvestyle/.style={color=thirdcolor,mark=none,thick,-,dashdotdotted,fill=thirdcolor!50,fill=none}}
+\pgfplotsset{areastyle/.style={fill,opacity=0.5,draw=none}}
+\pgfplotsset{tangentline/.style={color=black,mark=none,thick,{Kite}-{Kite},solid}}
+\pgfplotsset{tangentlineseg/.style={color=black,mark=none,thick,-,solid}}
+\pgfplotsset{lineseg/.style={color=black,mark=none,solid}}
+\pgfplotsset{normalline/.style={color=black,mark=none,thick,{Kite}-{Kite},dashed}}
+\pgfplotsset{normallineseg/.style={color=black,mark=none,thick,-,dashed}}
+\pgfplotsset{secantline/.style={color=black,mark=none,thin,{Kite}-{Kite},dashed}}
+\pgfplotsset{secantlineseg/.style={color=black,mark=none,thin,-,dashed}}
+\pgfplotsset{asymptote/.style={color=black,mark=none,thick,{Kite}-{Kite},dashed}}
+\pgfplotsset{guideline/.style={color=black,mark=none,-}}
+\pgfplotsset{symmetryline/.style={color=black,mark=none,-,dashed}}
+\pgfplotsset{openinterval/.style={color=black,mark=none,ultra thick,shorten <=-2.4pt,shorten >=-2.4pt,{Parenthesis}-{Parenthesis}}}
+\pgfplotsset{closedinterval/.style={color=black,mark=none,ultra thick,shorten <=-2.4pt,shorten >=-2.4pt,{Bracket}-{Bracket}}}
+
+\pgfplotscreateplotcyclelist{curvestylelist}{%
+  firstcurvestyle\\%
+  secondcurvestyle\\%
+  thirdcurvestyle\\%
+}
+
+%To disable arrows, edit these and the above lines accordingly
+\pgfplotsset{leftarrow/.style={{Kite}-}}
+\pgfplotsset{rightarrow/.style={-{Kite}}}
+
+% Redefine these to be empty to turn off axis discontinuities
+\pgfplotsset{xdiscontinuity/.style={axis x discontinuity=parallel}}
+\pgfplotsset{ydiscontinuity/.style={axis y discontinuity=crunch}}
+
+\pgfplotsset{hollowdot/.style={color=firstcolor,fill=white,only marks,mark=*}}
+\pgfplotsset{soliddot/.style={color=firstcolor,fill=firstcolor,only marks,mark=*}}
+
+\pgfplotsset{open/.style={shorten <=-2.4pt,shorten >=-2.4pt,{Circle[open]}-{Circle[open]}}}
+\pgfplotsset{openclosed/.style={shorten <=-2.4pt,shorten >=-2.4pt,{Circle[open]}-{Circle}}}
+\pgfplotsset{closed/.style={shorten <=-2.4pt,shorten >=-2.4pt,{Circle}-{Circle}}}
+\pgfplotsset{closedopen/.style={shorten <=-2.4pt,shorten >=-2.4pt,{Circle}-{Circle[open]}}}
+\pgfplotsset{infiniteopen/.style={shorten >=-2.4pt,{Kite}-{Circle[open]}}}
+\pgfplotsset{openinfinite/.style={shorten <=-2.4pt,{Circle[open]}-{Kite}}}
+\pgfplotsset{infiniteclosed/.style={shorten >=-2.4pt,{Kite}-{Circle}}}
+\pgfplotsset{closedinfinite/.style={shorten <=-2.4pt,{Circle}-{Kite}}}
+\pgfplotsset{infinite/.style={{Kite}-{Kite}}}
+\pgfplotsset{infiniteleft/.style={{Kite}-}}
+\pgfplotsset{infiniteright/.style={-{Kite}}}
+\pgfplotsset{openleft/.style={shorten <=-2.4pt,{Circle[open]}-}}
+\pgfplotsset{openright/.style={shorten >=-2.4pt,-{Circle[open]}}}
+\pgfplotsset{closedleft/.style={shorten <=-2.4pt,{Circle}-}}
+\pgfplotsset{closedright/.style={shorten >=-2.4pt,-{Circle}}}
+
+\pgfplotsset{every axis/.append style = {
+  cycle list name = curvestylelist,
+  %tick label style = {font = \scriptsize},
+  axis x line = middle,
+  axis y line = middle,
+  xlabel = {$x$},
+  ylabel = {$y$},
+  %x label style = {font = \scriptsize},
+  %y label style = {font = \scriptsize},
+  minor x tick num = 1,
+  minor y tick num = 1,
+  %width = {ifthenelse(.9\linewidth>240pt,240pt,.9\linewidth)},
+  name=myplot,
+}}
+
+\pgfplotsset{numberline/.style = {
+  xmin=-10,xmax=10,
+  minor xtick={-11,-10,...,11},
+  xtick={-10,-5,...,10},
+  axis y line=none,
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  y=15pt,
+  axis lines=middle,
+  enlarge x limits,
+  xlabel={},
+  grid=none,
+  clip=false,
+  axis background/.style={},
+}}
+%%temporary fix to get circles working right in TexLive 2019
+
+\makeatletter
+\def\pgfplots@install@path@replacements{%
+    \ifpgfplots@path@replace@ellipse
+        \let\tikz@do@circle=\pgfplots@path@@tikz@do@circle
+        \let\tikz@do@ellipse=\pgfplots@path@@tikz@do@circle
+        \expandafter\def\expandafter\pgfinterruptpicture\expandafter{\pgfinterruptpicture
+            \let\tikz@do@circle=\pgfplots@path@@tikz@do@circle@orig
+            \let\tikz@do@ellipse=\pgfplots@path@@tikz@do@ellipse@orig
+        }%
+    \fi
+}%
+\let\pgfplots@path@@tikz@do@circle@orig=\tikz@do@circle
+\let\pgfplots@path@@tikz@do@ellipse@orig=\tikz@do@ellipse
+
+\let\pgfplots@path@@tikz@do@circle@oldandbroken=\pgfplots@path@@tikz@do@circle
+\def\pgfplots@path@@tikz@do@circle#1{\pgfplots@path@@tikz@do@circle@oldandbroken{#1}{#1}}
+\def\pgfplots@path@@tikz@do@ellipse#1#2{\pgfplots@path@@tikz@do@circle@oldandbroken{#1}{#2}}
+\makeatother
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  ymin=-4.5,ymax=4.5,%
+  xmin=-4.5,xmax=4.5,%
+]
+
+\addplot [firstcurvestyle] coordinates {(-0.22282,-3.9915) (-0.57143,-3.9441) (-1.,-3.8244) (-1.2959,-3.7041)(-1.5714,-3.551) (-1.8453,-3.3571) (-2.0412,-3.1841) (-2.2149,-3.)(-2.3706,-2.7991) (-2.4727,-2.6429) (-2.5832,-2.4403)(-2.7019,-2.1552) (-2.783,-1.8571) (-2.8275,-1.4582)(-2.8002,-1.0859) (-2.7143,-0.74808) (-2.5958,-0.5)(-2.4708,-0.31491) (-2.3571,-0.19279) (-2.2143,-0.081938)(-2.0659,-0.005515) (-2.2078,0.077938) (-2.4036,0.23922)
+(-2.5608,0.4392) (-2.6877,0.68771) (-2.786,1.) (-2.8262,1.3571)(-2.8065,1.7143) (-2.7075,2.136) (-2.5114,2.5714) (-2.2471,2.9614)(-2.0396,3.1825) (-1.6513,3.5) (-1.2857,3.7088) (-1.0714,3.8007)(-0.78571,3.8938) (-0.52476,3.9533) (-0.28571,3.9855)
+(-0.070563,3.9991) (0.27289,3.9872) (0.64411,3.9298) (1.082,3.7963)(1.4286,3.6354) (1.7143,3.4554) (1.9675,3.2532) (2.1511,3.0714)(2.3284,2.8571) (2.4288,2.7143) (2.5351,2.5351) (2.6283,2.3426)(2.7079,2.1365) (2.7939,1.7939) (2.8255,1.3969) (2.8017,1.0874)(2.7481,0.85714) (2.6429,0.58296) (2.552,0.42857) (2.438,0.27631)
+(2.3214,0.16103) (2.1786,0.06028) (2.1143,-0.028574)(2.2857,-0.13046) (2.4439,-0.28571) (2.5958,-0.5) (2.7143,-0.74808)(2.8002,-1.0859) (2.827,-1.4286) (2.7984,-1.773) (2.7079,-2.1365)(2.6052,-2.3948) (2.4292,-2.7137) (2.2453,-2.9596) (2.,-3.2231)(1.7143,-3.4554) (1.4682,-3.611) (1.1839,-3.7553) (0.86968,-3.8697)
+(0.57143,-3.9441) (0.33765,-3.9805) (0.072336,-3.9991) (-0.22282,-3.9915)};
+
+\filldraw [] (axis cs:2,-3.22) node [shift={(15pt,-10pt)}] {\((2,-\sqrt[4]{108})\)} circle (1pt);
+
+\end{axis}
+\end{tikzpicture}
+
+
+\end{document}

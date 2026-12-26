@@ -1,0 +1,137 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.5.40)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "parserPopUp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Interval");
+Context()->flags->set(tolType=>'absolute',tolerance=>0.00000005,reduceConstants=>0);
+#$b=random(2,6,1);
+#if($envir{problemSeed}==1){$b=2;};
+$b=2;
+$f=Compute("sin(x)-1/$b");
+$root=asin(1/$b);
+($l[0],$r[0])=(floor(20*$root)/20,floor(20*$root)/20+0.05);
+$in[0]=Compute("[$l[0],$r[0]]");
+for my$i(1..7){$m[$i-1]=($l[$i-1]+$r[$i-1])/2;
+  ($l[$i],$r[$i])=($f->eval(x=>$m[$i-1])>0)?($l[$i-1],$m[$i-1]):($m[$i-1],$r[$i-1]);
+  $popup[$i-1]=($f->eval(x=>$m[$i-1])>0)?DropDown(['+','-'],'0',showInStatic=>0):DropDown(['+','-'],'1',showInStatic=>0);
+  $in[$i]=Compute("[$l[$i],$r[$i]]");
+};
+$z=Real(($l[7]+$r[7])/2)->with(tolType=>'absolute',tolerance=>0.01);
+#$showwork = '[@ explanation_box(message => "Show the steps you used applying the Bisection Method.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Use the Bisection Method to approximate, accurate to two decimal places, the value of the root of the given function in the given interval.
+
+[`f(x)=[$f]`] on the interval [`[$in[0]]`]
+
+[@KeyboardInstructions('If [`f(m)\gt 0`] at the midpoint [`m\text{,}`] put [`+`] for the midpoint sign. If [`f(m)\lt 0\text{,}`] put [`-`] for the midpoint sign.')@]**
+
+>> [@DataTable(
+  [
+    [
+     [PGML('Iteration'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('Interval'),
+     PGML('Midpoint Sign'),
+    ],
+    [
+     PGML('1'),
+     PGML('[`[$in[0]]`]'),
+     PGML('[_]{$popup[0]}{5}'),
+    ],
+    [
+     PGML('2'),
+     PGML('[_]{$in[1]}{20}'),
+     PGML('[_]{$popup[1]}{5}'),
+    ],
+    [
+     PGML('3'),
+     PGML('[_]{$in[2]}{20}'),
+     PGML('[_]{$popup[2]}{5}'),
+    ],
+    [
+     PGML('4'),
+     PGML('[_]{$in[3]}{20}'),
+     PGML('[_]{$popup[3]}{5}'),
+    ],
+    [
+     PGML('5'),
+     PGML('[_]{$in[4]}{20}'),
+     PGML('[_]{$popup[4]}{5}'),
+    ],
+    [
+     PGML('6'),
+     PGML('[_]{$in[5]}{20}'),
+     PGML('[_]{$popup[5]}{5}'),
+    ],
+    [
+     PGML('7'),
+     PGML('[_]{$in[6]}{20}'),
+     PGML('[_]{$popup[6]}{5}'),
+    ],
+    [
+     PGML('8'),
+     PGML('[_]{$in[7]}{20}'),
+     PGML(''),
+    ],
+  ],
+      align => '*{3}{l}',
+      valign => 'middle',);@]* <<
+
+[@KeyboardInstructions('Enter the solution to [`f(x)=0\text{,}`] accurate to two decimal places.')@]**
+
+[_]{$z}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

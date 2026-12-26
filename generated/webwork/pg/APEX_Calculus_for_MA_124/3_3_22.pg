@@ -1,0 +1,112 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.22)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$r = non_zero_random(-9,9,1);
+$crit = List($r,3*$r);
+Context("Interval")->flags->set(reduceConstants=>0);
+Context()->flags->set(ignoreEndpointTypes => 1);
+$f = Formula("(x-$r)^(2/3)/x");
+$domain = Compute("(-inf,0)U(0,inf)");
+if ($r > 0) {
+  $inc = List(Interval("[$r,3*$r]"));
+  $dec = List(Interval("(-inf,0)"),Interval("(0,$r]"),Interval("[3*$r,inf)"));
+  $max = List(3*$r);
+  $min = List($r);
+} else {
+  $inc = List(Interval("[3*$r,$r]"));
+  $dec = List(Interval("(-inf,3*$r]"),Interval("[$r,0)"),Interval("(0,inf)"));
+  $max = List($r);
+  $min = List(3*$r);
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Give the domain of [`f\text{.}`]
+
+a.  Find the critical numbers of [`f\text{.}`]
+
+a.  Find the intervals on which [`f`] is increasing.
+
+a.  Find the intervals on which [`f`] is decreasing.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative maximum.
+
+a.  Use the First Derivative Test to determine which critical numbers are a relative minimum.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Give the domain of [`f`] using interval notation. Use [|U|]* for union if the domain consists of more than one interval.')@]**
+
+[_]{$domain}{30}
+
+[@KeyboardInstructions('Enter the critical numbers of [`f\text{,}`] separating with commas if needed. If there are no critical numbers, enter [|none|]*.')@]**
+
+[_]{$crit}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is increasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$inc}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is decreasing, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dec}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative maximum. If there are none, enter [|none|]*.')@]**
+
+[_]{$max}{30}
+
+[@KeyboardInstructions('List the critical numbers at which there is a relative minimum. If there are none, enter [|none|]*.')@]**
+
+[_]{$min}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

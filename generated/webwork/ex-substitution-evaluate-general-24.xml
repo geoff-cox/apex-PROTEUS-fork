@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-substitution-evaluate-general-24" assembly-id="ex-substitution-evaluate-general-24">
+  <static seed="725">
+    <statement><p><m>\ds \int \frac{\cos(x)}{1-\sin^2(x)} \, dx</m></p>
+<p><fillin characters="40" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>\ln\mathopen{}\left(\left|\sec\mathopen{}\left(x\right)+\tan\mathopen{}\left(x\right)\right|\right)+C</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_1_6_76.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.76)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$trig = list_random('sin','cos');
+if($envir{problemSeed}==1){$trig='sin'};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$num = ($trig eq 'cos') ? 'sin' : 'cos';
+$numtex = '\'.$num;
+$trigtex = '\'.$trig;
+$f = Formula("$num(x)/(1 - $trig^2(x))")->reduce;
+$F = FormulaUpToConstant("ln(abs(sec(x) + tan(x)))")->reduce;
+if ($trig eq 'cos') {
+  $F = FormulaUpToConstant("-ln(abs(csc(x) + cot(x)))")->reduce;
+};
+$F->{test_at} = [[pi/4],[3*pi/4],[5*pi/4],[7*pi/4]];
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int \frac{[$numtex](x)}{1-[$trigtex]^2(x)} \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

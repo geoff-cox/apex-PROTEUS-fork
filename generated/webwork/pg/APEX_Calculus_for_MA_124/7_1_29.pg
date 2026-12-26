@@ -1,0 +1,70 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(7.1.29)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+@p1 = (1,1);
+@p2 = (3,3);
+@p3 = (0,4);
+$area = 1/2*($p1[1]*($p2[0]-$p3[0])+$p2[1]*($p3[0]-$p1[0]) + $p3[1]*($p1[0] - $p2[0]));
+$area = Formula(abs($area));
+$s1 = join(", ", @p1);
+$s2 = join(", ", @p2);
+$s3 = join(", ", @p3);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the area of the triangle formed by the given three points.
+
+[`([$s1])\text{,}`][`([$s2])\text{,}`] and [`([$s3])`]
+
+[_]{$area}{10}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

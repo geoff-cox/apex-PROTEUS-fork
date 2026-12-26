@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.6</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Finding arc length.</span>
+</h2>
+<div class="para">Find the arc length of <span class="process-math">\(\ds f(x) =\frac18x^2-\ln(x)\)</span> from <span class="process-math">\(x=1\)</span> to <span class="process-math">\(x=2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">This function was chosen specifically because the resulting integral can be evaluated exactly. We begin by finding <span class="process-math">\(\fp(x) = x/4-1/x\text{.}\)</span> The arc length is</div>
+<div class="displaymath process-math">
+\begin{align*}
+L    \amp =  \int_1^2 \sqrt{1+ \left(\frac x4-\frac1x\right)^2}\, dx\\
+\amp =   \int_1^2 \sqrt{1 + \frac{x^2}{16} -\frac12 + \frac1{x^2} } \, dx\\
+\amp =  \int_1^2 \sqrt{\frac{x^2}{16} +\frac12 + \frac1{x^2} } \, dx\\
+\amp =  \int_1^2  \sqrt{ \left(\frac x4 + \frac1x\right)^2}\, dx
+\end{align*}
+</div>
+<div class="displaymath process-math">
+\begin{align*}
+\amp = \int_1^2 \left(\frac x4 + \frac1x\right) \, dx\\
+\amp =  \left.\left(\frac{x^2}8 + \ln(x)\right)\right|_1^2\\
+\amp =  \frac38+\ln(2) \approx 1.07 \,\text{units}\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like"><div class="image-box" style="width: 47%; margin-left: 26.5%; margin-right: 26.5%;">
+<img src="generated/latex-image/img_arc2.svg" role="img" class="contained" alt="Graph of the function from the example."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig_arc2-2-description" style="width: 170.21%; margin-left: -35.11%;">
+<div class="para" id="fig_arc2-2-1-1">Graph of the function <span class="process-math">\(f(x) =\frac18x^2-\ln(x)\text{.}\)</span> The curve is highlighted on the interval between <span class="process-math">\(x=1\)</span> and <span class="process-math">\(x=2\text{.}\)</span> The curve <span class="process-math">\(f(x) =\frac18x^2-\ln(x)\)</span> begins near the point <span class="process-math">\((0.4,1)\)</span> from which it heads downwards in a convex arc until crossing the <span class="process-math">\(x\)</span>-axis at approximately <span class="process-math">\(x=1.25\text{.}\)</span> The curve then continues in the convex arc, until it once again reaches the <span class="process-math">\(x\)</span>-axis at approximately <span class="process-math">\(x=3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig_arc2-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.4.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A graph of <span class="process-math">\(f(x) =\frac18x^2-\ln(x)\)</span> from <a href="sec_arc_length.html#ex_arc2" class="xref" data-knowl="./knowl/xref/ex_arc2.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 7.4.6: Finding arc length">Example 7.4.6</a><div class="autopermalink" aria-hidden="true" data-description="Figure 7.4.7"><a tabindex="-1" href="#fig_arc2" title="Copy heading and permalink for Figure 7.4.7" aria-label="Copy heading and permalink for Figure 7.4.7">🔗</a></div></figcaption>
+</figure>
+<div class="para">A graph of <span class="process-math">\(f\)</span> is given in <a href="sec_arc_length.html#fig_arc2" class="xref" data-knowl="./knowl/xref/fig_arc2.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 7.4.7">Figure 7.4.7</a>; the portion of the curve measured in this problem is in bold.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_arc2-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 7.4.6.1"><a tabindex="-1" href="#ex_arc2-3" title="Copy heading and permalink for Solution 7.4.6.1" aria-label="Copy heading and permalink for Solution 7.4.6.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 7.4.6: Finding arc length"><a tabindex="-1" href="#ex_arc2" title="Copy heading and permalink for Example 7.4.6: Finding arc length" aria-label="Copy heading and permalink for Example 7.4.6: Finding arc length">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_arc_length.html#ex_arc2">In Context</a></span>
+</body>
+</html>

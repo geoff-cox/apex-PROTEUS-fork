@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-int-by-parts-definite-8" assembly-id="ex-int-by-parts-definite-8">
+  <static seed="1">
+    <statement><p><m>\ds \int_{0}^{\pi} {e^{x}\sin\mathopen{}\left(x\right)} \, dx</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0.5e^{\pi }+0.5</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/6_2_48.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.2.48)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$b = list_random('\pi/2','\pi','3\pi/2','2\pi');
+if($envir{problemSeed}==1){$b='\pi'};
+$a=0;
+$f = Formula("e^x sin(x)");
+$F = Formula("1/2*e^x*(sin(x)-cos(x))");
+$r = Formula("1/2*e^(pi/2) + 1/2");
+$r = Formula("1/2*e^pi + 1/2") if ($b eq '\pi');
+$r = Formula("-1/2*e^(3pi/2) + 1/2") if ($b eq '3\pi/2');
+$r = Formula("-1/2*e^(2pi) + 1/2") if ($b eq '2\pi');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral. Note: the corresponding indefinite integral appears in Exercises[$NBSP]*5[$NDASH]*13.
+
+[`\ds \int_{[$a]}^{[$b]} [$f] \, dx`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

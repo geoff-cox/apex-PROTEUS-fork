@@ -1,0 +1,72 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.7.13)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+$n = random(2,5,1);
+$x0 = random(1,2,1);
+if($envir{problemSeed}==1){$n=2; $x0=1;};
+$f = Formula("1/(1+x^$n)")->reduce;
+$y0 = Fraction($f->eval(x=>$x0));
+$point = Point($x0,$y0);
+$fp = $f->D('x');
+$fpx0 = $fp->eval(x=>$x0);
+$fipy0 = Fraction(1/$fpx0);
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An invertible function [`f(x)`] is given along with a point that lies on its graph. Using Theorem[$NBSP]*2.7.5, evaluate [`\left(f^{-1}\right)'(x)`] at the indicated value.
+
+The point [`[$point]`] is on the graph of [`f(x) = [$f], x\geq 0\text{.}`] Find [`\left(f^{-1}\right)'\left([$y0]\right)\text{.}`]
+
+[_]{$fipy0}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

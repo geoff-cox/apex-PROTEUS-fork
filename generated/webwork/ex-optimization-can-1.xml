@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-optimization-can-1" assembly-id="ex-optimization-can-1">
+  <static seed="451">
+    <statement><p>A standard soda can is roughly cylindrical and holds <m>{355\ {\rm cm^{3}}}</m> of liquid. What dimensions should the cylinder have to minimize the material needed to produce the can? Based on your dimensions, determine whether or not the standard can is produced to minimize the material costs.</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>3.83722\ {\rm cm}</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>7.67443\ {\rm cm}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_3_9.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.3.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "PGessaymacros.pl",
+  "parserNumberWithUnits.pl",
+  "parserRoot.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$V = NumberWithUnits("355 cm^3");
+parser::Root->Enable;
+$r = Compute("root(3,355/(2pi))");
+$h = Compute("root(3,1420/pi)");
+$rU = NumberWithUnits("$r cm");
+$hU = NumberWithUnits("$h cm");
+$showwork = '[@ explanation_box(message => "Discuss whether or not your calculation suggests that a real world soda can is designed to minimize the materials cost.") @]*';
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A standard soda can is roughly cylindrical and holds [`[$V]`] of liquid. What dimensions should the cylinder have to minimize the material needed to produce the can? Based on your dimensions, determine whether or not the standard can is produced to minimize the material costs.
+
+[@KeyboardInstructions('Enter its radius here.')@]**
+
+[_]{$rU}{20}
+
+[@KeyboardInstructions('Enter its height here.')@]**
+
+[_]{$hU}{20}
+
+[$showwork]**
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-related-rates-cone" assembly-id="ex-related-rates-cone">
+  <static seed="440">
+    <introduction><p>An inverted cylindrical cone, <m>{25\,\text{ft}}</m> deep and <m>{12\,\text{ft}}</m> across at the top, is being filled with water at a rate of <m>{8\,\frac{\text{ft}^{3}}{\text{s}}}\text{.}</m> At what rate is the water rising in the tank when the depth of the water is:</p>
+</introduction>
+    <task>
+      <statement><p><m>1</m> foot?</p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>44.2097\,\frac{\text{ft}}{\text{s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>5</m> feet?</p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>1.76839\,\frac{\text{ft}}{\text{s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p><m>7</m> feet?</p>
+<p><fillin characters="20" name="AnSwEr0003"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>0.902239\,\frac{\text{ft}}{\text{s}}</m>
+        </p>
+      </answer>
+    </task>
+    <task>
+      <statement><p>How long will the tank take to fill when starting at empty?</p>
+<p><fillin characters="20" name="AnSwEr0004"/></p>
+</statement>
+      <answer>
+        <p>
+          <m>117.81\,\text{s}</m>
+        </p>
+      </answer>
+    </task>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/4_2_11.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "contextUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+# make $depth and $diameter two distinct numbers
+($depth, $diameter) = random_subset(2, 10 .. 30);
+# the rate water is entering the tank
+$rate = random(8, 12);
+# the depths that water will be at when we ask how fast the water is rising
+# the first depth will just be 1, and the other two should be no more than $depth
+@a = (1, num_sort(random_subset(2, 2 .. $depth-1)));
+Context("Units")->withUnitsFor('length', 'time');
+$depthU = Compute("$depth ft");
+$diameterU = Compute("$diameter ft");
+$rateU = Compute("$rate ft^3/s");
+# push the depths through the function that produces the rates
+@b = map{$rate * 4 / pi * $depth**2 / $diameter**2 / $_**2} (@a);
+@bU = map{Compute("$_ ft/s")} (@b);
+$T = pi/12 * $diameter**2 * $depth / $rate;
+$TU = Compute("$T s");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+An inverted cylindrical cone, [`[$depthU]`] deep and [`[$diameterU]`] across at the top, is being filled with water at a rate of [`[$rateU]\text{.}`] At what rate is the water rising in the tank when the depth of the water is:
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$a[0]]`] foot?
+
+[_]{$bU[0]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$a[1]]`] feet?
+
+[_]{$bU[1]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+[`[$a[2]]`] feet?
+
+[_]{$bU[2]}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+How long will the tank take to fill when starting at empty?
+
+[_]{$TU}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

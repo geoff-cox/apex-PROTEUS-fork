@@ -1,0 +1,105 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.2.5.11)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->strings->add('foot per second squared'=>{});
+Context()->strings->add(
+  'foot per square second' => {alias=>'foot per second squared'},
+  'foot per second per second' => {alias=>'foot per second squared'},
+  'ft per second squared' => {alias=>'foot per second squared'},
+  'ft per square second' => {alias=>'foot per second squared'},
+  'ft per second per second' => {alias=>'foot per second squared'},
+  'foot per s^2' => {alias=>'foot per second squared'},
+  'foot per s per s' => {alias=>'foot per second squared'},
+  'ft per s^2' => {alias=>'foot per second squared'},
+  'ft per s per s' => {alias=>'foot per second squared'},
+  'foot / second squared' => {alias=>'foot per second squared'},
+  'foot / square second' => {alias=>'foot per second squared'},
+  'foot / second / second' => {alias=>'foot per second squared'},
+  'ft / second squared' => {alias=>'foot per second squared'},
+  'ft / square second' => {alias=>'foot per second squared'},
+  'ft / second / second' => {alias=>'foot per second squared'},
+  'foot / s^2' => {alias=>'foot per second squared'},
+  'foot / s / s' => {alias=>'foot per second squared'},
+  'ft / s^2' => {alias=>'foot per second squared'},
+  'ft / s / s' => {alias=>'foot per second squared'},
+  'foot/second squared' => {alias=>'foot per second squared'},
+  'foot/square second' => {alias=>'foot per second squared'},
+  'foot/second/second' => {alias=>'foot per second squared'},
+  'ft/second squared' => {alias=>'foot per second squared'},
+  'ft/square second' => {alias=>'foot per second squared'},
+  'ft/second/second' => {alias=>'foot per second squared'},
+  'foot/s^2' => {alias=>'foot per second squared'},
+  'foot/s/s' => {alias=>'foot per second squared'},
+  'ft/s^2' => {alias=>'foot per second squared'},
+  'ft/s/s' => {alias=>'foot per second squared'},
+  'feet per square second' => {alias=>'foot per second squared'},
+  'feet per second per second' => {alias=>'foot per second squared'},
+  'feet per s^2' => {alias=>'foot per second squared'},
+  'feet per s per s' => {alias=>'foot per second squared'},
+  'feet / second squared' => {alias=>'foot per second squared'},
+  'feet / square second' => {alias=>'foot per second squared'},
+  'feet / second / second' => {alias=>'foot per second squared'},
+  'feet / s^2' => {alias=>'foot per second squared'},
+  'feet / s / s' => {alias=>'foot per second squared'},
+  'feet/second squared' => {alias=>'foot per second squared'},
+  'feet/square second' => {alias=>'foot per second squared'},
+  'feet/second/second' => {alias=>'foot per second squared'},
+  'feet/s^2' => {alias=>'foot per second squared'},
+  'feet/s/s' => {alias=>'foot per second squared'},
+);
+$ans=Compute("foot per second squared");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Let [`v(t)`] measure the velocity, in ft/s, of a car moving in a straight line [`t`] seconds after starting. What are the units of [`v'(t)\text{?}`]
+
+[_]{$ans}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

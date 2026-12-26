@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: salem                          *-->
+<!--*  Palette: ice-fire                     *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="example example-like"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1.12</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Integrating by substitution: the antiderivative of <span class="process-math">\(\sec(x)\)</span>.</span>
+</h2>
+<div class="para">Evaluate <span class="process-math">\(\int \sec(x) \, dx\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">This example employs a wonderful trick: multiply the integrand by “1” so that we see how to integrate more clearly. In this case, we write “1” as</div>
+<div class="displaymath process-math">
+\begin{equation*}
+1 = \frac{\sec(x) + \tan(x) }{\sec(x) + \tan(x) }\text{.}
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub7-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">This may seem like it came out of left field, but it works beautifully. Consider:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\int \sec(x) \, dx	\amp =	\int \sec(x) \cdot \frac{\sec(x) + \tan(x) }{\sec(x) + \tan(x) }\, dx\\
+\amp = \int \frac{\sec^2(x) + \sec(x) \tan(x) }{\sec(x) + \tan(x) }\, dx.
+\end{align*}
+</div>
+<div class="para intertext">Now let <span class="process-math">\(u = \sec(x) +\tan(x)\text{;}\)</span> this means <span class="process-math">\(du = (\sec(x) \tan(x) + \sec^2(x) )\, dx\text{,}\)</span> which is our numerator. Thus:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\amp = \int \frac{du}{u}\\
+\amp = \ln\abs{u} + C\\
+\amp = \ln\abs{\sec(x) +\tan(x) } + C\text{.}
+\end{align*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex_sub7-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 6.1.12.1"><a tabindex="-1" href="#ex_sub7-3" title="Copy heading and permalink for Solution 6.1.12.1" aria-label="Copy heading and permalink for Solution 6.1.12.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 6.1.12: Integrating by substitution: the antiderivative of \sec(x)"><a tabindex="-1" href="#ex_sub7" title="Copy heading and permalink for Example 6.1.12: Integrating by substitution: the antiderivative of \sec(x)" aria-label="Copy heading and permalink for Example 6.1.12: Integrating by substitution: the antiderivative of \sec(x)">🔗</a></div>
+</article><span class="incontext"><a class="internal" href="sec_substitution.html#ex_sub7">In Context</a></span>
+</body>
+</html>

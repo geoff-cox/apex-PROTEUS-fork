@@ -1,0 +1,69 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.4.31)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserNumberWithUnits.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$diameter = random(1,5,1);
+$dx = random(1,$diameter,1);
+if($envir{problemSeed}==1){$diamter=1;$dx=1;};
+$diameterU = NumberWithUnits("$diameter cm");
+$dxU = NumberWithUnits("$dx mm");
+$f = Compute("1/6*pi*x^3");
+$df = $f->D('x');
+$err = $df->eval(x=>$diameter) * $dx/10;
+$errU = NumberWithUnits("$err cm^3");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A set of plastic spheres are to be made with a diameter of [`[$diameterU]\text{.}`] If the manufacturing process is accurate to [`[$dxU]\text{,}`] what is the propagated error in volume of the spheres?
+
+[_]{$errU}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

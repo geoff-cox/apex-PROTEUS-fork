@@ -1,0 +1,71 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.2.49)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+$b = list_random('\pi/2','\pi','3\pi/2','2\pi');
+if($envir{problemSeed}==1){$b='\pi/2'};
+$a='-'.$b;
+$f = Formula("e^(2x) cos(x)");
+$F = Formula("1/5*e^(2x)*(sin(x)+2*cos(x))");
+$r = Formula("1/5 (e^(pi) + e^(-pi))");
+$r = Formula("2/5 (-e^(2pi) + e^(-2pi))") if ($b eq '\pi');
+$r = Formula("1/5 (-e^(3pi) - e^(-3pi))") if ($b eq '3\pi/2');
+$r = Formula("2/5 (e^(4pi) - e^(-4pi))") if ($b eq '2\pi');
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the definite integral. Note: the corresponding indefinite integral appears in Exercises[$NBSP]*5[$NDASH]*13.
+
+[`\ds \int_{[$a]}^{[$b]} [$f] \, dx`]
+
+[_]{$r}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

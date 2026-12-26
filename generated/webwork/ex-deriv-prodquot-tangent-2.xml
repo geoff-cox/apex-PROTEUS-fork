@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-deriv-prodquot-tangent-2" assembly-id="ex-deriv-prodquot-tangent-2">
+  <static seed="225">
+    <statement><p><m>g(x) = {x\csc\mathopen{}\left(x\right)}</m> at <m>\left({\frac{7\pi }{4}},{\frac{-7\pi }{2.82843}}\right)</m></p>
+<p><fillin characters="20" name="AnSwEr0001"/></p>
+<p><fillin characters="20" name="AnSwEr0002"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>y = -\left(9.18926\mathopen{}\left(x-7\frac{\pi }{4}\right)+\frac{7\pi }{2.82843}\right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>y = \left({\frac{10455070}{96074343}}\right)\mathopen{}\left(x-7\frac{\pi }{4}\right)-\frac{7\pi }{2.82843}</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/2_4_38.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(2.4.38)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context()->flags->set(reduceConstants=>0);
+$trig = list_random('sin','cos','tan','cot','sec','csc');
+if ($trig eq 'sin' or $trig eq 'csc') {
+  $x0 = list_random(Formula("pi/6"),Formula("pi/4"),Formula("pi/3"),Formula("pi/2"),Formula("2pi/3"),Formula("3pi/4"),Formula("5pi/6"),Formula("7pi/6"),Formula("5pi/4"),Formula("4pi/3"),Formula("3pi/2"),Formula("5pi/3"),Formula("7pi/4"),Formula("11pi/6"));
+} else {
+  $x0 = list_random(Formula("pi/6"),Formula("pi/4"),Formula("pi/3"),Formula("2pi/3"),Formula("3pi/4"),Formula("5pi/6"),Formula("7pi/6"),Formula("5pi/4"),Formula("4pi/3"),Formula("5pi/3"),Formula("7pi/4"),Formula("11pi/6"));
+}
+if($envir{problemSeed}==1){$trig='sin';$a=Formula("3pi/2")};
+$formula = Formula("x $trig(x)");
+$y0=$formula->eval(x=>($x0->eval(x=>0)))->value;
+$sign = ($y0 > 0) ? '' : '-';
+Context("Fraction");
+$frac = Fraction(($y0/pi)**2);
+($num,$den)=$frac->value;
+if ($num == 1 or $num == 4 or $num == 9 or $num == 16) {$N = sqrt($num)} else {$N = "sqrt($num)"};
+if ($den == 1 or $den == 4 or $den == 9 or $den == 16) {$D = sqrt($den)} else {$D = "sqrt($den)"};
+$y0 = Formula("($sign$N pi)/$D");
+$df=$formula->D('x');
+$m=$df->eval(x=>($x0->eval(x=>0)));
+Context()->variables->add(y=>'Real');
+parser::Assignment->Allow;
+$t=Formula("y=$m (x-$x0)+$y0")->reduce;
+if ($m == 0) {
+  $n=Formula("x=$x0");
+}
+else {
+  $mn = Fraction(-1/$m);
+  $n=Formula("y=$mn (x-$x0)+$y0")->reduce;
+}
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Find the equations of the tangent and normal lines to the graph of [`g`] at the indicated point.
+
+[`g(x) = [$formula]`] at [`\left([$x0],[$y0]\right)`]
+
+[@KeyboardInstructions('Enter the equation of the tangent line here.')@]**
+
+[_]{$t}{20}
+
+[@KeyboardInstructions('Enter the equation of the normal line here.')@]**
+
+[_]{$n}{20}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

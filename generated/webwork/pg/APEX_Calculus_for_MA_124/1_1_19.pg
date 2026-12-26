@@ -1,0 +1,157 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.1.19)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "niceTables.pl",
+  "PGlateximage.pl",
+  "PCCmacros.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context('Numeric');
+%fact = (0 => 1, 1 => 1, 2 => 2, 3 => 6, 4 => 24, 5 => 120, 6 => 720);
+sub f {
+  my $x = shift;
+  return $fact{int(abs($x))};
+}
+$a = list_random(-5..-2,2..5);
+$l = (abs($a) <= 1) ? Real(1) : Compute("DNE");
+@tabin = ($a - 0.1, $a - 0.01, $a - 0.001, $a + 0.001, $a + 0.01, $a + 0.1);
+@tabout = map{f($_)} (@tabin);
+$ymax = f(abs($a)+0.5)+10;
+$ymin = max(-10, -1*f(abs($a)+0.5));
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      grid=both,
+      xmin=$xmin,
+      xmax=$xmax,
+      ymin=$ymin,
+      ymax=$ymax,
+    ]
+    \addplot[firstcurvestyle, open] coordinates {(-2,1) (2,1)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(2,2) (3,2)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(3,6) (4,6)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(4,24) (5,24)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(5,120) (6,120)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(-2,2) (-3,2)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(-3,6) (-4,6)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(-4,24) (-5,24)};
+    \addplot[firstcurvestyle, closedopen] coordinates {(-5,120) (-6,120)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Approximate the limit numerically and graphically.
+
+[`\lim\limits_{x\to[$a]}\big\lfloor\lvert x\rvert\big\rfloor !\text{,}`] where [`\lvert x\rvert`] is the absolute value of [`x\text{,}`] [`\lfloor x\rfloor`] is the floor of [`x`] (the greatest integer less than or equal to [`x`]), and [`x!`] is [`x`] factorial.
+
+[@KeyboardInstructions('If the limit does not exist, you may type [|DNE|]*. If you need to enter [`\infty\text{,}`] you may type [|inf|]*.')@]**
+
+[_]{$l}{10}
+
+END_PGML
+
+############################################################
+# Solution
+############################################################
+
+BEGIN_PGML_SOLUTION
+For a numerical approximation, make a table:
+
+>> [@DataTable(
+  [
+    [
+     [PGML('[`x`]'),
+      rowbottom => '1',
+      midrule => '1',],
+     PGML('[`\big\lfloor\lvert x\rvert\big\rfloor !`]'),
+    ],
+    [
+     PGML('[`[$tabin[0]]`]'),
+     PGML('[`[$tabout[0]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[1]]`]'),
+     PGML('[`[$tabout[1]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[2]]`]'),
+     PGML('[`[$tabout[2]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[3]]`]'),
+     PGML('[`[$tabout[3]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[4]]`]'),
+     PGML('[`[$tabout[4]]`]'),
+    ],
+    [
+     PGML('[`[$tabin[5]]`]'),
+     PGML('[`[$tabout[5]]`]'),
+    ],
+  ],
+      align => '*{2}{l}',
+      valign => 'middle',);@]* <<
+
+For a graphical approximation:
+
+>> [@image(insertGraph($image_1), width=>600, alt=>qq"A piecewise-defined graph consisting of many short horizontal line segments")@]*  <<
+
+It appears that when [`x`] is close to [`[$a]\text{,}`] that [`\big\lfloor\lvert x\rvert\big\rfloor !`] approaches different values from the left and right. So
+
+[```
+                  \lim_{x\to[$a]}\big\lfloor\lvert x\rvert\big\rfloor !\text{ does not exist (DNE).}
+                ```]
+
+END_PGML_SOLUTION
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

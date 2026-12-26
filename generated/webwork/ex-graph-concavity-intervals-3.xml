@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<webwork-reps version="2" webwork2_major_version="2" webwork2_minor_version="20" xml:id="extracted-ex-graph-concavity-intervals-3" assembly-id="ex-graph-concavity-intervals-3">
+  <static seed="1">
+    <statement><p><m>f(x)={x^{3}-x+1}</m></p>
+<p><fillin characters="30" name="AnSwEr0001"/></p>
+<p><fillin characters="30" name="AnSwEr0002"/></p>
+<p><fillin characters="30" name="AnSwEr0003"/></p>
+</statement>
+    <answer>
+      <p>
+        <m>0</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left[0,\infty \right)</m>
+      </p>
+    </answer>
+    <answer>
+      <p>
+        <m>\left(-\infty ,0\right]</m>
+      </p>
+    </answer>
+  </static>
+  <rendering-data problemSource="APEX_Calculus_for_MA_124/3_4_3_17.pg" origin="generated" domain="https://webwork-dev.uleth.ca" course-id="apex-main" user-id="anonymous" passwd="anonymous" language="en-US"/>
+  <pg><![CDATA[
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.4.3.17)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PCCmacros.pl",
+  "contextForm.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$s = random(1,9,1);
+$c = non_zero_random(-9,9,1);
+if($envir{problemSeed}==1){$s=1; $c=1;};
+Context()->noreduce('(-x)-y','(-x)+y');
+$f = Formula("x^3 - $s x + $c")->reduce;
+$inflecs = List(0);
+Context("Interval");
+Context()->flags->set(ignoreEndpointTypes => 1);
+$up = List(Interval("[0,inf)"));
+$dn = List(Interval("(-inf,0]"));
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+A function [`f(x)`] is given.
+a.  Find the possible points of inflection of [`f\text{.}`]
+
+a.  Find the intervals on which the graph of [`f`] is concave up.
+
+a.  Find the intervals on which the graph of [`f`] is concave down.
+
+[`f(x)=[$f]`]
+
+[@KeyboardInstructions('Enter the possible points of inflection, separating with commas if needed. If there are none, enter [|none|]*.')@]**
+
+[_]{$inflecs}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is concave up, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$up}{30}
+
+[@KeyboardInstructions('List the maximal intervals where [`f`] is concave down, using interval notation, and separating with commas if needed. If there are no such intervals, enter [|none|]*.')@]**
+
+[_]{$dn}{30}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();
+]]></pg>
+</webwork-reps>

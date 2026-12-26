@@ -1,0 +1,110 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(4.2.6)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "scaffold.pl",
+  "parserNumberWithUnits.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+Context("Fraction");
+$f = list_random(Fraction(1,2),Fraction(3,4),Fraction(2,3),Fraction(3,5),Fraction(4,5));
+$speed = random(45,55,5);
+$rate = random(70,90,5);
+if($envir{problemSeed}==1){$f=Fraction(1,2);$speed=50;$rate=80;};
+Context("Numeric");
+Context()->flags->set(reduceConstants=>0);
+$f2 = 1+$f**2;
+$f3 = $speed*$f;
+$a = Compute("$rate*sqrt($f2)-$f3");
+$a = NumberWithUnits("$a mi/h");
+$f4 = $rate/$f;
+$f5 = $speed/$f;
+$b = Compute("$f4 sqrt($f2)-$f5");
+$b = NumberWithUnits("$b mi/h");
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Consider the traffic situation introduced in Example[$NBSP]*4.2.6. Calculate how fast the "other car" is traveling in each of the following situations.
+
+END_PGML
+
+############################################################
+# Scaffold
+############################################################
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+The officer is traveling due north at [`[$speed]\,\text{mph}`] and is [`[$f]`] mile from the intersection, while the other car is [`1`] mile from the intersection traveling west and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$a}{20}
+
+END_PGML
+
+Section::End();
+
+############################################################
+# Section
+############################################################
+Section::Begin("");
+
+BEGIN_PGML
+The officer is traveling due north at [`[$speed]\,\text{mph}`] and is [`1`] mile from the intersection, while the other car is [`[$f]`] mile from the intersection traveling west and the radar reading is [`-[$rate]\,\text{mph}\text{?}`]
+
+[_]{$b}{20}
+
+END_PGML
+
+Section::End();
+
+Scaffold::End();
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

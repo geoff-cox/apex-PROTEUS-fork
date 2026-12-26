@@ -1,0 +1,74 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(6.1.6.56)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+############################################################
+# Load Macros
+############################################################
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserFormulaUpToConstant.pl",
+  "contextForm.pl",
+  "contextFraction.pl",
+  "APEX.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+############################################################
+# Header
+############################################################
+
+############################################################
+# PG Setup Code
+############################################################
+$m = random(3,9,1);
+$c = non_zero_random(-9,9,1);
+$trig = list_random('tan','-cot');
+if($envir{problemSeed}==1){$m=3;$c=1;$trig='-cot'};
+Context("Fraction");
+Context()->flags->set(reduceConstantFunctions=>0);
+$dt = ($trig eq 'tan') ? '\sec^2' : '\csc^2';
+$h = Formula("x^$m+$c")->reduce;
+$g = Formula("$trig(x)")->D('x')->reduce->substitute(x=>$h)->reduce;
+$f = Formula("x^($m-1) $g")->reduce;
+$F = FormulaUpToConstant("$trig(x^$m+$c)")->reduce;
+
+############################################################
+# Body
+############################################################
+
+BEGIN_PGML
+Evaluate the indefinite integral.
+
+[`\ds \int x^{[$m-1]} [$dt]\left([$h]\right) \, dx`]
+
+[_]{$F}{40}
+
+END_PGML
+
+############################################################
+# End Problem
+############################################################
+
+ENDDOCUMENT();

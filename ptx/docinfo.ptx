@@ -8,11 +8,12 @@
 
   <document-id edition="5" component="proteus-id">APEXPROTEUS</document-id>
   <document-id edition="5" component="main">APEX</document-id>
+  <document-id edition="5" component="calc2">APEXCALC2</document-id>
   <document-id edition="5" component="playground-id">APEXplayground</document-id>
   
   <blurb shelf="Mathematics">
     A traditional calculus textbook with many exercises and few proofs,
-    covering calculus from limits to vector calculus.
+    covering calculus from limits to sequences and series.
   </blurb>
 
   <math-package latex-name="cancel" mathjax-name="cancel"/>

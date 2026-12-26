@@ -4,7 +4,8 @@
   <xi:include href="./docinfo.ptx"/>
 
   <book xml:id="apex-calculus">
-    <title>APEX Calculus</title>
+    <title>APEX Calculus (for MA 124)</title>
+    <subtitle component="calc2">Calculus II</subtitle>
     <subtitle component="proteus-id">PROTEUS version</subtitle>
     <subtitle component="playground-id">PROTEUS Playground</subtitle>
     <frontmatter label="frontmatter">
@@ -68,35 +69,57 @@
       <xi:include href="./preface-history.ptx"/>
     </frontmatter>
 
-    <xi:include href="./chapter_limits.ptx"/>
+    <!-- Which chapters are in the book is decided by @component, on each
+         part here and on each chapter (first line of its file), against
+         the version list of the publication file:
+           calc2  chapters 1-9, the MA 124 textbook
+           calc3  chapters 10-15, left out of it
+         An element with no @component is always kept, so the chapters to
+         leave out need a value too. -->
+    <part xml:id="part-calculus-I" label="part-calculus-I" component="calc2">
+      <title>Calculus I</title>
 
-    <xi:include href="./chapter_derivatives.ptx"/>
+      <xi:include href="./chapter_limits.ptx"/>
 
-    <xi:include href="./chapter_graphbehavior.ptx"/>
+      <xi:include href="./chapter_derivatives.ptx"/>
 
-    <xi:include href="./chapter_deriv_apps.ptx"/>
+      <xi:include href="./chapter_graphbehavior.ptx"/>
 
-    <xi:include href="./chapter_integration.ptx"/>
+      <xi:include href="./chapter_deriv_apps.ptx"/>
 
-    <xi:include href="./chapter_anti_tech.ptx"/>
+    </part>
 
-    <xi:include href="./chapter_app_of_int.ptx"/>
+    <part xml:id="part-calculus-II" label="part-calculus-II" component="calc2">
+      <title>Calculus II</title>
 
-    <xi:include href="./chapter_differential_equations.ptx"/>
-  
-    <xi:include href="./chapter_sequences_series.ptx"/>
+      <xi:include href="./chapter_integration.ptx"/>
 
-    <xi:include href="./chapter_planar_curves.ptx"/>
+      <xi:include href="./chapter_anti_tech.ptx"/>
 
-    <xi:include href="./chapter_vectors.ptx"/>
+      <xi:include href="./chapter_app_of_int.ptx"/>
 
-    <xi:include href="./chapter_vvf.ptx"/>
+      <xi:include href="./chapter_differential_equations.ptx"/>
 
-    <xi:include href="./chapter_multi.ptx"/>
+      <xi:include href="./chapter_sequences_series.ptx"/>
 
-    <xi:include href="./chapter_mult_int.ptx"/>
+    </part>
 
-    <xi:include href="./chapter_vector_calc.ptx"/>
+    <part xml:id="part-calculus-III" label="part-calculus-III" component="calc3">
+      <title>Calculus III</title>
+
+      <xi:include href="./chapter_planar_curves.ptx"/>
+
+      <xi:include href="./chapter_vectors.ptx"/>
+
+      <xi:include href="./chapter_vvf.ptx"/>
+
+      <xi:include href="./chapter_multi.ptx"/>
+
+      <xi:include href="./chapter_mult_int.ptx"/>
+
+      <xi:include href="./chapter_vector_calc.ptx"/>
+
+    </part>
 
     <backmatter label="backmatter">
       <appendix xml:id="appendix-proteus-exercises" component="proteus">

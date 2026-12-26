@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<publication>
+    <!-- The MA 124 (Calculus II) textbook, from publication-runestone-proteus.ptx.
+         It is hosted on GitHub Pages instead of Runestone, so it has no
+         platform and no annotation entry, and the version list has calc2
+         (chapters 1-9) and novideo where that file has video and video-late.
+         calc3 (chapters 10-15) must stay off the list. -->
+
+    <!-- Relative path, relative to "main" source file -->
+    <source>
+        <directories generated="../generated-assets-calc2"/>
+        <version include="calc2 proteus color novideo taypoly-late web"/>
+    </source>
+
+    <webwork server="https://webwork-dev.uleth.ca" course="apex-main"/>
+
+    <common>
+      <!-- parts, chapters, sections -->
+      <tableofcontents level="3"/>
+      <exercise-divisional hint="no" answer="no" solution="no"/>
+      <exercise-reading hint="yes" answer="no" solution="no"/>
+      <exercise-inline hint="yes" answer="no" solution="no"/>
+    </common>
+    <!-- HTML-Specific Options -->
+    <html>
+        <brandlogo url="http://www.apexcalculus.com" source="images/APEX.png"/>
+        <calculator model="geogebra-graphing"/>
+        <index-page ref="apex-calculus"/>
+        <!-- baseurl should not have a trailing slash -->
+        <baseurl href="https://geoff-cox.github.io/apex-PROTEUS-fork"/>
+        <knowl example="no" exercise-inline="no"/>
+        <asymptote links="yes"/>
+        <exercises tabbed-tasks="inline"/>
+        <webwork divisional="dynamic" reading="dynamic"/>
+        <css theme="salem" palette="ice-fire"/>
+    </html>
+
+</publication>

@@ -1125,7 +1125,7 @@
 
     <!-- ToDo: Fix the aside to include this video (either embedded or as a link) -->
     <!-- Embedded doesn't really fit in an aside. Use a link.-->
-    <aside vshift="1">
+    <aside vshift="1" component="video">
       <p>
         While it's not <em>hard</em> to show the results of <xref ref="eq_simpsons" text="global">Equation</xref>,
         it's also not exactly easy.

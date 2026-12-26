@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <preface xml:id="apex-preface">
 
+<paragraphs xml:id="pars-calc2-version" component="calc2">
+	<title>About this Version</title>
+		<p>
+			This textbook is an adaptation of <pubtitle>APEX Calculus</pubtitle> by Gregory Hartman (Virginia Military Institute),
+			used under a Creative Commons Attribution<mdash/>Noncommercial 4.0 International license.
+			It has been shortened for <term>MA 124 <ndash/> Calculus II</term>.
+			It keeps Chapters 1 through 9, from limits through sequences and series,
+			with the same chapter and section numbers as the full book, and includes the PROTEUS questions.
+			It leaves out the videos and Chapters 10 through 15
+			(curves in the plane, vectors, and multivariable and vector calculus).
+		</p>
+
+		<p>
+			The complete <pubtitle>APEX Calculus</pubtitle> remains freely available at
+			<url href="https://apexcalculus.com" visual="apexcalculus.com">apexcalculus.com</url>,
+			with HTML versions at <url href="https://opentext.uleth.ca/calculus.html" visual="opentext.uleth.ca/calculus.html">opentext.uleth.ca</url>.
+			The rest of this preface is the original one and describes the complete book.
+		</p>
+</paragraphs>
+
 <paragraphs xml:id="pars-using-text">
 	<title>A Note on Using this Text</title>
 		<p>

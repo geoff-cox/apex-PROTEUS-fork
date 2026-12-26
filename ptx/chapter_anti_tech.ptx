@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="chapter_anti_tech" label="chapter_anti_tech">
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="chapter_anti_tech" label="chapter_anti_tech" component="calc2">
   <title>Techniques of Antidifferentiation</title>
   <introduction>
     <p>

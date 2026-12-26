@@ -1,2 +1,6 @@
-# This file was automatically generated with PreTeXt 2.42.0.
-pretext == 2.49.1
+# 2.49.1, the version main pins, does not know the exercise-inline names
+# the source now uses; this branch is built with 2.59.0.
+pretext == 2.59.0
+# lxml 6.1.3 stopped resolving the external parameter entity in
+# PreTeXt's core XSL ("Entity 'entities' not defined"); keep below it.
+lxml < 6.1.3

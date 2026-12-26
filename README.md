@@ -1,3 +1,44 @@
+# APEX Calculus (for MA 124): the `calc2` branch
+
+This branch builds the textbook for **MA 124, Calculus II** at VMI:
+chapters 1-9 of *APEX Calculus*, with the PROTEUS questions and without
+the videos. Chapter and section numbers are the full book's. Theorem and
+example numbers match the PROTEUS edition but not the plain one, because
+the PROTEUS questions are numbered along with them. It is published at
+<https://geoff-cox.github.io/apex-PROTEUS-fork/>.
+
+What differs from `main`:
+
+- **Chapters.** `ptx/apex.ptx` groups the chapters into parts. Parts I and
+  II and chapters 1-9 have `component="calc2"`; Part III and chapters
+  10-15 have `component="calc3"`. `publication/publication-calc2.ptx`
+  lists `calc2` and not `calc3`, so the later chapters are in the branch
+  but not in the book.
+- **PROTEUS and videos.** The same version list has `proteus` and
+  `novideo`, and neither `video` nor `video-late`.
+- **Text.** The title and description, a short "About this Version" note
+  in the preface, and one sentence in Section 1.5, which pointed to
+  Section 13.8 with a cross-reference and now names it in words. The
+  Section 5.5 aside that only links to a video is now tagged `video`.
+- **Setup.** `project.ptx` has the one target, `calc2`, and
+  `requirements.txt` pins a newer PreTeXt.
+
+To build and publish (needs TeX and Asymptote; the first build is slow):
+
+```
+pip install -r requirements.txt
+pretext build calc2
+pretext deploy
+```
+
+`pretext deploy` puts the built book on the `gh-pages` branch, which
+GitHub Pages serves (Settings > Pages > Deploy from a branch >
+`gh-pages`, `/ (root)`).
+
+*APEX Calculus* is by Gregory Hartman and is licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The rest
+of this file is the full book's README; its targets are on `main`.
+
 # APEX Calculus, PreTeXt edition
 
 This repository contains the source code for the APEX Calculus textbook.

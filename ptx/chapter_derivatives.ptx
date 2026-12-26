@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="chapter_derivatives" label="chapter_derivatives">
+<chapter xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="chapter_derivatives" label="chapter_derivatives" component="calc2">
   <title>Derivatives</title>
   <introduction>
     <p>
